@@ -103,7 +103,9 @@ It is time to stop patching a broken system and start engineering a scalable ass
 
 **Ready to transition your enterprise to sub-second latency?** 
 Stop losing revenue to slow infrastructure. Book a highly technical strategy call with the engineering team at Controva LLC today, and let us architect your digital growth.
-`
+
+**Related reading:** [Composable Commerce: Why Modular Architecture is Replacing Monolithic Platforms](/blog/composable-commerce-architecture)
+    `
   },
   {
     id: '2',
@@ -193,7 +195,9 @@ By leveraging React Server Components and Incremental Static Regeneration (ISR),
 3.  **Core Web Vitals:** Achieved perfect 100/100 scores across all metrics.
 
 Speed is revenue. A headless architecture is no longer a luxury for enterprise e-commerce; it is a mandatory requirement for survival.
-`
+
+**Related reading:** [Composable Commerce: Why Modular Architecture is Replacing Monolithic Platforms](/blog/composable-commerce-architecture)
+    `
   },
   {
     id: '5',
@@ -222,7 +226,9 @@ Instead of immediately aggressively pitching the software, we deployed an automa
 When prospects were ready, they didn't have to navigate a complex scheduling process. We integrated a seamless, embedded calendar right into the final stage of the funnel.
 
 The result? A highly predictable, scalable machine that consistently generates qualified pipeline on autopilot.
-`
+
+**Related reading:** [Bridging the Gap Between Engineering and ROI: Interactive Case Studies for B2B SaaS](/blog/interactive-case-studies-roi)
+    `
   },
   {
     id: '6',
@@ -250,7 +256,9 @@ We deployed a custom-trained conversational AI agent designed specifically for B
 *   **Direct CRM Integration:** Once the prospect agrees to a meeting, the AI autonomously checks our calendar, books the slot, and updates the CRM.
 
 By augmenting our sales team with AI, we ensured that no lead ever goes cold, and our human closers spend 100% of their time talking to highly qualified, ready-to-buy prospects.
-`
+
+**Related reading:** [Stop Paying Humans for Data Entry: The Ultimate AI Automation Pipeline](/blog/ai-automation-pipeline)
+    `
   },
   {
     id: '7',
@@ -286,7 +294,9 @@ By utilizing an always-dark terminal aesthetic with custom cyan borders and type
 
 **Stop losing high-ticket leads to broken, static forms.** 
 If your current infrastructure is failing to capture and qualify enterprise traffic, it is time for an overhaul. Book a strategy call with Controva LLC, and let us engineer a performance-driven lead pipeline for your brand.
-`
+
+**Related reading:** [Bridging the Gap Between Engineering and ROI: Interactive Case Studies for B2B SaaS](/blog/interactive-case-studies-roi)
+    `
   },
   {
     id: '8',
@@ -492,7 +502,7 @@ They are web GUIs built on Asterisk and FreeSWITCH respectively. They speed up P
 * [Asterisk documentation](https://docs.asterisk.org/)
 * [FreeSWITCH documentation](https://developer.signalwire.com/freeswitch/)
 * [Kamailio documentation](https://www.kamailio.org/docs/)
-* [OpenSIPS documentation](https://www.opensips.org/Documentation/)
+* [OpenSIPS documentation](https://docs.opensips.org/)
 
 ---
 
@@ -886,7 +896,9 @@ Multi-agent systems can consume significantly more tokens than single-model depl
 
 **Ready to build an AI team for your operations?**
 Contact Controva LLC to discuss how multi-agent orchestration can transform your most complex operational workflows.
-`
+
+**Related reading:** [Agentic AI Workflows: Moving Beyond Zapier to True Autonomous Systems](/blog/agentic-ai-workflows-2026) and [Stop Paying Humans for Data Entry: The Ultimate AI Automation Pipeline](/blog/ai-automation-pipeline)
+    `
   },
   {
     id: '18',
@@ -946,7 +958,9 @@ The result of our CWV optimization engagements is consistently: 15-40% increase 
 
 **Is your site failing Core Web Vitals?**
 Book a technical audit with the Controva engineering team. We will diagnose exactly which elements are failing and execute a precise remediation plan.
-`
+
+**Related reading:** [Zero-Shift Rendering & Edge Deployments: Optimizing Next.js Enterprise Environments](/blog/zero-shift-rendering-edge-deployments)
+    `
   },
   {
     id: '19',
@@ -1066,7 +1080,9 @@ In a recent audit at Controva LLC for a $3M/year Shopify merchant:
 
 **Is your Shopify store suffering from app bloat?**
 Book a performance audit with the Controva engineering team. We will measure your exact performance deficit and execute a remediation plan with measurable ROI.
-`
+
+**Related reading:** [Zero-Shift Rendering & Edge Deployments: Optimizing Next.js Enterprise Environments](/blog/zero-shift-rendering-edge-deployments)
+    `
   },
   {
     id: '21',
@@ -1604,7 +1620,9 @@ By decoupling signaling from media, scaling the system becomes straightforward:
 Off-the-shelf voice SaaS wrappers force you onto shared, congested cloud clusters with no visibility into packet loss or audio jitter. By deploying a dedicated **Kamailio + FreeSWITCH** hybrid pipeline, enterprise organizations gain total control over audio quality, security, and sub-500ms response times.
 
 **Ready to build carrier-grade AI voice agents?** Contact the Controva LLC telephony engineering team to design your custom real-time voice infrastructure.
-`
+
+**Related reading:** [The Future of Voice AI: What's Next After the AI Receptionist](/blog/future-of-voice-ai-2027-outlook)
+    `
   },
   {
     id: '132',
@@ -3047,8 +3065,8 @@ None of this works without a telephony layer capable of low-latency, full-duplex
     readTime: '8 min read',
     slug: 'mod-callcenter-freeswitch-queues',
     image: 'https://images.unsplash.com/photo-1640552435388-a54879e72b28?auto=format&fit=crop&w=800&q=80',
-    seoTitle: 'Mod_callcenter Deep Dive | Controva',
-    seoDescription: 'A practical guide to configuring FreeSWITCH mod_callcenter for skills-based routing, queue strategies, and real-time agent management.',
+    seoTitle: 'FreeSWITCH mod_callcenter: Queues, Tiers and Strategies',
+    seoDescription: 'Configure FreeSWITCH mod_callcenter queues: tiers, agent states, ring strategies, skills-based routing, overflow, abandonment and monitoring.',
     content: `
 Building a real call center queue — not just a ring group — requires genuine queue management: agent states, skills-based routing, overflow handling, and real-time reporting. FreeSWITCH's **mod_callcenter** provides this natively, but configuring it correctly for production traffic requires understanding a handful of concepts that aren't obvious from the documentation alone.
 
@@ -3265,7 +3283,9 @@ For any function that changes real-world state — booking an appointment, cance
 ---
 
 **Building a voice AI agent that needs to reliably take real actions, not just answer questions?** Controva LLC engineers function-calling integrations between LLMs and live scheduling, CRM, and business systems.
-`
+
+**Related reading:** [Agentic AI Workflows: Moving Beyond Zapier to True Autonomous Systems](/blog/agentic-ai-workflows-2026)
+    `
   },
   {
     id: '50',
@@ -4688,7 +4708,9 @@ Choosing a framework is perhaps ten percent of a production voice AI system. The
 ---
 
 **Deciding how to build your voice agent stack?** Our [AI voice agent development](/services/ai-voice-agents-usa) team builds production voice agents on Pipecat, LiveKit, and custom pipelines, connected to real carrier infrastructure through our [FreeSWITCH engineering](/services/freeswitch-development) practice.
-`
+
+**Related reading:** [The Future of Voice AI: What's Next After the AI Receptionist](/blog/future-of-voice-ai-2027-outlook)
+    `
   },
   {
     id: '72',
@@ -5055,7 +5077,9 @@ The distinction between 4xx and 5xx matters for troubleshooting. A 4xx usually m
 ---
 
 **Chasing intermittent call failures in a production platform?** Our [FreeSWITCH engineering](/services/freeswitch-development) team debugs and hardens media and signaling stacks, and our [Kamailio load balancing](/services/kamailio-load-balancing) team builds routing and failover that fails over cleanly instead of returning 503s.
-`
+
+**Related reading:** [SIP Forking Explained: Parallel and Serial Ringing for Hunt Groups and Multi-Device Users](/blog/sip-forking-parallel-serial-ringing)
+    `
   },
   {
     id: '76',
@@ -5067,8 +5091,8 @@ The distinction between 4xx and 5xx matters for troubleshooting. A 4xx usually m
     readTime: '4 min read',
     slug: 'what-is-sip-protocol-how-it-works',
     image: 'https://images.unsplash.com/photo-1548544027-1a96c4c24c7a?auto=format&fit=crop&w=800&q=80',
-    seoTitle: 'What Is SIP? The Session Initiation Protocol | Controva',
-    seoDescription: 'SIP is the signaling protocol that sets up, modifies, and ends voice and video sessions over IP.',
+    seoTitle: 'What Is SIP Protocol? How Session Initiation Protocol Works',
+    seoDescription: 'SIP starts, changes and ends voice calls over IP. See its components, key methods such as INVITE and BYE, how SDP and RTP fit in, and common problems.',
     content: `
 **SIP (Session Initiation Protocol) is the signaling protocol that starts, changes, and ends real-time sessions such as voice calls over an IP network.** It does not carry the audio itself. SIP negotiates the call; a separate protocol, RTP, carries the media. Understanding that split explains most VoIP behavior and most VoIP bugs.
 
@@ -5254,7 +5278,9 @@ Signaling succeeded, so the failure is in media: the SDP advertised a private ad
 ---
 
 **Stuck on a call-setup bug in production?** Our [FreeSWITCH engineering](/services/freeswitch-development) team traces and fixes signaling and media issues in live VoIP platforms.
-`
+
+**Related reading:** [SIP Forking Explained: Parallel and Serial Ringing for Hunt Groups and Multi-Device Users](/blog/sip-forking-parallel-serial-ringing)
+    `
   },
   {
     id: '79',
@@ -5830,7 +5856,7 @@ It reacts after failures, so a distributed attack from many IPs with few attempt
     readTime: '8 min read',
     slug: 'call-detail-records-cdr-explained',
     image: 'https://images.unsplash.com/photo-1686061593213-98dad7c599b9?auto=format&fit=crop&w=800&q=80',
-    seoTitle: 'Call Detail Records (CDR) Explained: Fields, KPIs | Controva',
+    seoTitle: 'Call Detail Records (CDR): Format, Fields and KPIs',
     seoDescription: 'What a call detail record (CDR) contains, how FreeSWITCH, Asterisk and Kamailio create them, key KPIs like ASR and ACD, and how to build a pipeline.',
     content: `A **call detail record (CDR)** is a record that a phone system writes for each call attempt. It captures who called whom, when the call started, answered, and ended, how long it lasted, which route carried it, and why it ended. CDRs are the foundation of billing, analytics, fraud detection, troubleshooting, and reporting in any VoIP platform.
 
@@ -7255,8 +7281,8 @@ Each registration refresh and call may trigger a request, so load grows with use
     readTime: '4 min read',
     slug: 'freeswitch-event-socket-esl-guide',
     image: 'https://images.unsplash.com/photo-1743090661056-e51700546169?auto=format&fit=crop&w=800&q=80',
-    seoTitle: 'FreeSWITCH Event Socket (ESL) Guide | Controva',
-    seoDescription: 'The Event Socket Library lets external programs control FreeSWITCH calls in real time.',
+    seoTitle: 'FreeSWITCH ESL Guide: Event Socket Inbound vs Outbound',
+    seoDescription: 'Control FreeSWITCH calls with the Event Socket Library (ESL): inbound vs outbound mode, common commands, useful events and patterns that hold up.',
     content: `
 **The Event Socket Library (ESL) lets your own application connect to FreeSWITCH over TCP to receive call events and issue commands, which is how most custom call-control logic is built.** It turns FreeSWITCH into a programmable media engine controlled from Python, Node.js, Go, or any language that can speak the protocol.
 
@@ -7408,7 +7434,7 @@ Why this pattern scales is explained in [FreeSWITCH horizontal scaling with Kama
     slug: 'coturn-stun-turn-server-setup',
     image: 'https://images.unsplash.com/photo-1546124404-9e7e3cac2ec1?auto=format&fit=crop&w=800&q=80',
     seoTitle: 'How to Set Up a coturn STUN/TURN Server for WebRTC and VoIP',
-    seoDescription: 'coturn is the standard open-source STUN and TURN server. This guide covers what each role does, a working configuration, credentials, firewall ports…',
+    seoDescription: 'Set up coturn for WebRTC and VoIP: STUN vs TURN, a working configuration, time-limited credentials, firewall ports, hardening and testing.',
     content: `
 **A STUN server tells a client its public address, and a TURN server relays media when a direct path is impossible. coturn implements both, and it is what most WebRTC deployments run.** If users on corporate networks or mobile data cannot connect, a correctly configured TURN server is usually the fix.
 
@@ -8546,8 +8572,8 @@ Messaging platforms should store consent, suppress opted-out numbers across chan
     readTime: '4 min read',
     slug: 'call-spoofing-prevention-guide',
     image: 'https://images.unsplash.com/photo-1602595688238-9fffe12d5af3?auto=format&fit=crop&w=800&q=80',
-    seoTitle: 'Call Spoofing Prevention | Controva',
-    seoDescription: 'Call spoofing forges the caller ID shown to the recipient. Learn how spoofing works, the harm to your brand when your number is used…',
+    seoTitle: 'Call Spoofing: How It Works and How to Prevent It',
+    seoDescription: 'How call spoofing forges caller ID, what STIR/SHAKEN does and does not prove, and what to do if you place calls or your number is being spoofed.',
     content: `
 **Call spoofing means falsifying the caller ID so that a call appears to come from a different number, often a trusted business or a local number.** Legitimate uses exist, such as a business showing its main number on calls from agents. Malicious spoofing is used for fraud, and it can damage the reputation of the number being impersonated.
 

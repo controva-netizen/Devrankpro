@@ -23,6 +23,7 @@ import BlogAdminPage from '@/pages/BlogAdminPage';
 import NotFoundPage from '@/pages/NotFoundPage';
 import { BlogProvider } from '@/context/BlogContext';
 import { useEffect } from 'react';
+import { registerWebMcpTools } from '@/lib/webmcp';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -39,6 +40,8 @@ function ScrollToTop() {
 function RemovePrerenderedHead() {
   useEffect(() => {
     document.head.querySelectorAll('[data-ssg]').forEach((n) => n.remove());
+    // Same on-load moment: expose read-only WebMCP tools to in-browser agents.
+    registerWebMcpTools();
   }, []);
   return null;
 }

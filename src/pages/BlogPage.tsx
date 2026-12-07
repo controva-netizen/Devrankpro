@@ -20,7 +20,7 @@ export default function BlogPage() {
   const regularPosts = posts.slice(1);
 
   return (
-    <div className="pt-32 pb-24 min-h-[80vh]">
+    <main className="pt-32 pb-24 min-h-[80vh]">
       <SEO 
         title="Insights & Engineering Blog | Controva LLC"
         description="In-depth technical guides on FreeSWITCH, Kamailio, SIP trunking, AI receptionist software, and low-latency voice AI architecture."
@@ -172,6 +172,6 @@ export default function BlogPage() {
         </div>
         
       </div>
-    </div>
+    </main>
   );
 }
