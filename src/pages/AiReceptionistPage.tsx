@@ -220,16 +220,18 @@ export default function AiReceptionistPage() {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'SoftwareApplication',
+        // A Service, not SoftwareApplication: Google requires a numeric price and
+        // real ratings/reviews for software markup, and we publish neither.
+        '@type': 'Service',
         name: 'Controva AI Receptionist Software',
-        applicationCategory: 'BusinessApplication',
-        operatingSystem: 'Any',
-        offers: {
-          '@type': 'Offer',
-          price: 'Contact for Pricing',
-          priceCurrency: 'USD'
+        serviceType: 'AI voice receptionist',
+        url: 'https://www.controvallc.com/services/ai-receptionist',
+        provider: {
+          '@type': 'Organization',
+          name: 'Controva LLC',
+          url: 'https://www.controvallc.com'
         },
-        description: 'Advanced AI voice receptionist software for handling inbound calls, scheduling appointments, and routing for medical practices and businesses.'
+        description:'Advanced AI voice receptionist software for handling inbound calls, scheduling appointments, and routing for medical practices and businesses.'
       },
       buildFaqPageSchema(aiReceptionistFaqs)
     ]
