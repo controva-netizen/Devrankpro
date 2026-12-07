@@ -50,7 +50,8 @@ AddType text/markdown .md
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
   # Resources advertised to agents (RFC 8288 Link headers)
-  Header always set Link "</sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\", </rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\""
+  # No inner quotes: Hostinger's server sends \" escapes through literally.
+  Header always set Link "</sitemap.xml>; rel=sitemap, </llms.txt>; rel=describedby, </rss.xml>; rel=alternate"
   # The same URL can return HTML or Markdown depending on the Accept header
   Header append Vary Accept
   # Report-only to start: nothing breaks if this misses a legitimate source,
