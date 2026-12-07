@@ -1,6 +1,8 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
+import TurndownService from 'turndown';
+import { gfm } from 'turndown-plugin-gfm';
 
 /**
  * Static site generation, with no browser.
@@ -98,6 +100,29 @@ function buildPage(template, rendered) {
   return replaceRoot(page, body);
 }
 
+// ── Markdown for agents ───────────────────────────────────────────────────
+// Agents that send `Accept: text/markdown` get <route>/index.md instead of HTML
+// (see .htaccess / server.js). It is the page's <main> content only, which cuts
+// token cost versus the full HTML shell.
+function toMarkdown(html) {
+  // Pages wrap their content in <main>; blog posts use <article> instead.
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i) || html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/i);
+  if (!main) return null;
+  const td = new TurndownService({ headingStyle: 'atx', codeBlockStyle: 'fenced', bulletListMarker: '-' });
+  td.use(gfm);
+  td.remove(['script', 'style', 'svg', 'noscript', 'button', 'form', 'iframe', 'video', 'nav']);
+  const title = html.match(/<title[^>]*>([^<]*)<\/title>/i)?.[1] ?? '';
+  const desc = html.match(/<meta\s[^>]*name="description"[^>]*content="([^"]*)"/i)?.[1] ?? '';
+  const canon = html.match(/<link\s[^>]*rel="canonical"[^>]*href="([^"]+)"/i)?.[1] ?? '';
+  const unesc = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+  const q = (s) => JSON.stringify(unesc(s));
+  const front = `---\ntitle: ${q(title)}\ndescription: ${q(desc)}\ncanonical: ${q(canon)}\n---\n\n`;
+  // Animated headings render one <span> per word with no whitespace between them.
+  const inner = main[1].replace(/<\/span>\s*<span\b/g, '</span> <span');
+  const body = td.turndown(inner).replace(/\n{3,}/g, '\n\n').trim();
+  return `${front}${body}\n`;
+}
+
 // ── Main ──────────────────────────────────────────────────────────────────
 async function main() {
   if (!fs.existsSync(path.join(distPath, 'index.html'))) {
@@ -124,6 +149,8 @@ async function main() {
       const dir = route === '/' ? distPath : path.join(distPath, route.slice(1));
       fs.mkdirSync(dir, { recursive: true });
       fs.writeFileSync(path.join(dir, 'index.html'), page, 'utf-8');
+      const md = toMarkdown(page);
+      if (md) fs.writeFileSync(path.join(dir, 'index.md'), md, 'utf-8');
       ok++;
       if (ok <= 12 || route.endsWith('session-border-controller-architecture')) {
         console.log(`   ok ${route}  (${(page.length / 1024).toFixed(1)} KB)`);
@@ -132,6 +159,17 @@ async function main() {
       failed.push(route);
       console.error(`   FAILED ${route}: ${err.stack || err.message}`);
     }
+  }
+
+  // Real 404 page: the web server serves dist/404.html with HTTP 404 for any URL
+  // that is not a generated route (instead of the SPA shell with HTTP 200).
+  try {
+    const { html } = await render('/__not-found__');
+    fs.writeFileSync(path.join(distPath, '404.html'), buildPage(template, html), 'utf-8');
+    console.log('   ok /404.html (served with HTTP 404 for unknown URLs)');
+  } catch (err) {
+    failed.push('/404.html');
+    console.error(`   FAILED 404.html: ${err.stack || err.message}`);
   }
 
   console.log(`\nStatic generation finished: ${ok}/${routes.length} routes written.`);

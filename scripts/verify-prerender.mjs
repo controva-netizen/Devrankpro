@@ -65,6 +65,18 @@ for (const [title, routes] of titles) {
   if (routes.length > 1) problems.push(`duplicate <title> "${title}" on ${routes.length} pages: ${routes.slice(0, 4).join(', ')}`);
 }
 
+// Agent-readiness artifacts: a real 404 page and Markdown twins of the pages.
+if (!fs.existsSync(path.join(distPath, '404.html'))) problems.push('404.html missing (unknown URLs would not return a real 404)');
+else if (!/noindex/i.test(fs.readFileSync(path.join(distPath, '404.html'), 'utf-8'))) problems.push('404.html is not noindex');
+let mdCount = 0;
+for (const { route, file } of all) {
+  const md = path.join(path.dirname(file), 'index.md');
+  if (!fs.existsSync(md)) { problems.push(`${route}: index.md (Markdown for agents) missing`); continue; }
+  mdCount++;
+  if (fs.statSync(md).size < 300) problems.push(`${route}: index.md is suspiciously small`);
+}
+console.log(`Checked ${mdCount} Markdown pages and the 404 page.`);
+
 console.log(`Checked ${checked} prerendered pages.`);
 if (problems.length) {
   console.error(`\n${problems.length} problem(s):`);

@@ -4,6 +4,7 @@
 
 # ── Allow all major crawlers & Google Ads bots ───────────
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 
 User-agent: AdsBot-Google
