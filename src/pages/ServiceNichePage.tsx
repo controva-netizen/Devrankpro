@@ -21,7 +21,7 @@ const SEO_TITLE_OVERRIDES: Record<string, string> = {
   'healthcare-voip-usa': 'HIPAA-Compliant VoIP for Healthcare | Controva LLC',
   'webrtc-development-usa': 'Custom WebRTC Application Development | Controva LLC',
   'hire-voip-developers': 'Hire VoIP Developers: SIP, FreeSWITCH, Kamailio | Controva',
-  'hire-webrtc-developers': 'Hire WebRTC Developers for Voice and Video | Controva',
+  'hire-webrtc-developers': 'Hire WebRTC Developers: Development & Consulting | Controva',
 };
 
 export default function ServiceNichePage() {

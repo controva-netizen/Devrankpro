@@ -846,7 +846,7 @@ export const nicheServices: NicheService[] = [
     slug: 'hire-webrtc-developers',
     title: 'Hire WebRTC Developers',
     heroTagline: 'Real-Time Voice and Video Engineering',
-    description: 'Hire WebRTC developers to build browser and mobile voice and video: softphones, click-to-call, SFU-based conferencing, and gateways that bridge WebRTC to SIP and the PSTN.',
+    description: 'Hire WebRTC developers for WebRTC development services and consulting: browser and mobile voice and video, softphones, click-to-call and SIP gateways.',
     keywords: 'hire webrtc developers, hire webrtc developer, webrtc developers for hire, webrtc development company, webrtc softphone development, sip.js developer, webrtc to sip gateway',
     benefits: [
       'Browser voice and video with no plugins or installs',
@@ -868,6 +868,19 @@ export const nicheServices: NicheService[] = [
           'STUN and TURN (such as coturn) deployment, so media connects through restrictive networks',
           'Noise suppression and audio quality tuning',
           'Telehealth and support-desk calling flows, with compliance requirements in mind'
+        ]
+      },
+      {
+        heading: 'WebRTC development services and consulting',
+        paragraphs: [
+          'Some teams need a full WebRTC application built. Others need an experienced engineer to review what they already have. We do both, as a development company and as a consulting partner.'
+        ],
+        bullets: [
+          'WebRTC application development: browser and mobile voice and video built to your requirements',
+          'WebRTC consulting: architecture reviews, SFU or MCU selection, and scaling plans before you build',
+          'Performance and reliability audits of an existing WebRTC product, including connection failures and audio quality',
+          'TURN and STUN infrastructure design, deployment and tuning',
+          'SIP and PSTN integration for WebRTC products that must reach real phone numbers'
         ]
       },
       {
