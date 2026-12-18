@@ -5084,23 +5084,106 @@ The distinction between 4xx and 5xx matters for troubleshooting. A 4xx usually m
   {
     id: '76',
     title: 'What Is SIP? The Session Initiation Protocol Explained for Engineers',
-    excerpt: 'SIP is the signaling protocol that sets up, modifies, and ends voice and video sessions over IP. This guide explains how SIP works, what its core components do, and where it fits next to RTP, SDP, and WebRTC.',
+    excerpt: 'SIP is the signaling protocol that sets up, modifies, and ends voice and video sessions over IP. This guide explains SIP methods and requests, response codes, a real message example, the call flow, and where SIP fits next to RTP, SDP, and WebRTC.',
     category: 'VoIP Engineering',
     author: 'Telephony Engineering Team',
     date: 'Sep 24, 2026',
-    readTime: '4 min read',
+    updated: 'Dec 16, 2026',
+    readTime: '7 min read',
     slug: 'what-is-sip-protocol-how-it-works',
     image: 'https://images.unsplash.com/photo-1548544027-1a96c4c24c7a?auto=format&fit=crop&w=800&q=80',
-    seoTitle: 'What Is SIP Protocol? How Session Initiation Protocol Works',
-    seoDescription: 'SIP starts, changes and ends voice calls over IP. See its components, key methods such as INVITE and BYE, how SDP and RTP fit in, and common problems.',
-    content: `
-**SIP (Session Initiation Protocol) is the signaling protocol that starts, changes, and ends real-time sessions such as voice calls over an IP network.** It does not carry the audio itself. SIP negotiates the call; a separate protocol, RTP, carries the media. Understanding that split explains most VoIP behavior and most VoIP bugs.
+    seoTitle: 'What Is SIP? Methods, Call Flow and How It Works | Controva',
+    seoDescription: 'SIP starts, changes and ends calls over IP. Learn SIP methods and requests, response codes, an example INVITE, the call flow, components, and common problems.',
+    content: `**SIP (Session Initiation Protocol) is the signaling protocol that starts, changes, and ends real-time sessions such as voice calls over an IP network.** It does not carry the audio itself. SIP negotiates the call; a separate protocol, RTP, carries the media. Understanding that split explains most VoIP behavior and most VoIP bugs.
 
-## How SIP Works in One Paragraph
+SIP is defined by the IETF in RFC 3261 and extended by many later RFCs. It is the signaling protocol behind most business phone systems, SIP trunks, and carrier voice networks.
+
+## How SIP works in one paragraph
 
 SIP is a text-based, request/response protocol modeled on HTTP. A device sends a request such as \`INVITE\`, and the far side answers with a numbered response such as \`180 Ringing\` or \`200 OK\`. Along the way, the two sides exchange a description of the media they can handle using SDP, then audio flows directly between them over RTP. When one side hangs up, a \`BYE\` request ends the session.
 
-## The Core Components
+## SIP requests and responses
+
+Everything in SIP is either a **request** or a **response**.
+
+* A **request** names a method (what you want to do) and a target, written as a SIP URI such as \`sip:alice@example.com\`.
+* A **response** carries a three-digit status code that says what happened.
+
+Response codes group by their first digit:
+
+| Class | Meaning | Examples |
+|---|---|---|
+| **1xx** | Provisional: working on it | 100 Trying, 180 Ringing, 183 Session Progress |
+| **2xx** | Success | 200 OK |
+| **3xx** | Redirection | 301 Moved Permanently, 302 Moved Temporarily |
+| **4xx** | Client error | 401 Unauthorized, 403 Forbidden, 404 Not Found, 408 Request Timeout |
+| **5xx** | Server error | 500 Server Internal Error, 503 Service Unavailable |
+| **6xx** | Global failure | 603 Decline |
+
+Our guide to [SIP response codes](/blog/sip-response-codes-403-408-503-troubleshooting) explains the ones you will meet most often.
+
+## SIP methods
+
+A method is the verb of a SIP request. RFC 3261 defines six core methods, and extensions add more.
+
+| Method | Purpose | Defined in |
+|---|---|---|
+| **INVITE** | Start a session, or change one that is active (a re-INVITE) | RFC 3261 |
+| **ACK** | Confirm the final response to an INVITE | RFC 3261 |
+| **BYE** | End an established session | RFC 3261 |
+| **CANCEL** | Abandon an INVITE that has not been answered | RFC 3261 |
+| **REGISTER** | Tell a registrar where a user can be reached | RFC 3261 |
+| **OPTIONS** | Ask what the far end supports; often used as a keep-alive | RFC 3261 |
+| **PRACK** | Acknowledge a provisional response reliably | RFC 3262 |
+| **UPDATE** | Change session parameters before the call is answered | RFC 3311 |
+| **REFER** | Ask the other party to contact a third party, used for call transfer | RFC 3515 |
+| **SUBSCRIBE** and **NOTIFY** | Subscribe to and deliver event notifications, such as presence or voicemail lamps | RFC 6665 |
+| **PUBLISH** | Publish event state such as presence | RFC 3903 |
+| **MESSAGE** | Send an instant message | RFC 3428 |
+| **INFO** | Carry mid-session information such as DTMF in some setups | RFC 6086 |
+
+The full flow of the most important method is in [SIP INVITE call flow explained](/blog/sip-invite-call-flow-explained).
+
+## What a SIP message looks like
+
+Here is a simplified INVITE, using documentation addresses:
+
+\`\`\`
+INVITE sip:bob@example.com SIP/2.0
+Via: SIP/2.0/UDP 203.0.113.10:5060;branch=z9hG4bK776asdhds
+Max-Forwards: 70
+From: "Alice" <sip:alice@example.com>;tag=1928301774
+To: <sip:bob@example.com>
+Call-ID: a84b4c76e66710@203.0.113.10
+CSeq: 314159 INVITE
+Contact: <sip:alice@203.0.113.10:5060>
+Content-Type: application/sdp
+Content-Length: 142
+
+(SDP body here)
+\`\`\`
+
+* **Via** records the path the request took, so responses can return the same way.
+* **From** and **To** identify the parties.
+* **Call-ID** and the From/To tags identify the dialog, so both sides know which call a message belongs to.
+* **CSeq** orders requests inside a dialog.
+* **Contact** says where to send later requests directly.
+* The **body** carries SDP. A full reference to the headers is in our [SIP headers guide](/blog/sip-headers-reference-guide).
+
+## A SIP call session, step by step
+
+A simple call between two phones follows this pattern:
+
+1. Alice's phone sends \`INVITE\` to Bob, with an SDP offer.
+2. The network replies \`100 Trying\`, then Bob's phone replies \`180 Ringing\`.
+3. Bob answers. His phone sends \`200 OK\` with an SDP answer.
+4. Alice's phone sends \`ACK\`.
+5. Audio now flows in both directions over **RTP**, directly between the two sides or through a media server.
+6. When Bob hangs up, his phone sends \`BYE\`, and Alice's replies \`200 OK\`.
+
+The session ends there. The signaling and the audio take different network paths, which is why a call can ring perfectly and still have no sound.
+
+## The core components
 
 | Component | Role |
 | --- | --- |
@@ -5111,41 +5194,69 @@ SIP is a text-based, request/response protocol modeled on HTTP. A device sends a
 | Session border controller | Secures and normalizes SIP at the network edge (see [SBC architecture](/blog/session-border-controller-architecture)) |
 | Back-to-back user agent (B2BUA) | Terminates one call leg and originates another, used by PBXs and media servers such as FreeSWITCH |
 
-## The Most Important SIP Methods
-
-* **INVITE** starts a session. See the full flow in [SIP INVITE call flow explained](/blog/sip-invite-call-flow-explained).
-* **ACK** confirms the final response to an INVITE.
-* **BYE** ends an established session.
-* **CANCEL** abandons an INVITE that has not been answered.
-* **REGISTER** tells a registrar where the user is reachable.
-* **OPTIONS** asks what the far end supports, and is widely used as a keep-alive and health check.
-
-## SIP, SDP, and RTP: Who Does What
+## SIP, SDP, and RTP: who does what
 
 SIP carries the conversation about the call. Inside the SIP body, **SDP** describes codecs, IP addresses, and ports (covered in [SDP offer/answer explained](/blog/sdp-offer-answer-explained)). Then **RTP** moves the audio packets, optionally protected by SRTP (see [RTP and SRTP voice encryption](/blog/rtp-srtp-voice-encryption-explained)). Because signaling and media take different paths, NAT and firewalls often break one and not the other, which is the cause of one-way audio.
+
+## SIP transports and ports
+
+SIP can run over several transports:
+
+* **UDP**, the traditional default, on port 5060
+* **TCP**, on port 5060, useful for large messages
+* **TLS**, on port 5061, which encrypts signaling
+* **WebSocket**, used to carry SIP in browsers
+
+Encrypting signaling with TLS and media with SRTP is the standard way to secure SIP. See [SIP over TLS and SRTP](/blog/sip-tls-srtp-secure-voip-setup).
 
 ## SIP vs WebRTC
 
 WebRTC is a browser technology for real-time media, but it deliberately leaves signaling undefined. Many WebRTC systems use SIP over WebSocket or bridge to SIP through a gateway. The full comparison is in [WebRTC vs SIP](/blog/webrtc-vs-sip-protocol-comparison).
 
-## Common SIP Problems
+## SIP trunking
+
+A **SIP trunk** is a SIP connection between your phone system and a carrier. It replaces older physical lines such as PRI and lets a single connection carry many calls and many phone numbers. See our [SIP trunking buyer's guide](/blog/sip-trunking-buyers-guide-2026) and the comparison of [SIP trunks vs PRI](/blog/sip-trunk-vs-pri-differences-migration).
+
+## Common SIP problems
 
 * One-way or no audio caused by NAT, SDP addresses, or [SIP ALG](/blog/sip-alg-what-it-is-how-to-disable)
 * Registration failures from wrong credentials or blocked ports
 * Unexpected rejections, which are decoded in [SIP response codes](/blog/sip-response-codes-403-408-503-troubleshooting)
 * Poor audio quality, covered in [VoIP quality testing](/blog/voip-quality-testing-mos-jitter-packet-loss)
 
-## Frequently Asked Questions
+When you are debugging, capture the actual SIP messages. Our guide to [SIP capture with Homer and HEP](/blog/voip-monitoring-homer-hep-sip-capture) shows how to do this at scale.
 
-**Is SIP the same as VoIP?** No. VoIP is the general idea of voice over IP. SIP is one signaling protocol used to implement it.
+## Frequently asked questions
 
-**What port does SIP use?** UDP and TCP port 5060 for unencrypted signaling and TCP port 5061 for SIP over TLS are the conventional defaults.
+### Is SIP the same as VoIP?
+No. VoIP is the general idea of voice over IP. SIP is one signaling protocol used to implement it.
 
-**Does SIP carry the voice?** No. Voice travels over RTP, negotiated through SDP.
+### What port does SIP use?
+UDP and TCP port 5060 for unencrypted signaling and TCP port 5061 for SIP over TLS are the conventional defaults.
+
+### Does SIP carry the voice?
+No. Voice travels over RTP, negotiated through SDP.
+
+### What are the main SIP methods?
+INVITE, ACK, BYE, CANCEL, REGISTER and OPTIONS are the core six. Others such as REFER, SUBSCRIBE, NOTIFY and MESSAGE add transfer, event and messaging features.
+
+### Is SIP secure?
+SIP by default is not encrypted. Use TLS for signaling and SRTP for audio, and add protections such as authentication, rate limiting and an SBC at the edge. See [VoIP security best practices](/blog/voip-security-best-practices).
+
+### What is the difference between SIP and H.323?
+Both set up real-time sessions. H.323 is an older, more complex standard from the telephony world. SIP is simpler, text-based and now far more widely used.
+
+## References
+
+* [RFC 3261: SIP: Session Initiation Protocol](https://datatracker.ietf.org/doc/html/rfc3261)
+* [RFC 3262: Reliability of Provisional Responses](https://datatracker.ietf.org/doc/html/rfc3262)
+* [RFC 3515: The SIP REFER Method](https://datatracker.ietf.org/doc/html/rfc3515)
+* [RFC 6665: SIP-Specific Event Notification](https://datatracker.ietf.org/doc/html/rfc6665)
+* [RFC 8866: SDP: Session Description Protocol](https://datatracker.ietf.org/doc/html/rfc8866)
 
 ---
 
-**Building or fixing a SIP platform?** Our [custom VoIP development](/services/custom-voip-development) team designs SIP infrastructure end to end, and our [Kamailio load balancing](/services/kamailio-load-balancing) team builds the routing layer that keeps it reliable at scale.
+**Building or fixing a SIP platform?** Our [custom VoIP development](/services/custom-voip-development) team designs SIP infrastructure end to end, our [Kamailio load balancing](/services/kamailio-load-balancing) team builds the routing layer that keeps it reliable at scale, and you can [hire VoIP developers](/services/hire-voip-developers) for a defined project.
 `
   },
   {
@@ -5359,19 +5470,21 @@ Interop problems often come from vendors using headers differently. A session bo
   {
     id: '80',
     title: 'SDP Offer/Answer Explained: How VoIP Endpoints Negotiate Codecs and Media',
-    excerpt: 'SDP describes the media in a SIP call: codecs, IP address, and ports. Learn how the offer/answer model works, how to read an SDP body, and the mistakes that cause one-way audio and failed codec negotiation.',
+    excerpt: 'SDP describes the media in a SIP call: codecs, IP address, and ports. Learn how to read an SDP body, how the offer/answer model works, how hold and re-INVITE change it, and the mistakes that cause one-way audio and failed codec negotiation.',
     category: 'VoIP Engineering',
     author: 'Telephony Engineering Team',
     date: 'Sep 28, 2026',
-    readTime: '4 min read',
+    updated: 'Dec 16, 2026',
+    readTime: '6 min read',
     slug: 'sdp-offer-answer-explained',
     image: 'https://images.unsplash.com/photo-1714846201700-35b42d937158?auto=format&fit=crop&w=800&q=80',
-    seoTitle: 'SDP Offer/Answer Explained | Controva',
-    seoDescription: 'SDP describes the media in a SIP call: codecs, IP address, and ports. Learn how the offer/answer model works, how to read an SDP body…',
-    content: `
-**SDP (Session Description Protocol) is the text format SIP uses to describe the media of a call: which codecs each side supports, where to send audio, and in which direction.** SIP carries the SDP, and two parties use an offer/answer exchange to agree on a single media configuration.
+    seoTitle: 'SDP Offer/Answer Explained: Fields and Examples | Controva',
+    seoDescription: 'Learn how SDP works in SIP: reading an SDP body line by line, the offer/answer model, early vs late offer, hold, WebRTC attributes and one-way audio fixes.',
+    content: `**SDP (Session Description Protocol) is the text format SIP uses to describe the media of a call: which codecs each side supports, where to send audio, and in which direction.** SIP carries the SDP, and two parties use an offer/answer exchange to agree on a single media configuration.
 
-## Reading an SDP Body
+SDP does not carry any media and does not set up a call by itself. It is only a description. It is defined in RFC 8866 (which replaced RFC 4566), and the offer/answer rules are in RFC 3264.
+
+## Reading an SDP body
 
 \`\`\`
 v=0
@@ -5387,25 +5500,63 @@ a=ptime:20
 a=sendrecv
 \`\`\`
 
-* **c=** is the connection address where media should be sent. A wrong or private address here is a leading cause of one-way audio.
-* **m=audio 16384 RTP/AVP 0 8 101** means audio on UDP port 16384, offering payload types 0, 8, and 101 in order of preference.
-* **a=rtpmap** maps each payload type to a codec and clock rate.
-* **telephone-event** carries DTMF digits in RTP (RFC 2833/4733 style).
-* **a=sendrecv, sendonly, recvonly, inactive** set the direction, which is how hold works.
+Each line is \`type=value\`. The main ones:
 
-## The Offer/Answer Model
+| Line | Meaning |
+|---|---|
+| \`v=\` | Protocol version, always 0 |
+| \`o=\` | Origin: who created the session, a session ID and version, and an address |
+| \`s=\` | Session name, often just \`-\` |
+| \`c=\` | **Connection address**: where media should be sent. A wrong or private address here is a leading cause of one-way audio |
+| \`t=\` | Timing; \`0 0\` means not time-limited |
+| \`m=\` | **Media description**: type, port, transport profile and payload types |
+| \`a=\` | Attributes that add detail to the session or a media line |
+
+In the example, \`m=audio 16384 RTP/AVP 0 8 101\` means audio on UDP port 16384, offering payload types 0, 8, and 101 in order of preference.
+
+### Common attributes
+
+| Attribute | What it does |
+|---|---|
+| \`a=rtpmap\` | Maps each payload type to a codec and clock rate |
+| \`a=fmtp\` | Gives codec-specific parameters |
+| \`a=ptime\` | Preferred packet length in milliseconds |
+| \`a=sendrecv\`, \`sendonly\`, \`recvonly\`, \`inactive\` | Set the direction of media, which is how hold works |
+| \`telephone-event\` | Carries DTMF digits in RTP (see RFC 4733) |
+| \`a=crypto\` | SRTP keys in SDES-style setups |
+| \`a=fingerprint\` and \`a=setup\` | DTLS-SRTP parameters, used by WebRTC |
+| \`a=ice-ufrag\`, \`a=ice-pwd\`, \`a=candidate\` | ICE details used for NAT traversal |
+| \`a=rtcp-mux\` | Send RTP and RTCP on the same port |
+
+## The offer/answer model
 
 1. The caller's INVITE contains an **offer** listing its codecs in preference order.
 2. The callee picks codecs it also supports and returns an **answer** with the chosen subset.
 3. Both sides now send RTP to the address and port in the other side's SDP.
 
-The answer can only choose from what was offered. If there is no overlap, the callee responds **488 Not Acceptable Here** (see [SIP response codes](/blog/sip-response-codes-403-408-503-troubleshooting)).
+The answer can only choose from what was offered. It must have the same number of \`m=\` lines, in the same order, as the offer. If there is no overlap in codecs, the callee responds **488 Not Acceptable Here** (see [SIP response codes](/blog/sip-response-codes-403-408-503-troubleshooting)). A side can also refuse one media stream, for example video, by answering it with port \`0\`.
 
-## Late Offer vs Early Offer
+The exchange rides on the SIP messages described in [what SIP is and how it works](/blog/what-is-sip-protocol-how-it-works): the offer in the INVITE, the answer in the 200 OK (or in a provisional response).
+
+## Early offer vs late offer
 
 With **early offer**, the INVITE carries the SDP. With **late offer**, the INVITE has none and the offer arrives in the 200 OK, with the answer in the ACK. Late offer is legal but trips up equipment that assumes early offer, and it complicates media handling in gateways.
 
-## Common Failure Modes
+## Hold, transfer and re-INVITEs
+
+SDP is not only used at call setup. Any later change to the call is another offer/answer exchange, usually in a **re-INVITE**.
+
+* **Hold:** one side re-offers with \`a=sendonly\` (or \`a=inactive\`), and the other answers \`recvonly\` or \`inactive\`.
+* **Resume:** a new offer switches back to \`a=sendrecv\`.
+* **Codec or address change:** a re-INVITE carries a new SDP with the new details, which happens during transfers or when media moves between servers.
+
+Many one-way-audio bugs that only appear after hold or transfer are caused by a re-INVITE whose direction or address was handled incorrectly.
+
+## SDP in WebRTC
+
+WebRTC uses the same format with more attributes. A browser's offer includes ICE candidates, DTLS fingerprints, \`a=rtcp-mux\`, and \`a=group:BUNDLE\` to send audio and video over one connection. When you bridge WebRTC to SIP, a gateway has to translate between this form and the plainer SDP a SIP phone expects. See our guides to [WebRTC to SIP gateways](/blog/webrtc-to-sip-gateway-architecture) and [WebRTC vs SIP](/blog/webrtc-vs-sip-protocol-comparison).
+
+## Common failure modes
 
 | Problem | Cause |
 | --- | --- |
@@ -5414,23 +5565,47 @@ With **early offer**, the INVITE carries the SDP. With **late offer**, the INVIT
 | DTMF not detected | Mismatched telephone-event payload type or in-band vs out-of-band handling |
 | Call goes silent on hold or transfer | Re-INVITE direction or address handled incorrectly |
 | Choppy audio | Different \`ptime\` values or transcoding load (see [G.711 vs G.729](/blog/g711-vs-g729-codec-bandwidth)) |
+| Video rejected | The answer did not include the video \`m=\` line, or set its port to 0 |
 
 ## Encryption in SDP
 
 For SRTP, SDP carries key material or fingerprints. WebRTC uses DTLS-SRTP, which is negotiated through SDP fingerprints and ICE candidates. See [RTP and SRTP voice encryption](/blog/rtp-srtp-voice-encryption-explained).
 
-## Practical Advice
+## Practical advice
 
 * Offer a short, ordered codec list rather than everything you support
 * Keep \`ptime\` consistent end to end where possible
 * Let a media relay such as RTPengine rewrite addresses at the network edge (see [open-source SBC with Kamailio and RTPengine](/blog/open-source-sbc-kamailio-rtpengine))
 * Capture both signaling and media when debugging, since the SDP alone does not prove packets flowed
+* Test hold, resume and transfer, not just a basic call
 
-For the signaling that carries SDP, start with [what SIP is and how it works](/blog/what-is-sip-protocol-how-it-works).
+## Frequently asked questions
+
+### What is SDP in SIP?
+SDP is the text format SIP uses to describe the media in a session: codecs, addresses, ports and direction.
+
+### Is SDP a protocol that sets up calls?
+No. SDP only describes media. SIP, or another protocol, carries it.
+
+### What is the difference between an SDP offer and an answer?
+The offer lists what the sender can do. The answer says which of those options the receiver accepts. The answer can only choose from what was offered.
+
+### Which port does SDP use?
+SDP itself uses none. It travels inside SIP messages, and the \`m=\` line states the port for the media.
+
+### Why do I get one-way audio?
+Usually the address in the \`c=\` line is not reachable by the other side because of NAT, or RTP ports are blocked. A media relay or ICE usually fixes it.
+
+## References
+
+* [RFC 8866: SDP: Session Description Protocol](https://datatracker.ietf.org/doc/html/rfc8866)
+* [RFC 3264: An Offer/Answer Model with SDP](https://datatracker.ietf.org/doc/html/rfc3264)
+* [RFC 4733: RTP Payload for DTMF Digits](https://datatracker.ietf.org/doc/html/rfc4733)
+* [RFC 3261: SIP: Session Initiation Protocol](https://datatracker.ietf.org/doc/html/rfc3261)
 
 ---
 
-**Need media handling that just works across carriers and NAT?** Our [FreeSWITCH development](/services/freeswitch-development) team builds media servers with correct codec negotiation, transcoding, and relay behavior.
+**Need media handling that just works across carriers and NAT?** Our [FreeSWITCH development](/services/freeswitch-development) team builds media servers with correct codec negotiation, transcoding, and relay behavior, and you can [hire VoIP developers](/services/hire-voip-developers) to debug an existing system.
 `
   },
   {
@@ -5852,7 +6027,7 @@ It reacts after failures, so a distributed attack from many IPs with few attempt
     category: 'VoIP Engineering',
     author: 'Telephony Engineering Team',
     date: 'Oct 05, 2026',
-    updated: 'Nov 18, 2026',
+    updated: 'Dec 16, 2026',
     readTime: '8 min read',
     slug: 'call-detail-records-cdr-explained',
     image: 'https://images.unsplash.com/photo-1686061593213-98dad7c599b9?auto=format&fit=crop&w=800&q=80',
@@ -5886,6 +6061,44 @@ Exact fields vary by system, but most CDRs include:
 | **Rate and cost** | Price per minute and computed charge, if rated |
 
 Some platforms add quality data such as jitter and packet loss, and custom tags like campaign ID.
+
+## Call detail record example
+
+Exact fields vary by platform, but a typical record for one completed call looks like this:
+
+| Field | Example value |
+|---|---|
+| Call ID | \`a84b4c76e66710@203.0.113.10\` |
+| Start time | \`2026-12-01 14:02:11 UTC\` |
+| Answer time | \`2026-12-01 14:02:15 UTC\` |
+| End time | \`2026-12-01 14:07:40 UTC\` |
+| Duration | \`329\` seconds (start to end) |
+| Billable seconds | \`325\` (answer to end) |
+| Calling number | \`+14155550100\` |
+| Called number | \`+442071230000\` |
+| Direction | \`outbound\` |
+| Hangup cause | \`NORMAL_CLEARING\` |
+| Trunk or carrier | \`carrier-a\` |
+
+Notice that duration and billable seconds differ: duration counts ringing time, while billable time starts when the call is answered. In a CSV export the same call is one row with these fields in columns.
+
+## CDR types and use cases
+
+People use "CDR" for several related things:
+
+* **Billing CDRs** record what a customer used so it can be rated and invoiced.
+* **Signaling CDRs** are built from SIP messages and show how each call was set up and why it ended.
+* **Media quality records** add measurements such as jitter and packet loss, usually from RTCP.
+* **Carrier or network CDRs** are produced by the switches and carriers you connect to, and are what you reconcile against their invoices.
+
+Common uses include:
+
+1. **Billing and rating** for customers or internal cost allocation
+2. **Fraud detection**, such as spikes of calls to expensive destinations
+3. **Capacity planning**, by finding peak concurrent calls
+4. **Quality and SLA reporting**, such as answer rates and call setup success
+5. **Troubleshooting**, tracing a single customer complaint to one call
+6. **Compliance and retention**, where rules require call records to be kept
 
 ## CDR vs call log vs SIP trace
 
@@ -6013,6 +6226,15 @@ It depends on law, contract, and business need. Billing and dispute handling usu
 
 ### Can CDRs be used as evidence?
 CDRs can support investigations and disputes, but their weight depends on how they were generated, stored, and protected, and on local law. Keep records secure and unaltered.
+
+### What is the full form of CDR?
+CDR stands for **Call Detail Record**. It is also called a call data record. It is a record of the details of one call, such as who called whom, when, and for how long.
+
+### What is a call detail record used for?
+Billing, fraud detection, capacity planning, quality reporting, troubleshooting and compliance.
+
+### What is the difference between a CDR and a call log?
+A call log is what a user sees on a phone. A CDR is a structured record produced by the phone system or carrier, with more fields, and is used for billing and analysis.
 
 ## References
 
@@ -7426,30 +7648,54 @@ Why this pattern scales is explained in [FreeSWITCH horizontal scaling with Kama
   {
     id: '106',
     title: 'How to Set Up a coturn STUN/TURN Server for WebRTC and VoIP',
-    excerpt: 'coturn is the standard open-source STUN and TURN server. This guide covers what each role does, a working configuration, credentials, firewall ports, and how to test that relaying actually works.',
+    excerpt: 'coturn is the standard open-source STUN and TURN server. This guide covers installation, a working configuration, time-limited credentials with code, firewall ports, testing, and how to troubleshoot calls that will not connect.',
     category: 'VoIP Engineering',
     author: 'Telephony Engineering Team',
     date: 'Oct 24, 2026',
-    readTime: '4 min read',
+    updated: 'Dec 16, 2026',
+    readTime: '6 min read',
     slug: 'coturn-stun-turn-server-setup',
     image: 'https://images.unsplash.com/photo-1546124404-9e7e3cac2ec1?auto=format&fit=crop&w=800&q=80',
-    seoTitle: 'How to Set Up a coturn STUN/TURN Server for WebRTC and VoIP',
-    seoDescription: 'Set up coturn for WebRTC and VoIP: STUN vs TURN, a working configuration, time-limited credentials, firewall ports, hardening and testing.',
-    content: `
-**A STUN server tells a client its public address, and a TURN server relays media when a direct path is impossible. coturn implements both, and it is what most WebRTC deployments run.** If users on corporate networks or mobile data cannot connect, a correctly configured TURN server is usually the fix.
+    seoTitle: 'coturn Setup: Install and Configure a TURN Server | Controva',
+    seoDescription: 'Step-by-step coturn setup for WebRTC and VoIP: install, turnserver.conf, time-limited credentials, firewall ports, TLS on 443, testing and troubleshooting.',
+    content: `**A STUN server tells a client its public address, and a TURN server relays media when a direct path is impossible. coturn implements both, and it is what most WebRTC deployments run.** If users on corporate networks or mobile data cannot connect, a correctly configured TURN server is usually the fix.
 
-## STUN vs TURN in One Minute
+coturn is a free, open-source server that implements STUN and TURN (RFC 8489 and RFC 8656) and supports UDP, TCP, TLS and DTLS transports. This guide takes you from installation to a tested setup.
+
+## STUN vs TURN in one minute
 
 * **STUN** answers "what address do you see me as?" It is cheap and carries no media.
 * **TURN** allocates a relay address on the server and forwards media through it. It works through strict NAT and firewalls but uses your bandwidth.
 
 ICE tries direct paths first, then STUN-derived ones, and falls back to TURN. The full process is in [NAT traversal with STUN, TURN, and ICE](/blog/nat-traversal-stun-turn-ice-voip).
 
-## Installation and Core Configuration
+### Do you need your own TURN server?
 
-Install coturn from your distribution, enable the service, and edit \`/etc/turnserver.conf\`:
+Public STUN servers exist and are fine for development. TURN is different: a relay uses real bandwidth, so there is no free public service you should depend on in production. If a meaningful share of your users sit behind symmetric NAT, corporate firewalls, or mobile carrier networks, you need TURN. For a production WebRTC or SIP-over-WebRTC product, plan on running your own, or paying a hosted TURN provider.
 
+## What you need before you start
+
+* A Linux server with a **public IP address** and a DNS name such as \`turn.example.com\`
+* A TLS certificate for that name (Let's Encrypt works well)
+* Firewall access to the ports listed below
+* A way for your application to generate short-lived credentials
+
+## Installation
+
+On Debian and Ubuntu:
+
+\`\`\`bash
+sudo apt update
+sudo apt install coturn
 \`\`\`
+
+Enable the service. On many Debian and Ubuntu releases the package ships disabled until you set \`TURNSERVER_ENABLED=1\` in \`/etc/default/coturn\`; check your release's notes. Then start it with \`sudo systemctl enable --now coturn\`.
+
+## Core configuration
+
+Edit \`/etc/turnserver.conf\`:
+
+\`\`\`ini
 listening-port=3478
 tls-listening-port=5349
 listening-ip=0.0.0.0
@@ -7467,13 +7713,55 @@ no-multicast-peers
 no-cli
 \`\`\`
 
+What the main options do:
+
+| Option | Purpose |
+|---|---|
+| \`external-ip\` | The address clients should send media to. Behind NAT, use \`PUBLIC/PRIVATE\` so coturn knows both |
+| \`realm\` | The authentication realm, normally your TURN hostname |
+| \`use-auth-secret\` and \`static-auth-secret\` | Enable time-limited credentials derived from a shared secret |
+| \`min-port\`, \`max-port\` | The UDP range used for relay allocations |
+| \`cert\`, \`pkey\` | Certificate and key for TLS. The coturn user must be able to read them |
+| \`no-cli\` | Disables the local admin interface |
+
 Use a real, long random secret. Renew the certificate automatically and reload coturn when it changes.
 
-## Time-Limited Credentials
+## Time-limited credentials
 
-With \`use-auth-secret\`, your application generates short-lived usernames and passwords for each session: the username is an expiry timestamp (optionally with a user ID), and the password is an HMAC of that username with the shared secret. The browser receives them in its ICE server configuration. This avoids shipping a permanent password in client code.
+With \`use-auth-secret\`, your application generates short-lived usernames and passwords for each session. The username is an expiry timestamp, optionally followed by a user ID. The password is an HMAC of that username with the shared secret. This avoids shipping a permanent password in client code.
 
-## Firewall Ports
+A Node.js example:
+
+\`\`\`js
+const crypto = require('crypto');
+
+function turnCredentials(userId, secret, ttlSeconds = 3600) {
+  const expiry = Math.floor(Date.now() / 1000) + ttlSeconds;
+  const username = \`\${expiry}:\${userId}\`;
+  const password = crypto.createHmac('sha1', secret).update(username).digest('base64');
+  return { username, password };
+}
+\`\`\`
+
+Your backend returns these to the browser, which passes them to the WebRTC connection:
+
+\`\`\`js
+const pc = new RTCPeerConnection({
+  iceServers: [{
+    urls: [
+      'stun:turn.example.com:3478',
+      'turn:turn.example.com:3478?transport=udp',
+      'turns:turn.example.com:5349?transport=tcp'
+    ],
+    username,
+    credential: password
+  }]
+});
+\`\`\`
+
+Because the credentials include an expiry time, the **clocks on your app server and the TURN server must be close**. A skewed clock is a common cause of \`401 Unauthorized\`.
+
+## Firewall ports
 
 | Port | Protocol | Purpose |
 | --- | --- | --- |
@@ -7482,7 +7770,9 @@ With \`use-auth-secret\`, your application generates short-lived usernames and p
 | 443 (optional) | TCP | TURN over TLS on the HTTPS port for restrictive networks |
 | 49152 to 65535 | UDP | Relay allocations |
 
-## Security Hardening
+Some corporate networks allow only web traffic. Running TURN over TLS on port 443 lets those users connect, though it needs its own IP address or a proxy that can share the port with your web server.
+
+## Security hardening
 
 * Deny relaying to private and loopback ranges (\`denied-peer-ip\` entries) so TURN cannot be abused to reach your internal network
 * Set \`user-quota\` and \`total-quota\` to limit abuse
@@ -7491,18 +7781,55 @@ With \`use-auth-secret\`, your application generates short-lived usernames and p
 
 ## Testing
 
-1. Use a trickle ICE test page to confirm that **relay** candidates appear.
+1. Use a trickle ICE test page, such as the WebRTC samples page linked below, to confirm that **relay** candidates appear.
 2. From a restrictive network, force relay-only ICE policy in a test client and place a call.
 3. Check coturn logs for allocation and traffic.
 4. Confirm that expired credentials are rejected.
+5. coturn ships with a test client, \`turnutils_uclient\`, that can exercise the server from the command line.
 
-## Capacity Planning
+## Troubleshooting
 
-Each relayed call consumes bandwidth in both directions. Estimate relay share conservatively. Many deployments relay only a minority of calls, but the percentage is highly variable by user population. Place servers near users to limit latency (see [VoIP latency](/blog/voip-latency-causes-and-fixes)).
+| Symptom | Likely cause |
+|---|---|
+| No \`relay\` candidates appear | Wrong credentials, wrong URL, or ports blocked |
+| \`401 Unauthorized\` | Realm or secret mismatch, expired credentials, or clock skew |
+| Works on office Wi-Fi but fails on mobile data | UDP blocked: add the TURN-over-TLS (\`turns:\`) URL |
+| Calls connect but have no audio | Relay port range not open, or \`external-ip\` is wrong behind NAT |
+| TLS fails to start | The coturn user cannot read the certificate files |
+| Allocations fail under load | Quota limits reached or not enough relay ports |
+
+## Capacity planning
+
+Each relayed call consumes bandwidth in both directions. Estimate relay share conservatively. Many deployments relay only a minority of calls, but the percentage is highly variable by user population. Place servers near users to limit latency (see [VoIP latency](/blog/voip-latency-causes-and-fixes)), and monitor outbound bandwidth, which is usually the first limit you hit.
+
+## Frequently asked questions
+
+### Is coturn free?
+Yes. coturn is open-source software. You pay for the server and its bandwidth.
+
+### What is the difference between STUN and TURN?
+STUN only helps a client discover its public address. TURN relays the media itself, which works in cases STUN cannot but costs bandwidth.
+
+### Which ports does coturn use?
+3478 for STUN and TURN, 5349 for TURN over TLS, and a UDP range for relays, 49152 to 65535 by default in this guide.
+
+### Can I use coturn for SIP and VoIP, not just WebRTC?
+Yes. Any ICE-capable client can use it, including SIP softphones that support ICE.
+
+### Do I need more than one TURN server?
+For global audiences, yes. Placing servers near users lowers latency, and a second server provides redundancy.
+
+## References
+
+* [coturn on GitHub](https://github.com/coturn/coturn)
+* [RFC 8656: Traversal Using Relays around NAT (TURN)](https://datatracker.ietf.org/doc/html/rfc8656)
+* [RFC 8489: Session Traversal Utilities for NAT (STUN)](https://datatracker.ietf.org/doc/html/rfc8489)
+* [RFC 8445: Interactive Connectivity Establishment (ICE)](https://datatracker.ietf.org/doc/html/rfc8445)
+* [WebRTC samples: Trickle ICE test](https://webrtc.github.io/samples/src/content/peerconnection/trickle-ice/)
 
 ---
 
-**Need reliable WebRTC connectivity in the real world?** Our [WebRTC development](/services/webrtc-development-usa) team builds and operates TURN infrastructure, signaling, and SIP bridges.
+**Need reliable WebRTC connectivity in the real world?** Our [WebRTC development](/services/webrtc-development-usa) team builds and operates TURN infrastructure, signaling, and SIP bridges, and you can [hire WebRTC developers](/services/hire-webrtc-developers) for a defined project.
 `
   },
   {

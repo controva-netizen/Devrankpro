@@ -5,7 +5,7 @@
     <link>https://www.controvallc.com/blog</link>
     <description>Engineering-driven insights on VoIP Architecture, FreeSWITCH, Kamailio, and AI Voice Automation.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 18 Nov 2026 05:19:50 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 01:15:52 GMT</lastBuildDate>
     <atom:link href="https://www.controvallc.com/rss.xml" rel="self" type="application/rss+xml" />
 
     <item>
@@ -238,7 +238,7 @@
       <link>https://www.controvallc.com/blog/coturn-stun-turn-server-setup</link>
       <guid>https://www.controvallc.com/blog/coturn-stun-turn-server-setup</guid>
       <pubDate>Sat, 24 Oct 2026 00:00:00 GMT</pubDate>
-      <description>coturn is the standard open-source STUN and TURN server. This guide covers what each role does, a working configuration, credentials, firewall ports, and how to test that relaying actually works.</description>
+      <description>coturn is the standard open-source STUN and TURN server. This guide covers installation, a working configuration, time-limited credentials with code, firewall ports, testing, and how to troubleshoot calls that will not connect.</description>
       <category>VoIP Engineering</category>
     </item>
 
@@ -472,7 +472,7 @@
       <link>https://www.controvallc.com/blog/sdp-offer-answer-explained</link>
       <guid>https://www.controvallc.com/blog/sdp-offer-answer-explained</guid>
       <pubDate>Mon, 28 Sep 2026 00:00:00 GMT</pubDate>
-      <description>SDP describes the media in a SIP call: codecs, IP address, and ports. Learn how the offer/answer model works, how to read an SDP body, and the mistakes that cause one-way audio and failed codec negotiation.</description>
+      <description>SDP describes the media in a SIP call: codecs, IP address, and ports. Learn how to read an SDP body, how the offer/answer model works, how hold and re-INVITE change it, and the mistakes that cause one-way audio and failed codec negotiation.</description>
       <category>VoIP Engineering</category>
     </item>
 
@@ -508,7 +508,7 @@
       <link>https://www.controvallc.com/blog/what-is-sip-protocol-how-it-works</link>
       <guid>https://www.controvallc.com/blog/what-is-sip-protocol-how-it-works</guid>
       <pubDate>Thu, 24 Sep 2026 00:00:00 GMT</pubDate>
-      <description>SIP is the signaling protocol that sets up, modifies, and ends voice and video sessions over IP. This guide explains how SIP works, what its core components do, and where it fits next to RTP, SDP, and WebRTC.</description>
+      <description>SIP is the signaling protocol that sets up, modifies, and ends voice and video sessions over IP. This guide explains SIP methods and requests, response codes, a real message example, the call flow, and where SIP fits next to RTP, SDP, and WebRTC.</description>
       <category>VoIP Engineering</category>
     </item>
 
