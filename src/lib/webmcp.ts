@@ -85,7 +85,7 @@ const tools: WebMcpTool[] = [
       return text({
         company: 'Controva LLC',
         email: 'support@controvallc.com',
-        phone: '+447763090208',
+        phone: '+12099703131',
         contactPage: `${SITE}/contact`,
       });
     },

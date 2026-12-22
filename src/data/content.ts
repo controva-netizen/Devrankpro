@@ -58,9 +58,9 @@ export const servicesMenu: ServicesMenuItem[] = [
 ];
 
 export const heroStats = [
-  { value: '$4.2M+', label: 'Revenue Generated for Clients' },
-  { value: '97%', label: 'Client Retention Rate' },
-  { value: '14 Days', label: 'Average Time to First Lead' },
+  { value: '130+', label: 'In-Depth Technical Guides' },
+  { value: '5', label: 'Open-Source VoIP Stacks We Work With' },
+  { value: '3', label: 'Core Specialisms: VoIP, WebRTC, Voice AI' },
 ];
 
 export const processSteps = [
@@ -485,6 +485,33 @@ export const nicheServices: NicheService[] = [
       'Media transcoding and codec negotiation across carriers',
       'Enterprise call recording and archival pipelines'
     ],
+    details: [
+      {
+        heading: 'Where FreeSWITCH fits in a production stack',
+        paragraphs: [
+          'FreeSWITCH is a media and call-control engine. It terminates SIP, runs dialplan logic, bridges calls, plays and records audio, hosts conferences and hands media to external systems such as speech-to-text. It is not a SIP load balancer or a billing system, and teams run into trouble when it is asked to be all three at once.',
+          'In most production designs a SIP proxy such as Kamailio sits in front and decides which FreeSWITCH node should take a call, while FreeSWITCH focuses on media and application logic. Keeping those roles separate is what lets you add or drain nodes without dropping calls.',
+        ],
+      },
+      {
+        heading: 'What we typically build and fix',
+        bullets: [
+          'Dialplans and XML/Lua/Python call flows for IVRs, queues, time-of-day routing and failover.',
+          'Event Socket (ESL) services that make routing, authentication or CRM decisions in the middle of a call.',
+          'mod_sofia profiles for carriers, SIP trunks and registered endpoints, including NAT and codec settings.',
+          'Call recording, storage and retention pipelines, with the files and metadata kept together.',
+          'Conferencing, transfers, call parking and voicemail built on the standard modules.',
+          'Troubleshooting one-way audio, registration drops, codec mismatches and high CPU using SIP traces and FreeSWITCH logs.',
+        ],
+      },
+      {
+        heading: 'How an engagement usually runs',
+        paragraphs: [
+          'We start by reading your current configuration and a few real SIP traces, because most problems show up there first. From that we agree a short list of changes, make them in a staging environment, and test with real calls before anything touches production.',
+          'You receive the configuration in version control, a short runbook for the operations team, and the traces we used to diagnose issues, so your own engineers can keep working on it after we step back.',
+        ],
+      },
+    ],
     faqs: [
       {
         question: 'What exactly does FreeSWITCH do in a VoIP stack?',
@@ -516,6 +543,33 @@ export const nicheServices: NicheService[] = [
       'SIP registrar and NAT traversal for distributed endpoints',
       'DDoS and registration-flood protection at the proxy layer',
       'Topology hiding and SIP security hardening'
+    ],
+    details: [
+      {
+        heading: 'Why a SIP proxy sits in front of your media servers',
+        paragraphs: [
+          'A media server can only handle so many concurrent calls, and a single one is a single point of failure. Kamailio is a high-performance SIP proxy that handles signalling only, so it can process far more messages than a media server can handle calls. It decides where each new call should go and keeps going when a backend node fails.',
+          'The same layer is where you absorb the hostile traffic that every public SIP service attracts: scanners probing for open registrations, brute-force attempts and floods of malformed requests.',
+        ],
+      },
+      {
+        heading: 'What we configure',
+        bullets: [
+          'Dispatcher with health checks, so failed FreeSWITCH or Asterisk nodes are removed from rotation automatically and returned when they recover.',
+          'Distribution rules: round-robin, weighted, hash on Call-ID or caller, depending on whether you need call affinity.',
+          'Registrar and location handling for registered endpoints, including NAT keep-alive and WebSocket clients.',
+          'Rate limiting, pike and htable-based flood protection, and blocking of known scanner user agents.',
+          'Topology hiding, so carriers and customers see one address, not your internal network.',
+          'Accounting and logging for troubleshooting, with the call identifiers needed to match proxy and media-server logs.',
+        ],
+      },
+      {
+        heading: 'What to expect',
+        paragraphs: [
+          'Kamailio is configured, not installed and forgotten. A working kamailio.cfg is a set of routing decisions that has to match your carriers, your authentication model and your failure scenarios. We design that with you, test failover by deliberately taking nodes offline, and document the routing blocks so another engineer can read them.',
+          'If you already run Kamailio and it is struggling, we can review the existing configuration first and recommend the smallest set of changes that fixes the problem.',
+        ],
+      },
     ],
     faqs: [
       {
@@ -549,6 +603,33 @@ export const nicheServices: NicheService[] = [
       'High-availability clustering with automatic failover',
       'STUN/TURN and secure WebRTC signalling'
     ],
+    details: [
+      {
+        heading: 'What custom VoIP development covers',
+        paragraphs: [
+          'A custom VoIP platform is usually several components working together: a SIP edge that talks to carriers, a proxy or load-balancing layer, one or more media servers, a media relay for NAT traversal, a database for accounts and routing, and the application that customers or agents actually use. We design the whole path, not only one piece.',
+        ],
+      },
+      {
+        heading: 'Typical building blocks',
+        bullets: [
+          'SIP trunking to one or more carriers, with least-cost routing and failover between them.',
+          'Kamailio or OpenSIPS for signalling, FreeSWITCH or Asterisk for media and call logic.',
+          'RTPengine or similar for media relay, transcoding and recording across NAT boundaries.',
+          'STUN/TURN (for example coturn) so browser and mobile clients can connect from restrictive networks.',
+          'WebRTC gateways for browser softphones and click-to-call.',
+          'CDR storage, reporting and optional billing or rating integrations.',
+          'Monitoring for call quality, concurrent calls, answer-seizure ratio and node health.',
+        ],
+      },
+      {
+        heading: 'Build or buy',
+        paragraphs: [
+          'Custom infrastructure is not always the right answer. Hosted platforms get you live quickly and are fine at low volume. A custom build starts to make sense when per-minute fees, missing features or lack of control over routing and media become the real constraint. We would rather help you work out that break-even point before you commit than sell you a build you do not need.',
+          'When we do build, we work in stages: a small working call path first, then carrier integration, then scale and resilience, with test calls at each step.',
+        ],
+      },
+    ],
     faqs: [
       {
         question: 'Why build custom VoIP instead of using a CPaaS like Twilio or Vonage?',
@@ -580,6 +661,32 @@ export const nicheServices: NicheService[] = [
       'Usage-based billing and Stripe integration',
       'Salesforce, HubSpot, and CRM two-way sync',
       'WebSocket and webhook event streaming'
+    ],
+    details: [
+      {
+        heading: 'What telecom middleware does',
+        paragraphs: [
+          'Most telephony platforms expose signalling and media, but your business runs on other systems: a CRM, a helpdesk, a billing platform, a database of customers. Telecom middleware is the layer that connects them. It receives events from the phone system, calls your APIs and sends instructions back while the call is still in progress.',
+        ],
+      },
+      {
+        heading: 'Common integration patterns',
+        bullets: [
+          'Screen pop: look up the caller in your CRM when the call arrives and show the record to the agent.',
+          'Dynamic routing: send the call to the right queue or person based on customer data, time or account status.',
+          'Click-to-call: start a call from a web page or CRM button, connecting the agent first and then the customer.',
+          'Call logging: write call outcome, duration, recording link and notes back to the customer record automatically.',
+          'Webhook and REST layers over FreeSWITCH, Asterisk or Kamailio so web developers can work without learning SIP.',
+          'Event streaming to queues or databases for analytics and reporting.',
+        ],
+      },
+      {
+        heading: 'Engineering concerns we plan for',
+        paragraphs: [
+          'Middleware sits on the call path, so it has to be fast and it has to fail safely. We design timeouts and fallbacks so that if the CRM is slow or down, the call still gets routed somewhere sensible instead of failing. We also add logging that ties each API call to a call identifier, which makes it possible to debug a single bad call weeks later.',
+          'Authentication, rate limits and input validation are built in from the start, since the same endpoints that read customer data can also place calls.',
+        ],
+      },
     ],
     faqs: [
       {
@@ -613,6 +720,32 @@ export const nicheServices: NicheService[] = [
       'Geo-redundant failover and 99.99% uptime SLA design',
       'Monitoring, alerting, and observability for SIP and RTP'
     ],
+    details: [
+      {
+        heading: 'Operating a phone system like any other production service',
+        paragraphs: [
+          'A telephony platform needs the same discipline as any other critical service: reproducible deployments, monitoring, alerting, backups and a tested plan for failure. In practice many VoIP systems are configured by hand on a few servers that nobody wants to touch. Our DevOps work turns that into something you can rebuild, scale and recover.',
+        ],
+      },
+      {
+        heading: 'What this includes',
+        bullets: [
+          'Infrastructure as code (Terraform, Ansible) so servers, firewalls and configuration can be recreated from version control.',
+          'Containerised or packaged deployments of Kamailio, FreeSWITCH, RTPengine and supporting services.',
+          'Monitoring with Prometheus and Grafana or your existing stack: concurrent calls, registrations, packet loss, jitter, CPU and call success rates.',
+          'Alerting that points at VoIP symptoms such as sudden drops in answered calls, not only at server load.',
+          'Firewall and security-group design for SIP and RTP, plus fail2ban-style protection against scanning.',
+          'Backups and restore tests for databases, configuration and recordings.',
+          'Capacity planning: how many concurrent calls a node handles with and without transcoding or recording.',
+        ],
+      },
+      {
+        heading: 'Reliability in practice',
+        paragraphs: [
+          'High availability in voice has a few specific traps: floating IPs that do not move quickly enough, registrations that need to survive a failover, and media that has to be re-anchored mid-call. We test these paths deliberately, for example by stopping a node during a live call test, and write the results into a runbook your on-call team can follow.',
+        ],
+      },
+    ],
     faqs: [
       {
         question: 'Why is VoIP harder to run on Kubernetes than a normal web app?',
@@ -638,9 +771,35 @@ export const nicheServices: NicheService[] = [
     slug: 'healthcare-voip-usa',
     title: 'VoIP & HIPAA-Compliant SIP Engineering for Healthcare in the USA',
     heroTagline: 'Healthcare Solution',
-    description: 'We build end-to-end, HIPAA-compliant VoIP architectures for USA-based healthcare providers using highly secure FreeSWITCH and Kamailio deployments. Ensure patient data privacy while handling thousands of concurrent telemedicine calls.',
+    description: 'We build end-to-end VoIP architectures designed around HIPAA requirements for USA-based healthcare providers, using secure FreeSWITCH and Kamailio deployments. Ensure patient data privacy while handling thousands of concurrent telemedicine calls.',
     keywords: 'healthcare VoIP USA, HIPAA compliant SIP trunking, FreeSWITCH telemedicine, Kamailio healthcare routing',
-    benefits: ['End-to-end SRTP encryption', 'HIPAA-compliant data handling', 'Sub-second telemedicine latency', 'Automated appointment AI voice agents'],
+    benefits: ['End-to-end SRTP encryption', 'Encrypted handling of call data and recordings', 'Sub-second telemedicine latency', 'Automated appointment AI voice agents'],
+    details: [
+      {
+        heading: 'Voice and video in a healthcare setting',
+        paragraphs: [
+          'Healthcare communication systems handle appointment calls, triage lines, pharmacy and lab contact, and increasingly telehealth video. Calls can contain protected health information, so the way signalling, media, recordings and logs are stored and accessed matters as much as call quality.',
+          'We build the telephony and WebRTC layer and design it with those requirements in mind. Compliance is a shared responsibility between your organisation, your hosting provider and the software, and we do not claim certification on your behalf.',
+        ],
+      },
+      {
+        heading: 'What we design for',
+        bullets: [
+          'Encrypted signalling (SIP over TLS) and media (SRTP or DTLS-SRTP for WebRTC) end to end where endpoints support it.',
+          'Access control and audit logging for call recordings and call-detail records.',
+          'Encrypted storage for recordings, with retention periods that match your policy.',
+          'Integration points with scheduling or EHR systems through their documented APIs, so calls can look up or update appointments.',
+          'Browser-based video visits that need no downloads for patients.',
+          'Automated reminders and after-hours handling that route urgent calls to a person.',
+        ],
+      },
+      {
+        heading: 'Working with your compliance team',
+        paragraphs: [
+          'We document where data flows, which components store it and how it is protected, so your compliance or security team can assess the system against their own requirements. Whether a Business Associate Agreement is needed depends on which parts of the service we operate for you, and we discuss that at the start of an engagement.',
+        ],
+      },
+    ],
     faqs: [
       {
         question: 'How do you make a VoIP system HIPAA-compliant?',
@@ -661,9 +820,36 @@ export const nicheServices: NicheService[] = [
     slug: 'call-center-sip-usa',
     title: 'High-Volume SIP Infrastructure for USA Call Centers',
     heroTagline: 'Call Center Infrastructure',
-    description: 'Scale your USA call center to 10,000+ concurrent calls with zero dropped packets. We engineer robust load balancing with Kamailio and core media handling with FreeSWITCH to eliminate SaaS per-minute fees.',
+    description: 'Scale your USA call center on infrastructure you control. We engineer robust load balancing with Kamailio and core media handling with FreeSWITCH to eliminate SaaS per-minute fees.',
     keywords: 'USA call center SIP trunking, high volume Kamailio load balancing, FreeSWITCH call center architecture',
-    benefits: ['Zero per-minute SaaS licensing fees', '10,000+ concurrent call capacity', 'Real-time AI transcriptions', 'Predictive dialing integrations'],
+    benefits: ['Zero per-minute SaaS licensing fees', 'Capacity sized from load tests, not guesses', 'Real-time AI transcriptions', 'Predictive dialing integrations'],
+    details: [
+      {
+        heading: 'What changes when a call center runs its own SIP platform',
+        paragraphs: [
+          'Hosted contact-center platforms charge per seat or per minute, which is convenient early on and expensive at volume. Running your own SIP infrastructure moves the cost into servers and engineering time and gives you control over routing, recording and integration with your CRM.',
+          'The trade-off is that you own reliability. The design has to handle peaks, node failures and carrier problems without agents noticing.',
+        ],
+      },
+      {
+        heading: 'Core components',
+        bullets: [
+          'Kamailio in front for load balancing, registration handling and abuse protection.',
+          'FreeSWITCH or Asterisk pools for queues, IVR, recording and bridging agents to customers.',
+          'WebRTC softphones so agents work from the browser with a headset, no hardware phones required.',
+          'Inbound routing by skill, language, time or customer record, and overflow to other queues or sites.',
+          'Outbound dialling modes (preview, power, predictive) with pacing and abandonment controls.',
+          'Recording, quality monitoring (listen, whisper, barge) and call-detail reporting.',
+          'Optional real-time transcription for QA and agent assistance.',
+        ],
+      },
+      {
+        heading: 'Capacity and compliance',
+        paragraphs: [
+          'Capacity depends on codecs, recording and transcoding, so we load-test with realistic call mixes before launch and size nodes from measurements, not guesses. Outbound campaigns in the United States are subject to rules such as the TCPA and Do-Not-Call requirements, so dialler design includes calling-hour limits and suppression lists. Your legal team remains responsible for how you use them.',
+        ],
+      },
+    ],
     faqs: [
       {
         question: 'How much can a self-hosted call center platform save versus a SaaS dialer?',
@@ -684,9 +870,34 @@ export const nicheServices: NicheService[] = [
     slug: 'financial-services-voip-usa',
     title: 'Ultra-Low Latency VoIP for Financial Services & Trading Floors in the USA',
     heroTagline: 'Financial Services',
-    description: 'For USA trading floors and financial institutions, every millisecond counts. We deploy edge-optimized SIP networks that guarantee ultra-low latency and strict SEC compliance for voice recording.',
+    description: 'For USA trading floors and financial institutions, every millisecond counts. We deploy edge-optimized SIP networks built for low latency, with recording pipelines designed to support SEC and FINRA retention requirements.',
     keywords: 'financial services VoIP USA, low latency SIP trading, SEC compliant voice recording, FreeSWITCH finance',
-    benefits: ['Ultra-low latency edge routing', 'SEC-compliant SIP recording pipelines', 'High-availability failover (99.999% uptime)', 'Encrypted signaling (TLS/SRTP)'],
+    benefits: ['Ultra-low latency edge routing', 'Recording pipelines built for retention requirements', 'Geo-redundant, health-checked failover', 'Encrypted signaling (TLS/SRTP)'],
+    details: [
+      {
+        heading: 'Why voice is different in financial services',
+        paragraphs: [
+          'Trading desks and advisory teams depend on clear, immediate voice and on keeping records of what was said. Regulators in the United States expect firms to retain certain business communications and to be able to retrieve them. The communications platform therefore has two jobs: connect people reliably and keep a trustworthy record.',
+        ],
+      },
+      {
+        heading: 'Latency, resilience and recording',
+        bullets: [
+          'Placing media servers and SBC or relay points close to users and carriers to keep the network path short.',
+          'Codec choices (such as G.711 or Opus) balanced against bandwidth and quality.',
+          'Redundant carriers and geo-redundant nodes with health checks, so a failure reroutes calls rather than dropping them.',
+          'Recording of both call legs with timestamps, call identifiers and participants stored alongside the audio.',
+          'Encrypted storage, access control and retention schedules configured to your records policy.',
+          'Search and export tooling so compliance staff can retrieve calls without engineering help.',
+        ],
+      },
+      {
+        heading: 'What we can and cannot promise',
+        paragraphs: [
+          'Latency has a physical floor set by distance and carrier routing, so we measure your real paths and report the results rather than promise a fixed number. Likewise, regulatory compliance depends on how your firm configures retention and supervision, not only on the software. We build the technical controls and document them so your compliance team can evidence them.',
+        ],
+      },
+    ],
     faqs: [
       {
         question: 'How do you meet SEC and FINRA voice recording requirements?',
@@ -709,7 +920,33 @@ export const nicheServices: NicheService[] = [
     heroTagline: 'AI Voice Agents',
     description: 'Replace legacy IVR menus with Conversational AI. We engineer sub-second latency voice pipelines integrating LLMs directly into your SIP trunks, providing USA enterprises with 24/7 autonomous customer service.',
     keywords: 'AI voice agents USA, conversational IVR development, LLM SIP integration, autonomous customer service AI',
-    benefits: ['Sub-500ms conversational latency', 'Direct LLM-to-SIP integrations', '24/7 autonomous customer support', 'Dynamic CRM data fetching during calls'],
+    benefits: ['Low-latency streaming speech pipeline', 'Direct LLM-to-SIP integrations', '24/7 autonomous customer support', 'Dynamic CRM data fetching during calls'],
+    details: [
+      {
+        heading: 'How a voice agent works on a phone call',
+        paragraphs: [
+          'A voice agent is a pipeline. The caller’s audio arrives over SIP or WebRTC, a speech-to-text service turns it into text as it is spoken, a language model decides what to say or do, and a text-to-speech service turns the reply back into audio. Everything has to happen quickly enough that the pause feels like a person thinking, not a machine processing.',
+          'The telephony side matters as much as the AI side. Audio has to be streamed with low delay, interruptions (barge-in) have to be detected, and the agent has to be able to transfer the call to a human with the context so far.',
+        ],
+      },
+      {
+        heading: 'What we build',
+        bullets: [
+          'SIP and WebRTC connections between your phone numbers and the AI pipeline.',
+          'Streaming speech recognition and synthesis with barge-in handling and silence detection.',
+          'Tool calling so the agent can check an order, book a slot or look up a customer through your APIs.',
+          'Warm transfer to a human agent with a summary of the conversation.',
+          'Call recording, transcripts and analytics for review and improvement.',
+          'Guardrails: scripted answers for sensitive topics, fallbacks when the agent is unsure and a clear way for callers to reach a person.',
+        ],
+      },
+      {
+        heading: 'Honest expectations',
+        paragraphs: [
+          'Voice agents handle structured, repetitive calls well: booking, status checks, qualification and after-hours answering. They are weaker on emotional, ambiguous or high-stakes conversations, which is where a human handoff belongs. We test with recorded real calls, measure response delay and task completion, and tune from that evidence. Where recording or automated calling is involved, consent and disclosure requirements vary by state and use case, and we flag these early so your legal team can review them.',
+        ],
+      },
+    ],
     faqs: [
       {
         question: 'How is an AI voice agent different from a traditional IVR?',
@@ -733,6 +970,31 @@ export const nicheServices: NicheService[] = [
     description: 'Build native, browser-based communication platforms. We engineer scalable WebRTC SFUs (Selective Forwarding Units) and MCUs to power video conferencing, telehealth, and remote collaboration tools across the USA.',
     keywords: 'WebRTC development USA, custom video conferencing engineering, SFU MCU deployment, browser based VoIP',
     benefits: ['Scalable WebRTC SFU/MCU architecture', 'Zero-install browser communication', 'Mobile and desktop cross-compatibility', 'Advanced noise suppression integration'],
+    details: [
+      {
+        heading: 'What WebRTC gives you, and what it does not',
+        paragraphs: [
+          'WebRTC lets a browser or mobile app send and receive audio, video and data directly, with no plugin. It handles encryption, codec negotiation and echo cancellation. What it does not provide is signalling (how two parties find each other), NAT traversal infrastructure, or any way to scale beyond a handful of participants. Those are the parts you have to build or buy.',
+        ],
+      },
+      {
+        heading: 'The pieces of a WebRTC product',
+        bullets: [
+          'Signalling server (WebSocket or SIP over WebSocket) to set up and manage sessions.',
+          'STUN and TURN servers such as coturn, so connections work from behind firewalls and mobile networks.',
+          'An SFU (for example mediasoup, Janus or LiveKit) when more than two or three participants share media.',
+          'Recording and streaming pipelines for meetings, telehealth visits or support sessions.',
+          'SIP and PSTN gateways so browser users can call or receive calls from ordinary phones.',
+          'Monitoring based on getStats(): bitrate, packet loss, jitter and round-trip time per participant.',
+        ],
+      },
+      {
+        heading: 'Common projects',
+        paragraphs: [
+          'Typical work includes browser softphones for contact centers, click-to-call widgets, telehealth video rooms, remote-support and screen-sharing tools, and live-audio features inside existing applications. We choose the simplest architecture that meets your participant counts, because a peer-to-peer design is cheaper to run than an SFU when only two people are on a call.',
+        ],
+      },
+    ],
     faqs: [
       {
         question: 'What is the difference between an SFU and an MCU, and which do I need?',

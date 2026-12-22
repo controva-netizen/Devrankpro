@@ -5,7 +5,7 @@
     <link>https://www.controvallc.com/blog</link>
     <description>Engineering-driven insights on VoIP Architecture, FreeSWITCH, Kamailio, and AI Voice Automation.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 16 Dec 2026 01:15:52 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 07:07:57 GMT</lastBuildDate>
     <atom:link href="https://www.controvallc.com/rss.xml" rel="self" type="application/rss+xml" />
 
     <item>
@@ -1143,11 +1143,11 @@
     </item>
 
     <item>
-      <title>The State of Open-Source Telephony: Navigating Kamailio, OpenSIPS, and CPaaS</title>
+      <title>Open-Source Telephony vs CPaaS: Kamailio, OpenSIPS, FreeSWITCH or Twilio?</title>
       <link>https://www.controvallc.com/blog/open-source-telephony-vs-cpaas</link>
       <guid>https://www.controvallc.com/blog/open-source-telephony-vs-cpaas</guid>
       <pubDate>Wed, 15 Jul 2026 00:00:00 GMT</pubDate>
-      <description>Evaluating the pros and cons of deploying open-source telephony stacks versus relying on CPaaS providers like Twilio for massive scale.</description>
+      <description>When should you build on Kamailio, OpenSIPS and FreeSWITCH, and when is a CPaaS like Twilio the better choice? A practical comparison of cost, control, effort and risk.</description>
       <category>Engineering &amp; E-Commerce</category>
     </item>
 
@@ -1170,74 +1170,74 @@
     </item>
 
     <item>
-      <title>Stop Paying Humans for Data Entry: The Ultimate AI Automation Pipeline</title>
+      <title>How to Automate Lead Qualification with an LLM Pipeline</title>
       <link>https://www.controvallc.com/blog/ai-automation-pipeline</link>
       <guid>https://www.controvallc.com/blog/ai-automation-pipeline</guid>
       <pubDate>Sun, 28 Jun 2026 00:00:00 GMT</pubDate>
-      <description>How we built an autonomous lead qualification system using LLMs and Zapier that processes 10,000 leads per day with zero human intervention.</description>
+      <description>A practical walkthrough of automating lead intake, enrichment, scoring and routing with webhooks and a large language model, including what to automate, what to keep human, and how to test it.</description>
       <category>AI &amp; Automation</category>
     </item>
 
     <item>
-      <title>Rethinking B2B Lead Generation: Why We Replaced Traditional Web Forms with Conversational Terminals</title>
+      <title>Contact Forms vs Conversational Lead Capture for B2B Sites</title>
       <link>https://www.controvallc.com/blog/rethinking-b2b-lead-generation</link>
       <guid>https://www.controvallc.com/blog/rethinking-b2b-lead-generation</guid>
       <pubDate>Mon, 22 Jun 2026 00:00:00 GMT</pubDate>
-      <description>In enterprise B2B sales, traditional HTML contact forms are static bottlenecks. Discover why we engineered a conversational, terminal-based lead generation engine to maximize conversion velocity.</description>
-      <category>Engineering &amp; E-Commerce</category>
+      <description>Should a B2B site use a standard contact form or a conversational step-by-step flow? This guide compares both, with design rules, spam control and a simple way to test them.</description>
+      <category>Growth &amp; Strategy</category>
     </item>
 
     <item>
-      <title>Bridging the Gap Between Engineering and ROI: Interactive Case Studies for B2B SaaS</title>
+      <title>How to Present Technical Case Studies to Business Buyers</title>
       <link>https://www.controvallc.com/blog/interactive-case-studies-roi</link>
       <guid>https://www.controvallc.com/blog/interactive-case-studies-roi</guid>
       <pubDate>Sat, 20 Jun 2026 00:00:00 GMT</pubDate>
-      <description>Non-technical enterprise decision-makers cannot parse raw code to understand business value. Discover how we built an interactive terminal UI component that translates technical execution into undeniable business ROI.</description>
+      <description>Business buyers do not read code. This guide explains how to structure technical case studies around the problem, the decision and the measurable result, and how to keep every claim verifiable.</description>
       <category>Growth &amp; Strategy</category>
     </item>
 
     <item>
-      <title>Zero-Shift Rendering &amp; Edge Deployments: Optimizing Next.js Enterprise Environments</title>
+      <title>How to Fix Cumulative Layout Shift in React and Next.js Apps</title>
       <link>https://www.controvallc.com/blog/zero-shift-rendering-edge-deployments</link>
       <guid>https://www.controvallc.com/blog/zero-shift-rendering-edge-deployments</guid>
       <pubDate>Thu, 18 Jun 2026 00:00:00 GMT</pubDate>
-      <description>Every visual stutter directly degrades user trust. Discover how we audited our internal routing to eliminate Cumulative Layout Shift (CLS) and streamline CI/CD deployments on Vercel.</description>
+      <description>Layout shift makes pages feel unstable and hurts Core Web Vitals. This guide lists the common causes in React and Next.js apps and the specific fixes for each.</description>
       <category>Engineering &amp; E-Commerce</category>
     </item>
 
     <item>
-      <title>The "Zero-Risk" Offer: Why Performance Marketing Outperforms Retainers</title>
+      <title>Performance-Based Pricing vs Retainers: How to Choose</title>
       <link>https://www.controvallc.com/blog/performance-marketing-vs-retainers</link>
       <guid>https://www.controvallc.com/blog/performance-marketing-vs-retainers</guid>
       <pubDate>Mon, 15 Jun 2026 00:00:00 GMT</pubDate>
-      <description>Traditional agency retainers align incentives poorly. Discover the mathematics behind performance-based marketing and why it guarantees better ROI.</description>
+      <description>Performance-based fees and monthly retainers align incentives differently. This guide compares the two models, the risks of each, and a checklist for choosing between them.</description>
       <category>Growth &amp; Strategy</category>
     </item>
 
     <item>
-      <title>Migrating from Shopify Plus to Next.js: A Performance Breakdown</title>
+      <title>Headless Shopify with Next.js: When It Is Worth It and How to Migrate</title>
       <link>https://www.controvallc.com/blog/shopify-plus-to-nextjs-migration</link>
       <guid>https://www.controvallc.com/blog/shopify-plus-to-nextjs-migration</guid>
       <pubDate>Fri, 05 Jun 2026 00:00:00 GMT</pubDate>
-      <description>An inside look at the architecture decisions, caching strategies, and performance metrics behind a $10M/year store migration.</description>
+      <description>Headless commerce separates the storefront from Shopify's back end. This guide covers when it pays off, the migration steps, caching strategy and the trade-offs most teams underestimate.</description>
       <category>Engineering &amp; E-Commerce</category>
     </item>
 
     <item>
-      <title>Reverse-Engineering a $1M B2B Sales Funnel</title>
+      <title>Anatomy of a B2B SaaS Sales Funnel: Lead Magnet to Demo</title>
       <link>https://www.controvallc.com/blog/reverse-engineering-b2b-funnel</link>
       <guid>https://www.controvallc.com/blog/reverse-engineering-b2b-funnel</guid>
       <pubDate>Fri, 22 May 2026 00:00:00 GMT</pubDate>
-      <description>Step-by-step analysis of the exact landing pages, email sequences, and ad creatives we used to scale a B2B SaaS client past the $1M ARR mark.</description>
+      <description>A stage-by-stage look at a B2B SaaS funnel: the lead magnet, nurture sequence, qualification and demo booking, plus the metrics that show where leads drop out.</description>
       <category>Growth &amp; Strategy</category>
     </item>
 
     <item>
-      <title>The AI Sales Development Rep: Setting Up 24/7 Follow-up Sequences</title>
+      <title>AI SDR: Building 24/7 Lead Follow-Up, and Its Limits</title>
       <link>https://www.controvallc.com/blog/ai-sales-development-rep</link>
       <guid>https://www.controvallc.com/blog/ai-sales-development-rep</guid>
       <pubDate>Sun, 10 May 2026 00:00:00 GMT</pubDate>
-      <description>Learn how to deploy an AI agent that handles your inbound lead responses, books meetings, and handles objections autonomously.</description>
+      <description>An AI sales development rep can reply to inbound leads at any hour, book meetings and log activity. This guide covers how to build one, where it fails, and the guardrails to add.</description>
       <category>AI &amp; Automation</category>
     </item>
   </channel>

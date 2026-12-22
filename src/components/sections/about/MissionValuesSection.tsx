@@ -15,7 +15,7 @@ export default function MissionValuesSection() {
           transition={{ duration: 0.6 }}
         >
           Our mission is simple: eliminate the gap between great engineering and great marketing.
-          Most agencies do one or the other. We do both — because in 2025, you can't win without both.
+          Most agencies do one or the other. We do both — because you can't win without both.
         </motion.p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

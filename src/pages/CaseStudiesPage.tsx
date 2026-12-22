@@ -2,8 +2,9 @@ import SEO from '@/components/shared/SEO';
 import { caseStudies } from '@/data/content';
 import CaseStudiesHeroSection from '@/components/sections/case-studies/CaseStudiesHeroSection';
 import FeaturedCaseStudySection from '@/components/sections/case-studies/FeaturedCaseStudySection';
-import ResultsBarSection from '@/components/sections/case-studies/ResultsBarSection';
 import FinalCTASection from '@/components/sections/home/FinalCTASection';
+import InfoSections from '@/components/shared/InfoSections';
+import { caseStudiesSections } from '@/data/page-content';
 
 export default function CaseStudiesPage() {
   const caseStudiesSchema = {
@@ -38,7 +39,7 @@ export default function CaseStudiesPage() {
           ))}
         </div>
       </section>
-      <ResultsBarSection />
+      <InfoSections heading="Our approach" sections={caseStudiesSections} />
       <FinalCTASection />
     </main>
   );

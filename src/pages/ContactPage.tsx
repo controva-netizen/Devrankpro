@@ -1,6 +1,8 @@
 import SEO from '@/components/shared/SEO';
 import ContactHeroSection from '@/components/sections/contact/ContactHeroSection';
 import ContactFormSection from '@/components/sections/contact/ContactFormSection';
+import InfoSections from '@/components/shared/InfoSections';
+import { contactSections } from '@/data/page-content';
 
 export default function ContactPage() {
   const contactSchema = {
@@ -22,6 +24,7 @@ export default function ContactPage() {
       />
       <ContactHeroSection />
       <ContactFormSection />
+      <InfoSections heading="Working with Controva" sections={contactSections} />
     </main>
   );
 }

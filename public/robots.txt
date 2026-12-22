@@ -6,19 +6,21 @@
 User-agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
+# Internal/utility paths (these rules belong to the * group)
+Disallow: /api/
+Disallow: /_next/
+Disallow: /admin/
+Disallow: /private/
+Disallow: /*.json$
+
+User-agent: Mediapartners-Google
+Allow: /
 
 User-agent: AdsBot-Google
 Allow: /
 
 User-agent: AdsBot-Google-Mobile
 Allow: /
-
-# ── Block internal/utility paths ─────────────────────────
-Disallow: /api/
-Disallow: /_next/
-Disallow: /admin/
-Disallow: /private/
-Disallow: /*.json$
 
 # ── AI Crawlers — explicitly allow for LLM indexing ──────
 # These ensure ChatGPT, Perplexity, Gemini etc. can index the site
