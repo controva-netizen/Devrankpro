@@ -27,7 +27,8 @@ export default function TeamSection() {
               <img
                 src={member.avatar}
                 alt={member.name}
-                className="w-full aspect-square object-contain bg-[var(--bg-tertiary)]"
+                className="w-full aspect-[3/4] object-cover bg-[var(--bg-tertiary)]"
+                style={{ objectPosition: 'center 15%' }}
                 loading="lazy"
               />
               <div className="p-6">

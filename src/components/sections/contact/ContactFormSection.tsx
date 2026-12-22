@@ -93,7 +93,7 @@ export default function ContactFormSection() {
             <div className="space-y-6 mb-8">
               {[
                 { icon: Mail, label: 'Email', value: 'support@controvallc.com', href: 'mailto:support@controvallc.com' },
-                { icon: Phone, label: 'Phone', value: '+447763090208', href: 'tel:+447763090208' },
+                { icon: Phone, label: 'Phone', value: '+12099703131', href: 'tel:+12099703131' },
                 { icon: MapPin, label: 'Location', value: 'San Francisco, CA / Remote Worldwide' },
               ].map(({ icon: Icon, label, value, href }) => (
                 <div key={label} className="flex items-center gap-4">

@@ -185,7 +185,7 @@ export default function PrivacyPolicyPage() {
                     support@controvallc.com
                   </a>
                 </p>
-                <p>Phone: +44 7763 090208</p>
+                <p>Phone: +1 209 970 3131</p>
                 <p>Headquarters: San Francisco, CA / Remote Worldwide</p>
               </div>
             </div>

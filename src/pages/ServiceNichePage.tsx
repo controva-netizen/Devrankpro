@@ -100,12 +100,12 @@ export default function ServiceNichePage() {
                 <ArrowRight size={16} />
               </Link>
               <a
-                href="tel:+447763090208"
+                href="tel:+12099703131"
                 className="px-8 py-4 rounded-xl font-semibold transition-all duration-300 hover:scale-105 border inline-flex items-center gap-2"
                 style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-primary)', backgroundColor: 'var(--bg-secondary)' }}
               >
                 <Phone size={16} style={{ color: 'var(--accent-1)' }} />
-                +44 7763 090208
+                +1 209 970 3131
               </a>
             </div>
           </motion.div>

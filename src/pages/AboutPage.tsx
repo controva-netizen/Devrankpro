@@ -3,6 +3,8 @@ import AboutHeroSection from '@/components/sections/about/AboutHeroSection';
 import MissionValuesSection from '@/components/sections/about/MissionValuesSection';
 import TeamSection from '@/components/sections/about/TeamSection';
 import FinalCTASection from '@/components/sections/home/FinalCTASection';
+import InfoSections from '@/components/shared/InfoSections';
+import { aboutSections } from '@/data/page-content';
 
 export default function AboutPage() {
   const aboutSchema = {
@@ -29,6 +31,7 @@ export default function AboutPage() {
       />
       <AboutHeroSection />
       <MissionValuesSection />
+      <InfoSections heading="About Controva LLC" sections={aboutSections} />
       <TeamSection />
       <FinalCTASection />
     </main>
