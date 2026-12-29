@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Sun, Moon, ChevronDown, Globe, Smartphone, ShoppingCart, Megaphone, Bot, Server, ArrowRight } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
 import { navLinks, servicesMenu } from '@/data/content';
+import UkSwitchOffBanner from '@/components/layout/UkSwitchOffBanner';
 
 const serviceIcons: Record<string, typeof Globe> = { Globe, Smartphone, ShoppingCart, Megaphone, Bot, Server };
 
@@ -48,7 +49,8 @@ export default function Navbar() {
   return (
     <>
       {/* ── Floating island row ──────────────────────────────── */}
-      <div className="fixed top-0 left-0 right-0 z-50 flex justify-center px-4 sm:px-6 pt-3 pointer-events-none">
+      <div className="fixed top-0 left-0 right-0 z-50 flex flex-col items-center px-4 sm:px-6 pt-3 pointer-events-none">
+        <UkSwitchOffBanner hidden={scrolled} />
         <motion.nav
           className="pointer-events-auto flex items-center justify-between w-full max-w-7xl rounded-full transition-all duration-500 ease-out border px-3 sm:px-5"
           style={{

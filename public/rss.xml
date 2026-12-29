@@ -5,8 +5,368 @@
     <link>https://www.controvallc.com/blog</link>
     <description>Engineering-driven insights on VoIP Architecture, FreeSWITCH, Kamailio, and AI Voice Automation.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 22 Dec 2026 07:07:57 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 17:07:58 GMT</lastBuildDate>
     <atom:link href="https://www.controvallc.com/rss.xml" rel="self" type="application/rss+xml" />
+
+    <item>
+      <title>UK PSTN Switch-Off 2027: What Your Business Needs to Do</title>
+      <link>https://www.controvallc.com/blog/uk-pstn-switch-off-2027-business-guide</link>
+      <guid>https://www.controvallc.com/blog/uk-pstn-switch-off-2027-business-guide</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description>The old copper phone service retires on 31 January 2027. What depends on it besides your phones, the replacement options and a checklist to move in time.</description>
+      <category>Telecom Compliance</category>
+    </item>
+
+    <item>
+      <title>How to Add a Click-to-Call Button to Your Website With WebRTC</title>
+      <link>https://www.controvallc.com/blog/click-to-call-button-website-webrtc</link>
+      <guid>https://www.controvallc.com/blog/click-to-call-button-website-webrtc</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+      <description>From a simple tel link to a full in-browser call: the options, the server pieces, example code and how to stop your button being abused.</description>
+      <category>VoIP Engineering</category>
+    </item>
+
+    <item>
+      <title>WebRTC App Development Cost: What Drives the Price</title>
+      <link>https://www.controvallc.com/blog/webrtc-development-cost-factors</link>
+      <guid>https://www.controvallc.com/blog/webrtc-development-cost-factors</guid>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
+      <description>No honest single price exists for a video or voice app. Here are the decisions that move the budget and how to scope a project that stays within it.</description>
+      <category>VoIP Engineering</category>
+    </item>
+
+    <item>
+      <title>SIP Methods Explained: INVITE, REGISTER, BYE and the Rest</title>
+      <link>https://www.controvallc.com/blog/sip-methods-explained</link>
+      <guid>https://www.controvallc.com/blog/sip-methods-explained</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <description>A reference to SIP request methods: what each one does, which RFC defines it, how they fit together in a call and what to check when one fails.</description>
+      <category>VoIP Engineering</category>
+    </item>
+
+    <item>
+      <title>Store FreeSWITCH and Asterisk CDRs in PostgreSQL</title>
+      <link>https://www.controvallc.com/blog/freeswitch-asterisk-cdr-to-postgresql</link>
+      <guid>https://www.controvallc.com/blog/freeswitch-asterisk-cdr-to-postgresql</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Get call records out of flat files and into a database: module options, a practical schema and SQL for the reports you will actually want.</description>
+      <category>VoIP Engineering</category>
+    </item>
+
+    <item>
+      <title>WebRTC SFU vs MCU vs Mesh: Which Architecture?</title>
+      <link>https://www.controvallc.com/blog/webrtc-sfu-vs-mcu-vs-mesh</link>
+      <guid>https://www.controvallc.com/blog/webrtc-sfu-vs-mcu-vs-mesh</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Three ways to connect more than two people in real time, the trade-offs in bandwidth, CPU and quality, and popular open-source options.</description>
+      <category>VoIP Engineering</category>
+    </item>
+
+    <item>
+      <title>Streaming FreeSWITCH Call Audio to Speech AI</title>
+      <link>https://www.controvallc.com/blog/stream-freeswitch-audio-to-speech-ai</link>
+      <guid>https://www.controvallc.com/blog/stream-freeswitch-audio-to-speech-ai</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+      <description>How to get live audio out of FreeSWITCH for transcription and voice agents: module options, commands, playback, scaling and what can go wrong.</description>
+      <category>Voice AI</category>
+    </item>
+
+    <item>
+      <title>PJSIP License Explained: GPL or Commercial?</title>
+      <link>https://www.controvallc.com/blog/pjsip-license-gpl-vs-commercial</link>
+      <guid>https://www.controvallc.com/blog/pjsip-license-gpl-vs-commercial</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Before you ship an app built on PJSIP, understand the dual license: what GPL requires when you distribute, and when teams buy the commercial license.</description>
+      <category>VoIP Engineering</category>
+    </item>
+
+    <item>
+      <title>STIR/SHAKEN Attestation Levels A, B and C Explained</title>
+      <link>https://www.controvallc.com/blog/stir-shaken-attestation-levels</link>
+      <guid>https://www.controvallc.com/blog/stir-shaken-attestation-levels</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Every signed call carries a level showing how much the provider knows about the caller. What each letter means and how to improve yours.</description>
+      <category>Telecom Compliance</category>
+    </item>
+
+    <item>
+      <title>Erlang C Explained: How Many Agents and Lines Do You Need?</title>
+      <link>https://www.controvallc.com/blog/erlang-c-call-center-staffing</link>
+      <guid>https://www.controvallc.com/blog/erlang-c-call-center-staffing</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+      <description>The maths behind call center staffing in plain terms, with a worked example, code you can run and the assumptions that make real results differ.</description>
+      <category>VoIP Engineering</category>
+    </item>
+
+    <item>
+      <title>How to Connect an AI Voice Agent to Asterisk</title>
+      <link>https://www.controvallc.com/blog/connect-ai-voice-agent-to-asterisk</link>
+      <guid>https://www.controvallc.com/blog/connect-ai-voice-agent-to-asterisk</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Your PBX can talk to a voice AI in three ways. How AudioSocket, ARI external media and SIP compare, with a minimal server and the pitfalls to avoid.</description>
+      <category>Voice AI</category>
+    </item>
+
+    <item>
+      <title>How to Configure a SIP Trunk in Asterisk With PJSIP</title>
+      <link>https://www.controvallc.com/blog/asterisk-pjsip-sip-trunk-configuration</link>
+      <guid>https://www.controvallc.com/blog/asterisk-pjsip-sip-trunk-configuration</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+      <description>A practical pjsip.conf walkthrough for connecting Asterisk to a SIP provider, with registration and IP-based variants, NAT settings and troubleshooting steps.</description>
+      <category>VoIP Engineering</category>
+    </item>
+
+    <item>
+      <title>Ring Group vs Call Queue: What Is the Difference?</title>
+      <link>https://www.controvallc.com/blog/ring-group-vs-call-queue</link>
+      <guid>https://www.controvallc.com/blog/ring-group-vs-call-queue</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Both get calls to a team. One simply rings phones, the other holds and distributes callers. How to choose, with common ring strategies.</description>
+      <category>VoIP Engineering</category>
+    </item>
+
+    <item>
+      <title>VoIP Bandwidth Per Call: How to Calculate What You Need</title>
+      <link>https://www.controvallc.com/blog/voip-bandwidth-per-call-calculation</link>
+      <guid>https://www.controvallc.com/blog/voip-bandwidth-per-call-calculation</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>The codec bitrate is only part of the answer. How packet headers add up, a simple formula, worked examples and what else affects call quality.</description>
+      <category>VoIP Engineering</category>
+    </item>
+
+    <item>
+      <title>FreePBX vs 3CX: Open Source or Commercial PBX?</title>
+      <link>https://www.controvallc.com/blog/freepbx-vs-3cx</link>
+      <guid>https://www.controvallc.com/blog/freepbx-vs-3cx</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+      <description>The real choice is control versus convenience. How licensing, apps, hosting and maintenance differ, and the questions to settle before you commit.</description>
+      <category>VoIP Engineering</category>
+    </item>
+
+    <item>
+      <title>chan_sip to PJSIP: An Asterisk Migration Guide</title>
+      <link>https://www.controvallc.com/blog/pjsip-vs-chan-sip-asterisk-migration</link>
+      <guid>https://www.controvallc.com/blog/pjsip-vs-chan-sip-asterisk-migration</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <description>chan_sip is gone from current Asterisk. This guide maps sip.conf to PJSIP objects, lists the dialplan changes and gives a safe cutover plan.</description>
+      <category>VoIP Engineering</category>
+    </item>
+
+    <item>
+      <title>Answering Machine Detection (AMD): How It Works</title>
+      <link>https://www.controvallc.com/blog/answering-machine-detection-amd</link>
+      <guid>https://www.controvallc.com/blog/answering-machine-detection-amd</guid>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Outbound systems guess whether a human or a recording answered. How the guess is made, what goes wrong and how to tune it responsibly.</description>
+      <category>VoIP Engineering</category>
+    </item>
+
+    <item>
+      <title>Fax Over VoIP: T.38 vs G.711 Pass-Through</title>
+      <link>https://www.controvallc.com/blog/fax-over-voip-t38-vs-g711</link>
+      <guid>https://www.controvallc.com/blog/fax-over-voip-t38-vs-g711</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Fax machines expect a clean analog line. Why internet calls upset them, how T.38 helps, which settings to change and what the alternatives are.</description>
+      <category>VoIP Engineering</category>
+    </item>
+
+    <item>
+      <title>FusionPBX vs FreePBX: Which Open-Source PBX Should You Use?</title>
+      <link>https://www.controvallc.com/blog/fusionpbx-vs-freepbx</link>
+      <guid>https://www.controvallc.com/blog/fusionpbx-vs-freepbx</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Two popular web interfaces, two different engines. How they differ on multi-tenancy, concurrency, usability and support, and which fits which team.</description>
+      <category>VoIP Engineering</category>
+    </item>
+
+    <item>
+      <title>CNAM Lookup Explained: How Caller ID Names Work</title>
+      <link>https://www.controvallc.com/blog/cnam-caller-id-name-explained</link>
+      <guid>https://www.controvallc.com/blog/cnam-caller-id-name-explained</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+      <description>The name on caller ID usually does not travel with your call. Here is how the receiving carrier looks it up, why it goes wrong and what you can do about it.</description>
+      <category>Telecom Compliance</category>
+    </item>
+
+    <item>
+      <title>AI Voice Agent Cost Per Minute: How to Estimate It</title>
+      <link>https://www.controvallc.com/blog/ai-voice-agent-cost-per-minute</link>
+      <guid>https://www.controvallc.com/blog/ai-voice-agent-cost-per-minute</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+      <description>The advertised rate is rarely the whole cost. The parts of an AI call, a simple formula, what inflates the bill and how to reduce it.</description>
+      <category>Voice AI</category>
+    </item>
+
+    <item>
+      <title>DTMF Not Working? RFC 4733, SIP INFO and In-Band Explained</title>
+      <link>https://www.controvallc.com/blog/dtmf-not-working-rfc4733-sip-info-inband</link>
+      <guid>https://www.controvallc.com/blog/dtmf-not-working-rfc4733-sip-info-inband</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Callers press 1 and nothing happens. The three ways key presses travel, why mismatches break menus and how to find and fix the fault.</description>
+      <category>VoIP Engineering</category>
+    </item>
+
+    <item>
+      <title>One-Way Audio in VoIP: Causes and How to Fix It</title>
+      <link>https://www.controvallc.com/blog/one-way-audio-voip-causes-fixes</link>
+      <guid>https://www.controvallc.com/blog/one-way-audio-voip-causes-fixes</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>The call connects but only one person can hear. Here is how to find which direction is failing, why it happens and the fix for each cause.</description>
+      <category>VoIP Engineering</category>
+    </item>
+
+    <item>
+      <title>Call Tracking Explained: How to Know Which Marketing Makes the Phone Ring</title>
+      <link>https://www.controvallc.com/blog/call-tracking-how-it-works</link>
+      <guid>https://www.controvallc.com/blog/call-tracking-how-it-works</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Unique numbers, dynamic number insertion, attribution limits, recording consent and keeping your local SEO intact, explained for business owners and developers.</description>
+      <category>VoIP Engineering</category>
+    </item>
+
+    <item>
+      <title>Speech-to-Speech vs Cascaded Voice AI: Which to Choose</title>
+      <link>https://www.controvallc.com/blog/speech-to-speech-vs-cascaded-voice-ai</link>
+      <guid>https://www.controvallc.com/blog/speech-to-speech-vs-cascaded-voice-ai</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <description>One model that hears and speaks, or three specialised parts in a chain. How they differ on phone calls and how to decide for your use case.</description>
+      <category>Voice AI</category>
+    </item>
+
+    <item>
+      <title>How to Debug SIP Calls With Wireshark and sngrep</title>
+      <link>https://www.controvallc.com/blog/debug-sip-calls-wireshark-sngrep</link>
+      <guid>https://www.controvallc.com/blog/debug-sip-calls-wireshark-sngrep</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+      <description>A practical routine for finding VoIP faults: what to capture, how to read the call flow, filters worth memorising and how to handle captures safely.</description>
+      <category>VoIP Engineering</category>
+    </item>
+
+    <item>
+      <title>FreeSWITCH WebRTC Setup: Browser Calls Over Secure WebSockets</title>
+      <link>https://www.controvallc.com/blog/freeswitch-webrtc-wss-setup</link>
+      <guid>https://www.controvallc.com/blog/freeswitch-webrtc-wss-setup</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+      <description>What FreeSWITCH needs for browser calls: a WSS binding, a valid certificate, the right codecs, NAT settings and open ports, with a troubleshooting table.</description>
+      <category>VoIP Engineering</category>
+    </item>
+
+    <item>
+      <title>How to Choose a Business Phone System for a Small Business</title>
+      <link>https://www.controvallc.com/blog/business-phone-system-small-business-guide</link>
+      <guid>https://www.controvallc.com/blog/business-phone-system-small-business-guide</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>A practical buying guide for small teams: which type of system fits, the features that matter, the costs people miss and the questions to ask before signing.</description>
+      <category>VoIP Engineering</category>
+    </item>
+
+    <item>
+      <title>MCP and Voice Agents: Connecting Phone AI to Your Business Tools</title>
+      <link>https://www.controvallc.com/blog/mcp-voice-agents-business-tools</link>
+      <guid>https://www.controvallc.com/blog/mcp-voice-agents-business-tools</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
+      <description>MCP gives AI models a standard way to use tools. What that means for a voice agent on a live call, and the guardrails it needs.</description>
+      <category>Voice AI</category>
+    </item>
+
+    <item>
+      <title>SIP URI Explained: Format, Examples and Parameters</title>
+      <link>https://www.controvallc.com/blog/sip-uri-explained</link>
+      <guid>https://www.controvallc.com/blog/sip-uri-explained</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+      <description>SIP addresses look like email addresses with extra parts. Here is each part, common parameters with examples, and how URIs differ from phone numbers.</description>
+      <category>VoIP Engineering</category>
+    </item>
+
+    <item>
+      <title>FreeSWITCH Dialplan Explained With Examples</title>
+      <link>https://www.controvallc.com/blog/freeswitch-dialplan-explained</link>
+      <guid>https://www.controvallc.com/blog/freeswitch-dialplan-explained</guid>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Contexts, extensions and conditions in plain terms, the two-phase behaviour that surprises newcomers, and a debugging routine for calls that do not match.</description>
+      <category>VoIP Engineering</category>
+    </item>
+
+    <item>
+      <title>Voice Activity Detection and Turn Detection in Voice AI</title>
+      <link>https://www.controvallc.com/blog/voice-ai-turn-detection-vad-endpointing</link>
+      <guid>https://www.controvallc.com/blog/voice-ai-turn-detection-vad-endpointing</guid>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
+      <description>The part of a voice agent that decides when to speak: VAD, silence-based endpointing, semantic turn models, and how to tune them without cutting people off.</description>
+      <category>Voice AI</category>
+    </item>
+
+    <item>
+      <title>LiveKit Alternatives for Real-Time Voice and Video</title>
+      <link>https://www.controvallc.com/blog/livekit-alternatives</link>
+      <guid>https://www.controvallc.com/blog/livekit-alternatives</guid>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
+      <description>What to use instead of LiveKit, and when not to switch: media servers, libraries, hosted services and PBX-based options compared.</description>
+      <category>VoIP Engineering</category>
+    </item>
+
+    <item>
+      <title>SIP vs VoIP: What Is the Difference?</title>
+      <link>https://www.controvallc.com/blog/sip-vs-voip-difference</link>
+      <guid>https://www.controvallc.com/blog/sip-vs-voip-difference</guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
+      <description>They are not rivals. VoIP is the idea of carrying voice over IP networks, and SIP is the signaling protocol most systems use to do it.</description>
+      <category>VoIP Engineering</category>
+    </item>
+
+    <item>
+      <title>FreeSWITCH ESL With Python: Originate, Monitor and Control Calls</title>
+      <link>https://www.controvallc.com/blog/freeswitch-esl-python-examples</link>
+      <guid>https://www.controvallc.com/blog/freeswitch-esl-python-examples</guid>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Working Python patterns for FreeSWITCH's event socket: connecting, running API commands, listening to call events, originating calls and handling reconnects.</description>
+      <category>VoIP Engineering</category>
+    </item>
+
+    <item>
+      <title>Voicemail to Text: How Transcription Works and How to Build It</title>
+      <link>https://www.controvallc.com/blog/voicemail-to-text-transcription</link>
+      <guid>https://www.controvallc.com/blog/voicemail-to-text-transcription</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
+      <description>From carrier features to building your own: how voicemail transcription works, why phone audio is hard, privacy rules to check, and a working design for a PBX.</description>
+      <category>Voice AI</category>
+    </item>
+
+    <item>
+      <title>WebRTC ICE Connection Failed: How to Debug It</title>
+      <link>https://www.controvallc.com/blog/webrtc-ice-connection-failed</link>
+      <guid>https://www.controvallc.com/blog/webrtc-ice-connection-failed</guid>
+      <pubDate>Sun, 22 Nov 2026 00:00:00 GMT</pubDate>
+      <description>When a WebRTC call never connects, ICE is usually the reason. How to see which candidates were found, test your TURN server and fix common faults.</description>
+      <category>VoIP Engineering</category>
+    </item>
+
+    <item>
+      <title>SIP Ports 5060, 5061 and RTP: What to Open on Your Firewall</title>
+      <link>https://www.controvallc.com/blog/sip-ports-5060-5061-rtp-firewall</link>
+      <guid>https://www.controvallc.com/blog/sip-ports-5060-5061-rtp-firewall</guid>
+      <pubDate>Sat, 21 Nov 2026 00:00:00 GMT</pubDate>
+      <description>The ports behind a VoIP call, the default RTP ranges of common platforms, and firewall rules that let calls through without inviting scanners in.</description>
+      <category>VoIP Engineering</category>
+    </item>
+
+    <item>
+      <title>SIPp Tutorial: How to Load Test a SIP Server</title>
+      <link>https://www.controvallc.com/blog/sipp-load-testing-tutorial</link>
+      <guid>https://www.controvallc.com/blog/sipp-load-testing-tutorial</guid>
+      <pubDate>Fri, 20 Nov 2026 00:00:00 GMT</pubDate>
+      <description>A hands-on SIPp guide: your first test call, ramping call rate and concurrency, scenarios with authentication, and the metrics that reveal the real limit.</description>
+      <category>VoIP Engineering</category>
+    </item>
+
+    <item>
+      <title>What Is a Virtual Phone Number and How Does It Work?</title>
+      <link>https://www.controvallc.com/blog/virtual-phone-number-how-it-works</link>
+      <guid>https://www.controvallc.com/blog/virtual-phone-number-how-it-works</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>A plain-English guide to virtual numbers: how calls are routed, local versus toll-free, texting rules, verification limits and what to check before you buy.</description>
+      <category>VoIP Engineering</category>
+    </item>
 
     <item>
       <title>Migrating from Avaya to a Cloud Phone System: A Planning Guide</title>

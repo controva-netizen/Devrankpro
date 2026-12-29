@@ -10596,5 +10596,3883 @@ For hybrid coexistence or complex interoperability, an SBC is often the safest w
 
 **Planning a move off Avaya, or a phased PBX-to-cloud migration?** Read our [zero-downtime PBX to cloud guide](/blog/pbx-to-cloud-migration-zero-downtime), or [hire VoIP developers](/services/hire-voip-developers) to design and run the migration with you.
 `
+  },
+  {
+    id: '138',
+    title: 'What Is a Virtual Phone Number and How Does It Work?',
+    excerpt: 'A plain-English guide to virtual numbers: how calls are routed, local versus toll-free, texting rules, verification limits and what to check before you buy.',
+    category: 'VoIP Engineering',
+    author: 'Telephony Engineering Team',
+    date: 'Nov 19, 2026',
+    readTime: '5 min read',
+    slug: 'virtual-phone-number-how-it-works',
+    image: 'https://images.unsplash.com/photo-1512428559087-560fa5ceab42?auto=format&fit=crop&w=800&q=80',
+    seoTitle: 'Virtual Phone Number: What It Is and How It Works | Controva',
+    seoDescription: 'A virtual phone number is not tied to a SIM or a copper line. Learn how it works, the types, what it can and cannot do, and how to choose one for your business.',
+    content: `**A virtual phone number is a real telephone number that is not tied to a physical line or a SIM card.** Calls to it are received by a provider's system and forwarded wherever you choose: a mobile, a desk phone, a softphone app, a call queue or your own software.
+
+To the caller it looks and dials like any other number. The difference is entirely in what happens after they press call.
+
+## How a call to a virtual number travels
+
+1. A caller dials your number from any phone.
+2. The public phone network routes the call to the carrier that holds that number.
+3. The carrier hands it to your provider, usually over SIP (the signaling protocol behind most internet calling).
+4. The provider applies your rules: business hours, menu options, forwarding order.
+5. The call rings on your chosen device over the internet or the mobile network.
+
+Because step 4 is software, you can change where calls go without changing the number. Our [guide to DID numbers](/blog/what-is-a-did-direct-inward-dialing-explained) explains the telephone-company side of this in more detail.
+
+## Types of virtual numbers
+
+| Type | Looks like | Good for |
+| --- | --- | --- |
+| Local | A city or area code | Looking present in a specific market |
+| Toll-free | 800, 888, 877 in the US; 0800 in the UK | National support and sales lines |
+| Mobile | A mobile-style number | Texting, in countries that offer it |
+| International | Another country's code | Serving customers abroad without an office there |
+
+A local number does not mean you have a local office, so do not present it as one in your business listings.
+
+## What a virtual number can do
+
+- Ring several people at once or one after another.
+- Play a menu, or send callers to a queue.
+- Route by time of day, so evenings go to voicemail or an [AI receptionist](/services/ai-receptionist).
+- Record calls, where the law allows and callers are told.
+- Track which advert or page produced a call (see [how call tracking works](/blog/call-tracking-how-it-works)).
+
+## Limits to check before you buy
+
+**Text messaging is not automatic.** A number that takes voice calls may not send or receive SMS. In the US, business texting from a ten-digit number also requires [10DLC registration](/blog/10dlc-registration-guide).
+
+**Verification codes may not arrive.** Many banks and apps refuse to send one-time codes to internet-based numbers. Keep a mobile number for account security.
+
+**Emergency calling needs an address.** An internet number does not know where you are. Providers must hold a registered address for emergency calls, and you need to keep it current. See [E911 and VoIP](/blog/e911-compliance-voip-karis-law).
+
+**Ownership matters.** Confirm in writing that you can move (port) the number to another provider if you leave.
+
+## Choosing a provider
+
+- Which countries and area codes are available?
+- Is porting in and out supported, and what does it cost?
+- Is SMS included, and who handles registration?
+- How are minutes billed, and is forwarding to a mobile charged separately?
+- Is there an API, if you need the number to talk to your CRM?
+- What happens to calls if your internet connection fails?
+
+The last question is the one people forget. A good setup has a fallback, such as forwarding to a mobile when your devices are unreachable.
+
+## Setting one up: a practical order
+
+1. **Decide what the number is for.** A sales line, a support line and a personal work number need different call handling.
+2. **Choose the number type and area.** Pick where your customers are, not where you are.
+3. **Write down the call flow.** Who rings first, for how long, and what happens after hours.
+4. **Buy or port the number.** Porting an existing number keeps your customers' saved contacts working.
+5. **Register what needs registering.** Emergency address, caller name and business texting.
+6. **Test from outside.** Call from a mobile on another network, during and outside business hours.
+
+## Example: a two-person service business
+
+A small repair company might publish one local number. During the day it rings both owners' mobiles for twenty seconds. If neither answers, the caller hears a short greeting and leaves a message that arrives as text and audio. In the evening the same number goes straight to an after-hours greeting with an emergency option. Nothing about the number changes between these; only the rules do.
+
+## Keeping the number reputable
+
+Numbers used for high volumes of short outbound calls can be labelled as spam by call-screening systems. Use separate numbers for separate purposes, identify yourself at the start of calls, honour opt-outs, and check periodically how your number appears on other people's phones. Our guide to [fixing spam labels](/blog/caller-id-reputation-spam-likely-fix) explains what to do if it happens.
+
+## When off-the-shelf is not enough
+
+A hosted app is the right choice for most small teams. It stops being enough when you need thousands of numbers, custom routing from your own data, or numbers built into a product you sell. At that point you work with a carrier's SIP trunks directly. Controva builds that layer: see our [custom VoIP development](/services/custom-voip-development) service.
+
+## Frequently asked questions
+
+### Is a virtual number the same as a VoIP number?
+The terms are used almost interchangeably. "VoIP number" describes how calls are carried, and "virtual number" describes the fact that it is not tied to a line.
+
+### Can I use a virtual number on my mobile?
+Yes. You can forward calls to your mobile or answer them in the provider's app.
+
+### Will the person I call see the virtual number?
+If you call from the provider's app or system, you can normally present the virtual number, provided the provider has verified your right to use it.
+`
+  },
+  {
+    id: '139',
+    title: 'SIPp Tutorial: How to Load Test a SIP Server',
+    excerpt: 'A hands-on SIPp guide: your first test call, ramping call rate and concurrency, scenarios with authentication, and the metrics that reveal the real limit.',
+    category: 'VoIP Engineering',
+    author: 'Telephony Engineering Team',
+    date: 'Nov 20, 2026',
+    readTime: '4 min read',
+    slug: 'sipp-load-testing-tutorial',
+    image: 'https://images.unsplash.com/photo-1759661990336-51bd4b951fea?auto=format&fit=crop&w=800&q=80',
+    seoTitle: 'SIPp Tutorial: SIP Load Testing Step by Step | Controva',
+    seoDescription: 'Use SIPp to load test FreeSWITCH, Asterisk or Kamailio: basic commands, call rate and concurrency, authentication, media, and how to read the results.',
+    content: `**SIPp is a free, open-source tool that generates SIP calls so you can measure what your platform handles before customers find out for you.** Test only systems you own or have permission to test, and never aim load at a provider's network.
+
+## Your first call
+
+SIPp has built-in scenarios. \`uac\` places calls and \`uas\` answers them.
+
+\`\`\`bash
+sipp -sn uac 192.0.2.10:5060 -s 1000 -m 1
+\`\`\`
+
+\`-s\` is the number dialed and \`-m\` is the total number of calls. Get one clean call before adding load.
+
+## Controlling load
+
+\`\`\`bash
+sipp -sn uac 192.0.2.10:5060 -s 1000 \\
+  -r 10 -l 300 -d 30000 -m 5000 \\
+  -trace_err -trace_stat
+\`\`\`
+
+| Option | Meaning |
+| --- | --- |
+| \`-r\` | New calls per second |
+| \`-l\` | Maximum simultaneous calls |
+| \`-d\` | Call duration in milliseconds |
+| \`-m\` | Stop after this many calls |
+
+Concurrency is roughly call rate multiplied by duration: 10 calls per second held for 30 seconds is 300 concurrent calls. Test rate and concurrency separately, because they stress different things. Signaling load follows the rate, while media and memory follow concurrency.
+
+## Authentication and custom flows
+
+Built-in scenarios do not answer authentication challenges. Write an XML scenario that expects the \`401\` or \`407\`, then resends the request with credentials:
+
+\`\`\`xml
+<recv response="401" auth="true"></recv>
+\`\`\`
+
+The next \`send\` includes \`[authentication]\`, and you pass \`-au\` and \`-ap\` on the command line.
+
+## Include media
+
+A signaling-only test flatters your server. Use an RTP playback scenario (for example the built-in \`uac_pcap\`) or \`-rtp_echo\` on the answering side, and use the same codecs and encryption as production. Transcoding and SRTP change the result dramatically.
+
+## What to watch
+
+On the SIPp side: failed calls, retransmissions and response time. On the server: CPU per core, memory, file descriptors, UDP receive errors and packet loss. Capture a few calls and check audio quality at peak, as described in [quality testing](/blog/voip-quality-testing-mos-jitter-packet-loss).
+
+## A sensible method
+
+1. Establish a baseline with one call.
+2. Ramp in steps and hold each step for several minutes.
+3. Note where retransmissions first appear. That is your early warning.
+4. Find the failure point, then plan capacity well below it.
+5. Repeat after every significant change.
+
+Run the load generator on a separate machine, and make sure it is not the bottleneck.
+
+## Feeding different numbers and accounts
+
+Real traffic does not dial one number from one account. SIPp can read values from a CSV file with \`-inf\`, and your scenario refers to columns as \`[field0]\`, \`[field1]\` and so on:
+
+\`\`\`
+SEQUENTIAL
+1001;secret-a;2001
+1002;secret-b;2002
+\`\`\`
+
+This exercises lookups, authentication and routing the way production does, and exposes database bottlenecks that a single repeated number hides behind caching. Use test accounts only, and remove them afterwards.
+
+## Test registrations too
+
+For many platforms, registration load is what fails first, especially after an outage when every device reconnects at once. Write a registration scenario and run it at a high rate alongside your call test.
+
+## Common testing mistakes
+
+- Running SIPp on the same machine as the server.
+- Testing only signaling and then sizing for calls with media.
+- Using a different codec from production.
+- Stopping after a short burst, which misses memory growth and log-disk problems.
+- Forgetting firewall connection tracking limits, which can drop packets long before the PBX is busy.
+
+A soak test of several hours at normal peak is a useful companion to the short stress test.
+
+## Fixing what you find
+
+Typical fixes are raising system limits, removing unnecessary transcoding, moving recordings to faster storage, tuning database lookups and scaling out behind a proxy. See [load testing concurrency](/blog/sip-trunking-load-testing-concurrency) and [scaling FreeSWITCH with Kamailio](/blog/freeswitch-horizontal-scaling-kamailio).
+
+Controva runs load tests and capacity planning as part of [enterprise VoIP DevOps](/services/enterprise-voip-devops), with fixes on the [FreeSWITCH](/services/freeswitch-development) and [Kamailio](/services/kamailio-load-balancing) layers.
+
+## Frequently asked questions
+
+### How many calls should I test?
+Start from your expected busy-hour peak and test well above it to leave headroom.
+
+### Why does SIPp report failures while the server looks idle?
+Check the scenario first: an unexpected response counts as a failure. \`-trace_err\` shows what arrived.
+`
+  },
+  {
+    id: '140',
+    title: 'SIP Ports 5060, 5061 and RTP: What to Open on Your Firewall',
+    excerpt: 'The ports behind a VoIP call, the default RTP ranges of common platforms, and firewall rules that let calls through without inviting scanners in.',
+    category: 'VoIP Engineering',
+    author: 'Telephony Engineering Team',
+    date: 'Nov 21, 2026',
+    readTime: '4 min read',
+    slug: 'sip-ports-5060-5061-rtp-firewall',
+    image: 'https://images.unsplash.com/photo-1584169417032-d34e8d805e8b?auto=format&fit=crop&w=800&q=80',
+    seoTitle: 'SIP Ports 5060, 5061 and RTP Firewall Guide | Controva',
+    seoDescription: 'Which ports SIP and RTP use, defaults for Asterisk and FreeSWITCH, WebRTC and TURN ports, and how to open them without exposing your PBX.',
+    content: `**SIP signaling normally uses port 5060 over UDP or TCP, and 5061 for TLS. Voice travels separately as RTP on a range of UDP ports.** Both have to get through, or calls fail or go silent.
+
+## Port reference
+
+| Purpose | Port | Protocol |
+| --- | --- | --- |
+| SIP | 5060 | UDP and TCP |
+| SIP over TLS | 5061 | TCP |
+| RTP, Asterisk default (\`rtp.conf\`) | 10000 to 20000 | UDP |
+| RTP, FreeSWITCH default | 16384 to 32768 | UDP |
+| STUN and TURN | 3478 | UDP and TCP |
+| TURN over TLS | 5349 | TCP |
+| WebSocket SIP | Configurable | TCP |
+
+Providers and vendors sometimes use other ports, so confirm with yours. A media relay such as rtpengine has its own configurable range.
+
+## Why RTP needs a range
+
+Each call leg uses its own port for audio, plus the next one for RTCP statistics unless the two are multiplexed. Size the range for your peak concurrent calls with plenty of spare, and make the firewall match the platform setting exactly.
+
+## Firewall rules that are safe
+
+1. Allow SIP **only from your provider's signaling addresses** and your own office or VPN addresses.
+2. Allow the RTP range from your provider's media addresses, or widely if they are not published.
+3. Never expose management ports (event socket 8021, AMI 5038, web admin) to the internet.
+4. Drop everything else and log it.
+
+An example with \`nftables\`, using placeholder addresses:
+
+\`\`\`bash
+nft add rule inet filter input ip saddr 198.51.100.0/24 udp dport 5060 accept
+nft add rule inet filter input udp dport 16384-32768 accept
+\`\`\`
+
+## Is changing port 5060 worth it?
+
+Moving SIP to a different port cuts noise from automated scanners, but it is not protection. Anyone scanning properly will find it. Rely on address filtering, strong passwords, TLS and [fail2ban](/blog/freeswitch-fail2ban-firewall-hardening).
+
+## Roaming users
+
+If phones connect from changing addresses, you cannot filter by IP. Require TLS, use long random secrets, limit registration attempts, and consider a VPN. Put a proxy or session border controller in front so the PBX is never directly exposed.
+
+## Router features that break things
+
+SIP ALG and similar "helpers" rewrite packets and cause failed registrations and [one-way audio](/blog/one-way-audio-voip-causes-fixes). Disable them.
+
+## Test
+
+From outside the network, place a call and capture both SIP and RTP. An open port that nothing listens on tells you little, so test with real calls.
+
+## How much of an RTP range do you need?
+
+Allow at least two ports per call leg, and remember that a call passing through your server has two legs, so roughly four ports per concurrent call when RTP and RTCP use separate ports. For 200 concurrent calls that is about 800 ports, comfortably inside the default ranges, with room for ports that are briefly held after calls end.
+
+## Cloud firewalls
+
+On cloud servers there are usually two firewalls: the provider's security group and the host's own. Both must allow the traffic. A rule that exists in one but not the other produces exactly the symptoms people blame on the PBX.
+
+## Check what is listening
+
+\`\`\`bash
+ss -lunp | grep -E '5060|5061'
+ss -ltnp | grep -E '5060|5061|8021|5038'
+\`\`\`
+
+If a management port shows a public address such as \`0.0.0.0\`, bind it to localhost or block it. After changing rules, confirm from an external host that the management ports are closed, and place inbound and outbound test calls.
+
+## Get the edge right
+
+A badly exposed SIP port is one of the fastest ways to lose money to [toll fraud](/blog/voip-toll-fraud-prevention). Controva designs hardened edges with [Kamailio and session border control](/services/kamailio-load-balancing) and audits existing platforms through [VoIP DevOps](/services/enterprise-voip-devops).
+
+## Frequently asked questions
+
+### Do I need to port-forward 5060?
+Only if your PBX is behind NAT and the provider sends calls to it without a registration keeping the path open.
+
+### Does SIP use TCP or UDP?
+Both are standard. UDP is common, TCP helps with large messages, and TLS runs over TCP.
+`
+  },
+  {
+    id: '141',
+    title: 'WebRTC ICE Connection Failed: How to Debug It',
+    excerpt: 'When a WebRTC call never connects, ICE is usually the reason. How to see which candidates were found, test your TURN server and fix common faults.',
+    category: 'VoIP Engineering',
+    author: 'Telephony Engineering Team',
+    date: 'Nov 22, 2026',
+    readTime: '3 min read',
+    slug: 'webrtc-ice-connection-failed',
+    image: 'https://images.unsplash.com/photo-1616587226960-4a03badbe8bf?auto=format&fit=crop&w=800&q=80',
+    seoTitle: 'WebRTC ICE Connection Failed: How to Fix | Controva',
+    seoDescription: 'Diagnose ICE failures with candidate logging and webrtc-internals, force TURN to test it, and fix firewall, credential and server configuration faults.',
+    content: `**"ICE failed" means the two sides could not find any working network path between them.** ICE tries candidate addresses in pairs; failure means none of the pairs got through.
+
+## The candidate types
+
+| Type | Meaning |
+| --- | --- |
+| \`host\` | A local network address |
+| \`srflx\` | Your public address, discovered with STUN |
+| \`relay\` | An address on a TURN server that relays media |
+
+If you never see \`relay\` candidates, TURN is not working, and users behind strict firewalls will fail.
+
+## Log what happens
+
+\`\`\`javascript
+pc.addEventListener("icecandidate", (e) => {
+  if (e.candidate) console.log(e.candidate.type, e.candidate.protocol);
+});
+pc.addEventListener("iceconnectionstatechange", () => {
+  console.log("ice:", pc.iceConnectionState);
+});
+\`\`\`
+
+In Chrome, \`chrome://webrtc-internals\` shows candidates, checked pairs and the selected one. Firefox has \`about:webrtc\`.
+
+## Force the relay to test TURN
+
+\`\`\`javascript
+const pc = new RTCPeerConnection({
+  iceServers: [{ urls: "turns:turn.example.com:5349", username, credential }],
+  iceTransportPolicy: "relay",
+});
+\`\`\`
+
+If this fails, the fault is your TURN server or credentials, not the client's network.
+
+## Common causes
+
+1. **No TURN server.** STUN alone cannot get through every NAT.
+2. **Expired credentials.** Time-limited TURN credentials must be generated fresh and server clocks kept in sync.
+3. **UDP blocked.** Offer TURN over TCP and TLS, ideally also on port 443.
+4. **Wrong public address on the server.** A TURN or media server behind NAT must advertise its external IP (\`external-ip\` in coturn).
+5. **Relay port range closed** in the cloud firewall.
+6. **Candidates lost in signaling.** With trickle ICE, make sure candidates are delivered and applied after the remote description is set.
+
+## Failures mid-call
+
+Networks change, for example from Wi-Fi to mobile. Watch for \`disconnected\` or \`failed\` and perform an ICE restart (\`pc.restartIce()\` followed by a new offer).
+
+## Verify the server
+
+See the [coturn setup guide](/blog/coturn-stun-turn-server-setup) and the background in [NAT traversal](/blog/nat-traversal-stun-turn-ice-voip). Monitor the share of calls that use relay and that fail to connect.
+
+## Reading the statistics
+
+To confirm which path a working call used, or why none worked, inspect candidate pairs:
+
+\`\`\`javascript
+const stats = await pc.getStats();
+stats.forEach((r) => {
+  if (r.type === "candidate-pair") {
+    console.log(r.state, r.nominated, r.localCandidateId, r.remoteCandidateId);
+  }
+});
+\`\`\`
+
+Pairs stuck in \`in-progress\` or ending \`failed\` with no \`succeeded\` entry mean packets are not getting through. No pairs at all usually means remote candidates never arrived, which is a signaling bug.
+
+## Testing a TURN server on its own
+
+The WebRTC project's public Trickle ICE sample page lets you enter a TURN URL and credentials and shows which candidates come back. Use temporary credentials for this, never your long-term secret. A \`relay\` candidate means the server accepted you and allocated a port; an authentication error points to the credential mechanism.
+
+## Capture it in production
+
+Record the final ICE state, selected candidate types and protocol for every call. When a customer reports a failure you can then tell at once whether their network blocked UDP, whether TURN was reachable, or whether the call failed for another reason entirely.
+
+## Get it fixed
+
+Intermittent connection failures are hard to reproduce without the right logging. Controva diagnoses and hardens live deployments through [WebRTC development](/services/webrtc-development-usa), or you can [hire WebRTC developers](/services/hire-webrtc-developers).
+
+## Frequently asked questions
+
+### Why does it work on my network but not the client's?
+Their firewall is stricter. Test with relay forced and TLS.
+
+### Is STUN enough?
+It works for many users and fails for enough of them to matter.
+`
+  },
+  {
+    id: '142',
+    title: 'Voicemail to Text: How Transcription Works and How to Build It',
+    excerpt: 'From carrier features to building your own: how voicemail transcription works, why phone audio is hard, privacy rules to check, and a working design for a PBX.',
+    category: 'Voice AI',
+    author: 'Voice AI Engineering Team',
+    date: 'Nov 23, 2026',
+    readTime: '5 min read',
+    slug: 'voicemail-to-text-transcription',
+    image: 'https://images.unsplash.com/photo-1753161618072-47595bed770f?auto=format&fit=crop&w=800&q=80',
+    seoTitle: 'Voicemail to Text: How It Works and How to Build | Controva',
+    seoDescription: 'How voicemail to text works on phones and business systems, why accuracy varies, what to check for privacy, and how to add it to Asterisk or FreeSWITCH.',
+    content: `**Voicemail to text converts a recorded message into written text using speech recognition, then delivers it by app, email or message.** It lets you triage messages in seconds, search them, and push them into the systems where work happens.
+
+## Three ways to get it
+
+1. **Your mobile carrier or handset.** Many phones offer built-in or carrier voicemail transcription. It is the easiest option for a personal line. Availability depends on your carrier, device and language.
+2. **A hosted business phone service.** Most cloud phone systems include transcription, sometimes on higher plans.
+3. **Your own PBX plus a speech-to-text API.** This suits teams that run Asterisk or FreeSWITCH, need data to stay in a particular place, or want the text inside their own software.
+
+## Why phone transcription is imperfect
+
+Phone audio is often sampled at 8 kHz, which drops high-frequency detail that helps separate similar sounds. Add background noise, speakerphones, accents and names the model has never seen, and errors appear in exactly the parts you care about: names, numbers and addresses.
+
+Practical habits that help:
+
+- Keep the original audio one click away from the text.
+- Use a recognition model tuned for telephone audio.
+- Supply hint words such as product names and staff names, if the service supports it.
+- Never act automatically on a transcribed phone number or account number without a check.
+
+Our [comparison of speech-to-text APIs](/blog/speech-to-text-api-comparison-voice-agents) covers what to evaluate.
+
+## A design for Asterisk or FreeSWITCH
+
+1. The PBX records the message to a file.
+2. An event or script fires when the message is saved.
+3. A small worker service sends the audio to the speech-to-text engine.
+4. The text, the caller ID and a link to the audio are delivered to email, chat or your CRM.
+5. The result is logged, and failures are retried.
+
+Keep transcription in a separate worker. If the speech service is slow or down, voicemail itself must still work.
+
+A minimal worker looks like this, with \`transcribe\` and \`notify\` standing in for the services you choose:
+
+\`\`\`python
+import pathlib
+
+def handle_message(audio_path, caller, mailbox):
+    audio = pathlib.Path(audio_path).read_bytes()
+    try:
+        text = transcribe(audio)
+    except Exception:
+        text = "(Transcription unavailable. Listen to the recording.)"
+    notify(mailbox, caller=caller, text=text, recording=audio_path)
+\`\`\`
+
+In Asterisk, \`voicemail.conf\` offers hooks such as \`externnotify\` and a configurable mail command. In FreeSWITCH you can subscribe to voicemail events over the [event socket](/blog/freeswitch-event-socket-esl-guide).
+
+## Making the text useful
+
+Once you have text, small additions save real time:
+
+- A one-line summary at the top of the notification.
+- Detection of urgency words, so urgent messages are flagged.
+- A callback task created in the CRM against the matching contact.
+- Search across all messages.
+
+## Privacy and compliance
+
+A voicemail can contain health details, payment information or other sensitive data. Before sending audio to any service, check:
+
+- Where it is processed and how long it is kept.
+- Whether your audio is used to train models, and how to opt out.
+- For US healthcare, whether the vendor will sign a business associate agreement. See [HIPAA-compliant VoIP](/blog/hipaa-compliant-voip-requirements-architecture).
+- For UK and EU callers, your lawful basis and retention period under data protection law.
+
+## Choosing a transcription engine
+
+Test candidates on your own recordings, not on the vendor's demo. Take thirty real messages with different accents, noise levels and message lengths, and check four things: names, phone numbers, addresses and your product terms. Also note how long each result takes and what happens with silence or a hang-up, since many "messages" are only a second of background noise.
+
+Self-hosted speech models are an option when audio must not leave your network. They need capacity planning and someone to maintain them, so weigh that against a hosted API.
+
+## Delivering the result well
+
+The notification should be readable on a locked phone screen. Put the caller's name or number first, then a one-line summary, then the full text and a link to the audio. Avoid attaching the recording to email if it may contain sensitive data; a link that requires sign-in is safer and can expire.
+
+## Handling failures
+
+- Retry temporary errors a few times with increasing delays.
+- Never delete the original recording until delivery is confirmed.
+- Send the notification even when transcription fails, so no message is silently lost.
+- Alert someone when the failure rate rises, for example after an expired API key.
+
+## Cost control
+
+Transcription is usually billed by audio length. Skip recordings shorter than a couple of seconds, set a maximum message length on the PBX, and keep an eye on unusual spikes, which can indicate abuse of your voicemail boxes.
+
+## Getting it built
+
+If you want transcription inside your own phone system or product, Controva can design the recording, processing and delivery pipeline as part of [AI voice agent development](/services/ai-voice-agents-usa), or connect it to your existing tools through [telecom API and middleware](/services/telecom-api-middleware) work.
+
+## Frequently asked questions
+
+### Is voicemail to text accurate?
+It is usually good enough to tell who called and why. Treat names and numbers as unverified until you check the audio.
+
+### Can old voicemails be transcribed?
+If you still have the audio files, yes. Run them through the same worker in a batch.
+
+### Does the caller need to consent?
+A caller leaving a message knows it is being recorded, but rules about processing and storing that data still apply. Get legal advice for regulated industries.
+`
+  },
+  {
+    id: '143',
+    title: 'FreeSWITCH ESL With Python: Originate, Monitor and Control Calls',
+    excerpt: 'Working Python patterns for FreeSWITCH\'s event socket: connecting, running API commands, listening to call events, originating calls and handling reconnects.',
+    category: 'VoIP Engineering',
+    author: 'Telephony Engineering Team',
+    date: 'Nov 24, 2026',
+    readTime: '3 min read',
+    slug: 'freeswitch-esl-python-examples',
+    image: 'https://images.unsplash.com/photo-1762242298589-582f5f6c3fb1?auto=format&fit=crop&w=800&q=80',
+    seoTitle: 'FreeSWITCH ESL Python Examples | Controva',
+    seoDescription: 'Python examples for the FreeSWITCH Event Socket Library: connect, run commands, subscribe to call events, originate calls and keep it secure.',
+    content: `**The Event Socket Library (ESL) lets your Python code control FreeSWITCH: run commands, receive call events and steer live calls.** This guide shows practical patterns. For the protocol itself, start with our [event socket guide](/blog/freeswitch-event-socket-esl-guide).
+
+## Get a client library
+
+FreeSWITCH ships Python bindings in its \`libs/esl\` directory, and there are pure-Python libraries as well. The examples use the official \`ESL\` module.
+
+## Connect safely
+
+The event socket is configured in \`event_socket.conf.xml\` and listens on port 8021 by default. Change the default password, bind to localhost or a private address, and apply an access list. Anyone who reaches this socket can make calls on your account.
+
+\`\`\`python
+import os
+import ESL
+
+con = ESL.ESLconnection("127.0.0.1", "8021", os.environ["ESL_PASSWORD"])
+if not con.connected():
+    raise SystemExit("Could not connect to FreeSWITCH")
+
+print(con.api("status").getBody())
+\`\`\`
+
+## Listen for call events
+
+\`\`\`python
+con.events("plain", "CHANNEL_ANSWER CHANNEL_HANGUP_COMPLETE")
+
+while con.connected():
+    event = con.recvEvent()
+    if not event:
+        continue
+    print(
+        event.getHeader("Event-Name"),
+        event.getHeader("Unique-ID"),
+        event.getHeader("Hangup-Cause"),
+    )
+\`\`\`
+
+Subscribe only to events you use. Subscribing to everything on a busy system creates a lot of work for no benefit.
+
+## Originate a call
+
+\`\`\`python
+job = con.bgapi(
+    "originate",
+    "{origination_caller_id_number=15551234567}user/1001 &park()",
+)
+print(job.getHeader("Job-UUID"))
+\`\`\`
+
+Use \`bgapi\` for anything slow. The result arrives later as a \`BACKGROUND_JOB\` event, so your program is not blocked while a phone rings.
+
+Never build an originate string from unchecked user input. Validate numbers against a strict pattern and an allow-list of destinations.
+
+## Production habits
+
+- **Reconnect** with a backoff when the socket drops.
+- **Keep handlers fast.** Push slow work such as database writes to a queue.
+- **Track calls by UUID**, not by caller number.
+- **Expect events out of order** across different calls.
+- **Log every command** your service issues.
+
+## Inbound or outbound mode
+
+In *inbound* mode your program connects to FreeSWITCH, which suits dashboards, dialers and monitoring. In *outbound* mode the dialplan connects each call to your server through the \`socket\` application, which suits per-call logic such as custom IVRs.
+
+## Control a live call
+
+Once you have a call's UUID, API commands act on it:
+
+\`\`\`python
+con.api("uuid_transfer", f"{uuid} 5000 XML default")
+con.api("uuid_record", f"{uuid} start /var/recordings/{uuid}.wav")
+con.api("uuid_getvar", f"{uuid} caller_id_number")
+con.api("uuid_kill", uuid)
+\`\`\`
+
+Check the reply body: commands return \`+OK\` or \`-ERR\`, and ignoring errors is a common cause of "it works sometimes".
+
+## Tag calls so you can find them
+
+Set your own variable at originate time and it will appear on later events:
+
+\`\`\`python
+con.bgapi("originate",
+    "{my_campaign=renewals,ignore_early_media=true}user/1001 &park()")
+\`\`\`
+
+In event handlers, read it with \`event.getHeader("variable_my_campaign")\`. This is far more reliable than matching on phone numbers.
+
+## Structure for a real service
+
+Separate three things: a connection manager that reconnects and resubscribes, an event dispatcher that hands events to workers, and your business logic. Keep call state in a store that survives a restart, and on startup ask FreeSWITCH for current channels (\`show channels as json\`) so you can rebuild your picture after a crash.
+
+## Where this leads
+
+ESL is the usual foundation for [call queues](/blog/mod-callcenter-freeswitch-queues), dialers, click-to-call and voice AI bridges. If you want it built and load tested, see [FreeSWITCH development](/services/freeswitch-development), or connect it to your business systems through [telecom API middleware](/services/telecom-api-middleware).
+
+## Frequently asked questions
+
+### Is ESL the only way to integrate?
+No. \`mod_xml_curl\` fetches configuration over HTTP, described in [dynamic configuration](/blog/freeswitch-xml-curl-dynamic-configuration).
+
+### Can several programs connect at once?
+Yes. Each gets the events it subscribed to.
+`
+  },
+  {
+    id: '144',
+    title: 'SIP vs VoIP: What Is the Difference?',
+    excerpt: 'They are not rivals. VoIP is the idea of carrying voice over IP networks, and SIP is the signaling protocol most systems use to do it.',
+    category: 'VoIP Engineering',
+    author: 'Telephony Engineering Team',
+    date: 'Nov 25, 2026',
+    readTime: '4 min read',
+    slug: 'sip-vs-voip-difference',
+    image: 'https://images.unsplash.com/photo-1587560699334-bea93391dcef?auto=format&fit=crop&w=800&q=80',
+    seoTitle: 'SIP vs VoIP: What Is the Difference? | Controva',
+    seoDescription: 'VoIP is calling over the internet. SIP is one protocol that sets those calls up. Understand how they relate, where SIP trunks fit and the alternatives.',
+    content: `**VoIP means carrying phone calls over internet protocol networks. SIP is a protocol that starts, changes and ends those calls.** Comparing them is like comparing email with SMTP: one is the service, the other is a piece of how it works.
+
+## What happens in a VoIP call
+
+| Job | Usual technology |
+| --- | --- |
+| Find the other party and ring them | SIP |
+| Agree codecs and addresses | SDP, carried inside SIP |
+| Carry the voice | RTP, or SRTP when encrypted |
+| Compress the audio | A codec such as G.711 or Opus |
+| Get through routers | STUN, TURN, ICE |
+
+SIP handles the first row. It does not carry your voice.
+
+## VoIP without SIP
+
+- **WebRTC** carries media in browsers but does not define signaling. Applications choose their own, which may or may not be SIP.
+- **H.323** is an older standard still found in some video and legacy systems.
+- **IAX2** was designed for Asterisk-to-Asterisk links.
+- **Proprietary protocols** are used by several consumer apps.
+
+## So what are "SIP trunks" and "VoIP services"?
+
+- A **VoIP service** is usually a complete product: users, apps, voicemail and menus.
+- A **SIP trunk** is a connection that links your own phone system to the public telephone network.
+
+If you already run a PBX, you buy a trunk. If you have nothing, you buy a hosted service. See the [SIP trunking buyer's guide](/blog/sip-trunking-buyers-guide-2026).
+
+## Which do you need?
+
+| Situation | Look for |
+| --- | --- |
+| New small team, no equipment | Hosted VoIP service |
+| Existing PBX, high line costs | SIP trunking |
+| Calling inside your web app | WebRTC, often bridged to SIP |
+| Selling phone service to others | Your own platform on SIP |
+
+## Learn more
+
+[What SIP is and how it works](/blog/what-is-sip-protocol-how-it-works) goes one level deeper, and [WebRTC vs SIP](/blog/webrtc-vs-sip-protocol-comparison) covers the browser side.
+
+## One call, both terms
+
+When you dial a colleague from a softphone, your app sends a SIP \`INVITE\` to a server. The server finds your colleague's registered device and passes it on. Their phone replies that it is ringing, then that they answered. Now the two sides exchange audio packets using the codec they agreed. The whole thing is a VoIP call; SIP was responsible for everything up to and including "answered", and for hanging up at the end.
+
+## Why the confusion happens
+
+Providers often sell "VoIP" as the hosted product and "SIP" as the trunk product, so the two words look like competing choices on a price list. In practice the hosted product is very likely using SIP underneath, and the trunk is certainly carrying VoIP.
+
+## Questions to ask a provider
+
+- Can I use my own SIP phones and softphones?
+- Do you offer TLS and SRTP?
+- Do I get SIP credentials, or only your app?
+- Can I connect my own PBX later?
+
+The answers tell you how locked in you will be, which matters more than which of the two words is on the brochure.
+
+## Building on either
+
+Controva designs platforms that use SIP, WebRTC or both. See [custom VoIP development](/services/custom-voip-development) and [WebRTC development](/services/webrtc-development-usa).
+
+## Frequently asked questions
+
+### Is SIP better than VoIP?
+The question does not quite apply. SIP is one of the tools VoIP uses.
+
+### Can I use SIP without the internet?
+Yes. SIP runs on any IP network, including a private one.
+
+### Do SIP phones work with any VoIP service?
+Many standard SIP phones work with services that give you SIP credentials. Some services lock to their own apps or certified devices.
+`
+  },
+  {
+    id: '145',
+    title: 'LiveKit Alternatives for Real-Time Voice and Video',
+    excerpt: 'What to use instead of LiveKit, and when not to switch: media servers, libraries, hosted services and PBX-based options compared.',
+    category: 'VoIP Engineering',
+    author: 'Solutions Architecture Team',
+    date: 'Nov 26, 2026',
+    readTime: '4 min read',
+    slug: 'livekit-alternatives',
+    image: 'https://images.unsplash.com/photo-1758521541324-d304c5303fe5?auto=format&fit=crop&w=800&q=80',
+    seoTitle: 'LiveKit Alternatives Compared | Controva',
+    seoDescription: 'Compare open-source and hosted alternatives to LiveKit: mediasoup, Janus, Jitsi, Pion and telephony platforms, and when to stay.',
+    content: `**The main alternatives to LiveKit are other open-source media servers (mediasoup, Janus, Jitsi Videobridge), a library such as Pion to build your own, or a hosted real-time service.** The right one depends on what you are replacing.
+
+## Open-source options
+
+| Option | What it is | Best when |
+| --- | --- | --- |
+| mediasoup | An SFU library used from Node.js or Rust | You want full control of signaling and logic |
+| Janus | A general-purpose C server with plugins | You need SIP, streaming or unusual bridging |
+| Jitsi Videobridge | The SFU behind Jitsi Meet | You want a ready meeting application |
+| Pion | A WebRTC stack written in Go | You are building custom server behaviour |
+
+Check each project's current license and activity before committing.
+
+## Hosted services
+
+Commercial real-time APIs remove server operation and bill by usage. Compare price at your real volume, regions, data handling and how hard it would be to leave.
+
+## For phone-first voice agents
+
+If your users are on ordinary phones, you may not need a WebRTC media server at all. A SIP platform can stream audio directly to your AI service: see [FreeSWITCH audio streaming](/blog/stream-freeswitch-audio-to-speech-ai) and [Asterisk integration](/blog/connect-ai-voice-agent-to-asterisk).
+
+## Do not confuse frameworks with servers
+
+Tools like Pipecat orchestrate voice AI pipelines and can run over several transports. They are not media servers. See [Pipecat vs LiveKit Agents](/blog/pipecat-vs-livekit-agents-voice-ai-framework).
+
+## Reasons to stay
+
+LiveKit is open source, includes client SDKs, scaling features and agent tooling, and has a hosted option. Switching costs real engineering. Change for a specific, measured problem: cost, a missing feature, a compliance need or a skills gap.
+
+## Questions to decide
+
+1. Audio only, or video too?
+2. Browser users, phone callers, or both?
+3. Who will run the servers?
+4. What must be recorded or processed?
+5. Which client platforms are needed?
+
+## Migration tips
+
+Keep your signaling and business logic separate from the media provider, so it can be replaced. Run both side by side for a slice of traffic and compare quality before moving everyone.
+
+## How to run a fair comparison
+
+Pick one real scenario, such as a one-to-one call with server-side transcription, and build the thinnest version on two candidates. Measure the same things on each:
+
+- Time from page load to hearing audio.
+- Behaviour on a poor mobile network.
+- Server CPU and bandwidth per concurrent session.
+- Lines of your own code needed.
+- How you would debug a failed call.
+
+A week of this teaches more than any feature table.
+
+## Skills matter
+
+mediasoup expects you to write signaling and room logic, which suits a strong Node.js or Rust team. Janus rewards C and networking knowledge when you need to change behaviour. Pion fits Go teams building something unusual. Jitsi is quickest when you want meetings more than a toolkit. Choose something your team can operate at night, not only something they can demo.
+
+## Do not forget the edges
+
+Whichever server you choose, you still need TURN, authentication, monitoring, recording storage and a plan for upgrades. These usually take more time than the media server itself.
+
+## Help choosing
+
+Controva builds on several of these stacks and bridges them to SIP: [WebRTC development](/services/webrtc-development-usa) and [AI voice agents](/services/ai-voice-agents-usa). For the underlying models, read [SFU vs MCU vs mesh](/blog/webrtc-sfu-vs-mcu-vs-mesh).
+
+## Frequently asked questions
+
+### Is there a free LiveKit alternative?
+mediasoup, Janus, Jitsi and Pion are open source. Hosting still costs money.
+
+### Can FreeSWITCH replace LiveKit?
+For phone and audio conferencing, often. For large video rooms, an SFU is a better fit.
+`
+  },
+  {
+    id: '146',
+    title: 'Voice Activity Detection and Turn Detection in Voice AI',
+    excerpt: 'The part of a voice agent that decides when to speak: VAD, silence-based endpointing, semantic turn models, and how to tune them without cutting people off.',
+    category: 'Voice AI',
+    author: 'Voice AI Engineering Team',
+    date: 'Nov 27, 2026',
+    readTime: '5 min read',
+    slug: 'voice-ai-turn-detection-vad-endpointing',
+    image: 'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=800&q=80',
+    seoTitle: 'Voice Activity and Turn Detection Explained | Controva',
+    seoDescription: 'How voice activity detection, endpointing and semantic turn detection decide when a caller has finished speaking, and how to tune them for phone calls.',
+    content: `**Voice activity detection (VAD) answers "is someone speaking right now?" Turn detection answers the harder question, "have they finished?"** A voice agent that gets the second one wrong either interrupts people or leaves awkward silences.
+
+## The three layers
+
+| Layer | What it decides | Typical method |
+| --- | --- | --- |
+| VAD | Speech or not speech, in short frames | Energy thresholds or a small neural model |
+| Endpointing | The utterance has ended | Silence longer than a set time |
+| Semantic turn detection | The thought is complete | A model that reads the words, the audio, or both |
+
+**VAD** runs on frames of a few tens of milliseconds. Simple detectors compare loudness to a threshold and struggle with noise. Neural detectors, such as the open-source Silero VAD, are far better at separating speech from traffic, keyboards and music.
+
+**Endpointing** waits for silence. It is easy to build and has an obvious trade-off: a short wait feels quick but cuts off slow speakers, while a long wait feels sluggish.
+
+**Semantic turn detection** looks at content. "My account number is four two seven..." is clearly unfinished even after a pause. "Yes, that's right." is complete almost immediately. Using meaning lets the agent wait longer only when it should.
+
+## Why phone calls are harder
+
+- Narrowband 8 kHz audio gives the detector less to work with.
+- Speakerphones and car kits feed the agent's own voice back, which can look like the caller speaking.
+- Packet loss creates false gaps. See [jitter buffers](/blog/voip-jitter-buffer-explained).
+- Background voices trigger detection even when the caller is silent.
+
+Echo cancellation and noise suppression belong before the VAD, not after it.
+
+## Tuning that works
+
+1. **Set the silence threshold by dialogue step.** After "What is your date of birth?" allow longer pauses. After a yes-or-no question, respond fast.
+2. **Require a minimum speech length** before treating sound as an interruption, so a cough does not stop the agent.
+3. **Handle backchannels.** "Uh-huh" and "okay" while the agent talks usually mean "go on", not "stop".
+4. **Start work early.** Begin preparing a reply on a likely end of turn and discard it if the caller continues.
+5. **Measure on real calls.** Label a few hundred recordings and count false cut-offs and slow responses separately.
+
+Interrupting the agent is its own topic, covered in [barge-in detection](/blog/barge-in-detection-voice-ai-agents).
+
+## What to measure
+
+- **False cut-off rate:** how often the agent starts while the caller is still mid-thought.
+- **Response delay:** time from the caller's last word to the agent's first sound.
+- **Missed interruption rate:** how often the agent keeps talking over someone.
+
+Improving one of these often worsens another, so look at all three together. The rest of the delay budget comes from recognition, the language model and speech synthesis, described in [sub-500ms voice agents](/blog/architecting-sub-500ms-ai-voice-agents).
+
+## A worked example
+
+Suppose an agent asks, "Can I have your order number?" The caller says "Sure, it's A," pauses to find the email, then reads six digits. A fixed half-second silence rule would fire during the pause, and the agent would respond to "Sure, it's A".
+
+Better behaviour combines signals. The dialogue state says a number is expected. The words so far do not contain a complete number. So the agent waits longer, perhaps with a quiet "take your time" if the silence grows. Once six digits arrive and match the expected pattern, it can respond almost immediately.
+
+## Settings you will usually find
+
+Most voice frameworks expose some version of these:
+
+- **Activation threshold:** how confident the detector must be that a frame is speech.
+- **Minimum speech duration:** filters out clicks and coughs.
+- **Silence duration:** how long before an utterance is considered ended.
+- **Prefix padding:** audio kept from just before speech starts, so first syllables are not clipped.
+
+Change one at a time and replay the same recordings, otherwise you cannot tell what helped.
+
+## Logging that makes tuning possible
+
+Record timestamps for speech start, speech end, the end-of-turn decision and the first audio of the reply. With those four you can separate "the detector waited too long" from "the model was slow", which look identical to a caller but need completely different fixes.
+
+## Build or configure?
+
+Voice frameworks ship sensible defaults, and you should start with them. Custom work pays off when your callers are unusual: elderly patients, noisy job sites, drivers, or people reading long reference numbers. Controva tunes and builds these pipelines as part of [AI voice agent development](/services/ai-voice-agents-usa).
+
+## Frequently asked questions
+
+### Is VAD the same as speech recognition?
+No. VAD only detects that speech is present. Recognition turns it into words.
+
+### What silence threshold should I start with?
+Start from your framework's default, then adjust using recordings from your own callers. There is no single correct value.
+
+### Can a speech-to-speech model handle turns itself?
+Many include server-side turn detection with adjustable settings. You still need to test it on phone audio.
+`
+  },
+  {
+    id: '147',
+    title: 'FreeSWITCH Dialplan Explained With Examples',
+    excerpt: 'Contexts, extensions and conditions in plain terms, the two-phase behaviour that surprises newcomers, and a debugging routine for calls that do not match.',
+    category: 'VoIP Engineering',
+    author: 'Telephony Engineering Team',
+    date: 'Nov 28, 2026',
+    readTime: '4 min read',
+    slug: 'freeswitch-dialplan-explained',
+    image: 'https://images.unsplash.com/photo-1774620396033-18782cda8242?auto=format&fit=crop&w=800&q=80',
+    seoTitle: 'FreeSWITCH Dialplan Explained With Examples | Controva',
+    seoDescription: 'How the FreeSWITCH XML dialplan works: contexts, extensions, conditions, actions, the routing and execute phases, and how to debug matching problems.',
+    content: `**The dialplan is the set of rules FreeSWITCH follows to decide what to do with each call.** The default format is XML, organised as contexts that contain extensions, which contain conditions and actions.
+
+## The structure
+
+\`\`\`xml
+<context name="default">
+  <extension name="local_extensions">
+    <condition field="destination_number" expression="^(10\\d\\d)$">
+      <action application="set" data="call_timeout=30"/>
+      <action application="bridge" data="user/$1@\${domain_name}"/>
+      <action application="answer"/>
+      <action application="voicemail" data="default \${domain_name} $1"/>
+    </condition>
+  </extension>
+</context>
+\`\`\`
+
+- The **context** is chosen by where the call entered, for example the SIP profile or the user's settings.
+- The **expression** is a regular expression. Captured groups become \`$1\`, \`$2\` and so on.
+- **Actions** run in order when the condition matches.
+
+## The two phases
+
+This is what trips people up. FreeSWITCH first **routes**: it walks the dialplan and collects matching actions. Then it **executes** them.
+
+So a variable you \`set\` with a normal action is not yet visible to a later condition during routing. Add \`inline="true"\` to evaluate it immediately:
+
+\`\`\`xml
+<action application="set" data="tier=gold" inline="true"/>
+\`\`\`
+
+## Flow control
+
+- By default, the first matching extension ends the search. Add \`continue="true"\` to keep going.
+- \`anti-action\` runs when a condition fails.
+- Multiple conditions in one extension act as a logical AND, evaluated in turn.
+- \`transfer\` sends the call back through routing, which is useful for menus.
+
+## Keep contexts separate
+
+Put calls from the outside world in a context that cannot reach outbound routes. The default example configuration separates \`public\` and \`default\` for this reason. Weak separation is a classic route to [toll fraud](/blog/voip-toll-fraud-prevention).
+
+## Debugging
+
+\`\`\`bash
+fs_cli -x "reloadxml"
+fs_cli
+console loglevel 7
+\`\`\`
+
+Make a test call and read the lines that begin with \`Dialplan:\`. They show each condition, the value tested and whether it passed or failed. The \`info\` application dumps all channel variables, which answers most "why did this not match" questions.
+
+## When XML stops being enough
+
+Static XML is fine for a fixed set of rules. For routing that depends on a database, many tenants or frequent changes, use [mod_xml_curl](/blog/freeswitch-xml-curl-dynamic-configuration), Lua scripts or the [event socket](/blog/freeswitch-event-socket-esl-guide).
+
+## Time of day and caller rules
+
+Conditions can match the clock as well as fields:
+
+\`\`\`xml
+<extension name="office_hours">
+  <condition wday="2-6" hour="9-16"/>
+  <condition field="destination_number" expression="^5000$">
+    <action application="transfer" data="2000 XML default"/>
+    <anti-action application="transfer" data="5999 XML default"/>
+  </condition>
+</extension>
+\`\`\`
+
+Check which time zone the server or channel is using before trusting this in production.
+
+## Useful applications
+
+| Application | What it does |
+| --- | --- |
+| \`answer\` | Answers the call |
+| \`bridge\` | Connects to another endpoint |
+| \`playback\` | Plays a file |
+| \`ivr\` | Runs a menu |
+| \`sleep\` | Waits, in milliseconds |
+| \`hangup\` | Ends the call with a cause |
+
+## Fallback when a bridge fails
+
+By default a failed bridge can end the call. Set \`continue_on_fail=true\` and \`hangup_after_bridge=true\` before bridging, then add the next action, such as voicemail. Without these, callers hear a busy tone when they should have reached a mailbox.
+
+## Organising files
+
+Put your own extensions in separate files in the context's directory, name them so the load order is obvious, and keep the whole configuration in version control. Being able to see what changed last week solves many mysteries.
+
+## Need it designed properly?
+
+Dialplans tend to grow by accretion until nobody dares edit them. Controva reviews, refactors and builds them as part of [FreeSWITCH development](/services/freeswitch-development). New to the platform? Start with [installing FreeSWITCH on Debian](/blog/install-freeswitch-debian-first-call).
+
+## Frequently asked questions
+
+### Do changes need a restart?
+No. \`reloadxml\` applies dialplan changes to new calls.
+
+### Can FreeSWITCH use other dialplan formats?
+Yes, there are modules for other styles, but XML is the most common and best documented.
+`
+  },
+  {
+    id: '148',
+    title: 'SIP URI Explained: Format, Examples and Parameters',
+    excerpt: 'SIP addresses look like email addresses with extra parts. Here is each part, common parameters with examples, and how URIs differ from phone numbers.',
+    category: 'VoIP Engineering',
+    author: 'Telephony Engineering Team',
+    date: 'Nov 29, 2026',
+    readTime: '4 min read',
+    slug: 'sip-uri-explained',
+    image: 'https://images.unsplash.com/photo-1523966211575-eb4a01e7dd51?auto=format&fit=crop&w=800&q=80',
+    seoTitle: 'SIP URI Format and Examples Explained | Controva',
+    seoDescription: 'How SIP addresses work: the sip and sips schemes, user, host, port and parameters, tel URIs, and the mistakes that cause calls to fail.',
+    content: `**A SIP URI is the address of a user or service in SIP, such as \`sip:alice@example.com\`.** It tells the network who you want and which server to ask.
+
+## The format
+
+\`\`\`
+sip:user:password@host:port;parameters?headers
+\`\`\`
+
+| Part | Meaning |
+| --- | --- |
+| \`sip:\` or \`sips:\` | Scheme. \`sips\` requires TLS |
+| \`user\` | Account, extension or phone number |
+| \`host\` | Domain name or IP address |
+| \`port\` | Optional port number |
+| \`;parameters\` | Extra instructions |
+
+Putting a password in a URI is discouraged because it travels in clear text in many places.
+
+## Examples
+
+\`\`\`
+sip:1001@pbx.example.com
+sip:+15551234567@sip.provider.example;user=phone
+sip:alice@example.com:5061;transport=tls
+sips:bob@secure.example.com
+sip:proxy.example.com;lr
+\`\`\`
+
+## Common parameters
+
+- \`transport=\` chooses \`udp\`, \`tcp\` or \`tls\`.
+- \`user=phone\` says the user part is a telephone number.
+- \`lr\` marks a proxy that uses loose routing. It appears in Route and Record-Route headers.
+- \`maddr=\` overrides where to send the request (rarely needed).
+
+## Address of record vs contact
+
+Your **address of record** is your public identity, for example \`sip:alice@example.com\`. Your **contact** is where your device currently is, such as an IP address and port. Registration links the two, which is how a call to one address can ring a phone anywhere. See [SIP registration](/blog/sip-registration-authentication-explained).
+
+## tel URIs
+
+\`tel:+15551234567\` identifies a telephone number without saying which server handles it. Phones and web pages often use it for click-to-dial. To place the call over SIP, something must translate it into a SIP URI pointed at a provider.
+
+## How the server is found
+
+For a domain name, SIP can use DNS records (NAPTR and SRV) to discover which servers and transports to try, which provides failover. An IP address or explicit port skips that lookup.
+
+## Mistakes that cause failures
+
+- Using the wrong domain in the address, so authentication fails.
+- Adding a port by habit, which disables SRV failover.
+- Sending numbers without the country code the provider expects. Prefer E.164 format (\`+\` and country code).
+- Forgetting to escape unusual characters in the user part.
+
+## Where URIs show up
+
+In the request line and in \`From\`, \`To\` and \`Contact\` headers. The [SIP headers reference](/blog/sip-headers-reference-guide) explains each one.
+
+## Reading headers
+
+A \`From\` header often looks like this:
+
+\`\`\`
+From: "Reception" <sip:1001@pbx.example.com>;tag=8c2f
+\`\`\`
+
+The quoted text is a display name, the part in angle brackets is the URI, and \`tag\` is a header parameter used to identify the dialog. Parameters inside the brackets belong to the URI; parameters outside belong to the header. Mixing them up is a common cause of rejected messages in hand-built integrations.
+
+## Numbers and the user part
+
+When the user part is a phone number, agree on one format across your system. A practical approach is to normalise every incoming number to E.164 at the edge, route internally on that, and convert only on the way out to whatever each carrier requires. This avoids dialplans full of special cases for leading zeros and country codes.
+
+## Validate before you use
+
+If your application builds SIP URIs from user input, allow only the characters you expect. Unchecked input containing angle brackets, semicolons or line breaks can alter headers or parameters, which is a real security problem in click-to-call and dialer tools.
+
+## Need routing by URI?
+
+Rewriting, normalising and routing addresses between systems is everyday work for a SIP proxy. Controva builds it with [Kamailio](/services/kamailio-load-balancing) and [telecom middleware](/services/telecom-api-middleware).
+
+## Frequently asked questions
+
+### Is a SIP address the same as an email address?
+The format is similar and can match, but they are handled by different servers and protocols.
+
+### Can I call a SIP URI from a normal phone?
+Not directly. A provider must map a phone number to it.
+`
+  },
+  {
+    id: '149',
+    title: 'MCP and Voice Agents: Connecting Phone AI to Your Business Tools',
+    excerpt: 'MCP gives AI models a standard way to use tools. What that means for a voice agent on a live call, and the guardrails it needs.',
+    category: 'Voice AI',
+    author: 'Voice AI Engineering Team',
+    date: 'Nov 30, 2026',
+    readTime: '3 min read',
+    slug: 'mcp-voice-agents-business-tools',
+    image: 'https://images.unsplash.com/photo-1532622785990-d2c36a76f5a6?auto=format&fit=crop&w=800&q=80',
+    seoTitle: 'MCP for Voice Agents: Connect AI to Tools | Controva',
+    seoDescription: 'How the Model Context Protocol lets a voice agent use calendars, CRMs and ticketing, with latency, security and confirmation rules for live calls.',
+    content: `**The Model Context Protocol (MCP) is an open standard that lets AI applications discover and call tools and data sources in a consistent way.** For a voice agent, it can replace a pile of one-off integrations with one pattern.
+
+## The idea
+
+An **MCP server** exposes tools such as "find a free slot", "look up an order" or "create a ticket", each with a description and input schema. The agent's application connects to the server, shows the model what is available and runs the calls the model requests.
+
+## Why it suits voice
+
+- Add a capability by adding a tool, without rewriting the agent.
+- Reuse the same server across chat and phone.
+- Keep business logic and credentials outside the model.
+
+It is not required. A few direct function calls work perfectly well for a small agent. See [function calling for phone agents](/blog/llm-function-calling-phone-agents).
+
+## Latency matters more on a call
+
+Silence is uncomfortable after a second or two.
+
+- Keep tools fast and responses small.
+- Have the agent say what it is doing ("Let me check that").
+- Set timeouts and a spoken fallback.
+- Fetch likely data, such as the caller's record, when the call starts.
+
+## Security rules
+
+A phone caller is an untrusted stranger who can say anything, including instructions aimed at your model.
+
+- Give the agent the **smallest set of tools** it needs.
+- **Verify identity** before revealing or changing personal data. Caller ID is not proof.
+- **Enforce permissions in the server**, never in the prompt.
+- **Confirm before acting**: read back the date, amount or address.
+- Require a human for refunds, payments and other irreversible actions.
+- Log every tool call.
+
+Use only MCP servers you trust, because their descriptions and outputs reach your model.
+
+## A sensible first project
+
+Start with read-only tools: opening hours, order status after verification, available appointment times. Add booking next. Measure completion rate and transfers to a person. See [appointment scheduling with phone AI](/blog/ai-appointment-scheduling-phone-calendar).
+
+## Designing good tools for speech
+
+Tools written for chat often work badly on the phone. Aim for:
+
+- **Few, clear inputs.** Each extra field is another question the caller must answer aloud.
+- **Short results.** Return the three best appointment slots, not fifty.
+- **Speakable values.** "Tuesday at half past two" is easier to read out than a timestamp.
+- **Helpful errors.** "No slots that day; next available is Thursday" lets the agent recover.
+
+## A booking conversation
+
+The caller asks for an appointment next week. The agent calls a find-slots tool with the date range, offers two options, and waits. When the caller picks one, the agent reads it back with the name and number and asks for a yes. Only then does it call the booking tool, and it reports the confirmation returned by the server rather than assuming success.
+
+## Testing for misuse
+
+Before launch, try to talk the agent into things it should refuse: reading another customer's details, changing a price, skipping verification, or "ignoring previous instructions". Permissions enforced on the server should make each of these fail even if the model is persuaded.
+
+## Build it safely
+
+Controva designs voice agents with scoped, audited tool access: [AI voice agent development](/services/ai-voice-agents-usa) and [telecom API middleware](/services/telecom-api-middleware). For a ready service that books appointments, see the [AI receptionist](/services/ai-receptionist).
+
+## Frequently asked questions
+
+### Does MCP replace APIs?
+No. An MCP server usually calls your existing APIs.
+
+### Which models support it?
+Support varies by platform and changes quickly, so check your provider's documentation.
+`
+  },
+  {
+    id: '150',
+    title: 'How to Choose a Business Phone System for a Small Business',
+    excerpt: 'A practical buying guide for small teams: which type of system fits, the features that matter, the costs people miss and the questions to ask before signing.',
+    category: 'VoIP Engineering',
+    author: 'Solutions Architecture Team',
+    date: 'Dec 01, 2026',
+    readTime: '4 min read',
+    slug: 'business-phone-system-small-business-guide',
+    image: 'https://images.unsplash.com/photo-1758873268528-af4613d099b6?auto=format&fit=crop&w=800&q=80',
+    seoTitle: 'Business Phone System: A Small Business Guide | Controva',
+    seoDescription: 'Compare cloud, on-premise and hybrid business phone systems, the features small teams actually use, hidden costs, and a checklist to use before signing.',
+    content: `**For most small businesses the right phone system is a hosted (cloud) service with softphone apps and, if wanted, a few desk phones.** You pay per user, the provider runs the servers, and you manage it from a web page. Running your own system makes sense in narrower cases.
+
+## The three options
+
+| Type | Who runs it | Fits |
+| --- | --- | --- |
+| Cloud (hosted PBX) | Provider | Small teams, remote staff, no telephony skills in-house |
+| On-premise PBX | You | Sites with unreliable internet or strict control needs |
+| Hybrid | Shared | Keeping existing equipment while adding cloud features |
+
+A PBX (private branch exchange) is simply the system that connects your extensions to each other and to the outside world.
+
+## Features small teams actually use
+
+- A main number with a short menu.
+- Ring groups or a queue so calls are not lost. See [ring group vs call queue](/blog/ring-group-vs-call-queue).
+- Business hours and holiday routing.
+- Voicemail delivered to email, ideally with [transcription](/blog/voicemail-to-text-transcription).
+- A mobile app that shows the business number on outgoing calls.
+- Call history and simple reports on missed calls.
+
+Buy for these first. Features like advanced analytics can be added later.
+
+## Costs people miss
+
+- Charges for extra numbers, toll-free minutes and international calls.
+- Desk phones, headsets and possibly new network switches.
+- Call recording or transcription sold as add-ons.
+- Fees for porting numbers or for leaving early.
+- Time: someone has to write down how calls should flow.
+
+Ask for a quote that includes your real usage, not just the per-seat headline price.
+
+## Check your internet first
+
+Each active call uses roughly 80 to 100 kbps in each direction with the common G.711 codec (our [bandwidth calculation guide](/blog/voip-bandwidth-per-call-calculation) shows the maths). Bandwidth is rarely the problem on a modern connection. Delay, jitter and packet loss are. Test during busy hours, prioritise voice traffic on your router, and turn off [SIP ALG](/blog/sip-alg-what-it-is-how-to-disable).
+
+## Plan for outages
+
+- What happens to incoming calls if your office internet fails?
+- Can calls fail over to mobiles automatically?
+- Do critical devices depend on a phone line, such as alarms or lifts?
+- Is the emergency calling address correct for each location?
+
+UK businesses still on traditional lines should read our [PSTN switch-off guide](/blog/uk-pstn-switch-off-2027-business-guide).
+
+## Checklist before you sign
+
+1. Can you keep your existing numbers, and take them with you later?
+2. What is the contract length and notice period?
+3. Where is support, and how fast do they respond?
+4. Is there an API or a ready integration with your CRM?
+5. Are calls encrypted?
+6. Can you trial it with a real number first?
+
+## Map your calls before you shop
+
+Spend half an hour writing down a week's calls: who calls, why, when, and who should answer. Most small businesses find three or four reasons cover nearly everything, and that a large share of calls arrive at predictable times. That list tells you what to configure and stops a salesperson's feature list from deciding for you.
+
+## A simple starting setup
+
+- One public number.
+- A short greeting with no more than three menu options, or none at all for a very small team.
+- A ring group for general calls, with a time limit.
+- A clear fallback: voicemail with transcription, or an answering service.
+- A separate after-hours message that says when you will call back.
+
+Review it after a month using the missed-call report, and change what the numbers suggest.
+
+## Rollout tips
+
+Run the new system on a temporary number first. Ask one or two staff to use it for a week, including from home and on mobile data. Print a one-page sheet showing how to transfer, park and pick up calls, since these are the things people forget. Schedule number porting for a quiet day and keep the old service active until you have received test calls on the new one.
+
+## When to go custom
+
+If you need call routing driven by your own database, many tenants, per-minute billing control, or telephony inside a product you sell, off-the-shelf services start to fight you. That is where [custom VoIP development](/services/custom-voip-development) pays off, or [hiring VoIP developers](/services/hire-voip-developers) to extend an open-source platform such as FreeSWITCH or Asterisk.
+
+## Frequently asked questions
+
+### Do I need desk phones?
+No. Many teams use headsets and apps. Desk phones still suit reception and shared areas.
+
+### Can I keep my current number?
+In most cases yes, through porting. Do not cancel the old service until the port completes.
+
+### How long does setup take?
+A small hosted system can be configured quickly. Porting numbers is usually the slowest part.
+`
+  },
+  {
+    id: '151',
+    title: 'FreeSWITCH WebRTC Setup: Browser Calls Over Secure WebSockets',
+    excerpt: 'What FreeSWITCH needs for browser calls: a WSS binding, a valid certificate, the right codecs, NAT settings and open ports, with a troubleshooting table.',
+    category: 'VoIP Engineering',
+    author: 'Telephony Engineering Team',
+    date: 'Dec 02, 2026',
+    readTime: '4 min read',
+    slug: 'freeswitch-webrtc-wss-setup',
+    image: 'https://images.unsplash.com/photo-1612831455359-970e23a1e4e9?auto=format&fit=crop&w=800&q=80',
+    seoTitle: 'FreeSWITCH WebRTC and WSS Setup Guide | Controva',
+    seoDescription: 'Enable browser calling on FreeSWITCH: WSS binding, TLS certificates, Opus, ICE and firewall ports, plus how to debug calls that connect with no audio.',
+    content: `**To take calls from a browser, FreeSWITCH needs SIP over secure WebSockets (WSS), a trusted TLS certificate and correct media address settings.** The browser brings encryption and connectivity checks with it, so the server must speak the same language.
+
+## The pieces
+
+1. A SIP profile with a WSS binding.
+2. A certificate that browsers trust.
+3. Opus (and G.711 for the phone network side).
+4. Public media address and open UDP ports.
+5. A SIP library in the page, such as JsSIP or SIP.js.
+
+An alternative path is \`mod_verto\`, which uses its own JSON-RPC signaling instead of SIP.
+
+## Profile settings
+
+In your internal SIP profile:
+
+\`\`\`xml
+<param name="ws-binding" value="127.0.0.1:5066"/>
+<param name="wss-binding" value=":7443"/>
+<param name="ext-rtp-ip" value="203.0.113.10"/>
+<param name="ext-sip-ip" value="203.0.113.10"/>
+\`\`\`
+
+Only expose plain \`ws\` where something local needs it. Public traffic should use \`wss\`.
+
+## Certificate
+
+FreeSWITCH reads \`wss.pem\` from its TLS directory. It should contain the certificate, the private key and the chain. Self-signed certificates cause silent failures in browsers, so use one from a public certificate authority, match it to the hostname the page connects to, and automate renewal.
+
+## Network
+
+| Traffic | Port |
+| --- | --- |
+| WSS signaling | TCP 7443 (as configured) |
+| RTP media | UDP range set in \`switch.conf.xml\` (16384 to 32768 by default) |
+| STUN/TURN, if used | 3478, and 5349 for TLS |
+
+Users on restrictive networks need a TURN server. See [coturn setup](/blog/coturn-stun-turn-server-setup).
+
+## Test with a page
+
+\`\`\`javascript
+const socket = new JsSIP.WebSocketInterface("wss://sip.example.com:7443");
+const phone = new JsSIP.UA({
+  sockets: [socket],
+  uri: "sip:1001@sip.example.com",
+  password: credentials.password, // fetched for this session
+});
+phone.start();
+\`\`\`
+
+Do not hard-code SIP passwords into a public page. Issue short-lived credentials from your backend.
+
+## Troubleshooting
+
+| Symptom | Check |
+| --- | --- |
+| WebSocket will not connect | Certificate chain, hostname, firewall |
+| Registers but calls fail with 488 | Codec or profile media settings |
+| Call connects, no audio | \`ext-rtp-ip\`, UDP ports, TURN |
+| Works on office Wi-Fi only | Missing TURN over TLS |
+
+Use \`chrome://webrtc-internals\` to see which candidates the browser tried, and read [debugging ICE failures](/blog/webrtc-ice-connection-failed).
+
+## Users and credentials
+
+Browser users are ordinary FreeSWITCH users in the directory, but a password shipped to a browser can be read by the person using it. Two safeguards help: generate per-session credentials served by \`mod_xml_curl\` from your application, and give web users a context that can reach only the destinations they need.
+
+## A reverse proxy in front
+
+Some teams terminate TLS on a web server or on Kamailio and forward plain WebSocket to FreeSWITCH on a private address. This simplifies certificate renewal and hides the media server. If you do it, make sure FreeSWITCH still knows the connection is meant to be secure for media, and test with real browsers after any change.
+
+## Media settings to verify
+
+- Opus is loaded and listed in the profile's codec preferences.
+- The host firewall and any cloud security group allow the same UDP range.
+- DTLS-SRTP negotiation appears in the logs for browser calls.
+- Calls to the phone network transcode to G.711 where needed, and you have CPU headroom for it.
+
+## Monitor after launch
+
+Track registration failures, calls that end within a few seconds and the share of users who need TURN. A rise in any of them usually points to a certificate, firewall or network change before anyone reports it.
+
+## Scaling
+
+Once it works for one user, plan for many: a proxy in front, several media servers and monitoring. The design is described in [WebRTC to SIP gateway architecture](/blog/webrtc-to-sip-gateway-architecture). Controva builds it through [WebRTC development](/services/webrtc-development-usa) and [FreeSWITCH development](/services/freeswitch-development).
+
+## Frequently asked questions
+
+### Can I skip HTTPS on the page?
+No. Browsers only allow microphone access on secure pages (localhost is the exception for development).
+
+### Do I need Kamailio as well?
+Not for a small setup. It helps with scale, security and many registrations.
+`
+  },
+  {
+    id: '152',
+    title: 'How to Debug SIP Calls With Wireshark and sngrep',
+    excerpt: 'A practical routine for finding VoIP faults: what to capture, how to read the call flow, filters worth memorising and how to handle captures safely.',
+    category: 'VoIP Engineering',
+    author: 'Telephony Engineering Team',
+    date: 'Dec 03, 2026',
+    readTime: '4 min read',
+    slug: 'debug-sip-calls-wireshark-sngrep',
+    image: 'https://images.unsplash.com/photo-1763568258314-24ef37bb52e2?auto=format&fit=crop&w=800&q=80',
+    seoTitle: 'Debug SIP Calls With Wireshark and sngrep | Controva',
+    seoDescription: 'Capture SIP and RTP, follow call flows in sngrep and Wireshark, use the right display filters, and diagnose failed calls and bad audio.',
+    content: `**Most VoIP problems become obvious once you look at the packets.** \`sngrep\` gives a fast live view on the server, and Wireshark gives deep analysis on your desktop.
+
+## Capture with sngrep
+
+\`\`\`bash
+sngrep -d any port 5060
+\`\`\`
+
+It lists calls as dialogs. Select one to see the ladder diagram of messages between each address, and open any message to read it. Save to a file with \`-O calls.pcap\`.
+
+## Capture with tcpdump
+
+To include audio, capture the RTP range too:
+
+\`\`\`bash
+tcpdump -i any -s 0 -w call.pcap 'port 5060 or udp portrange 10000-20000'
+\`\`\`
+
+Adjust the range to your platform. See [SIP and RTP ports](/blog/sip-ports-5060-5061-rtp-firewall).
+
+## Analyse in Wireshark
+
+- **Telephony → VoIP Calls** lists calls and draws the flow.
+- **Telephony → RTP → RTP Streams** shows loss, jitter and direction for each stream.
+- You can play back unencrypted audio from a call.
+
+Filters worth knowing:
+
+\`\`\`
+sip
+sip.Method == "INVITE"
+sip.Status-Code >= 400
+sip.Call-ID == "abc123@host"
+rtp
+\`\`\`
+
+## What to look for
+
+| Symptom | Look at |
+| --- | --- |
+| Call fails at once | The first 4xx, 5xx or 6xx response and its reason |
+| Rings, never connects | Whether 200 OK and ACK both arrive |
+| Drops after about 30 seconds | Missing ACK, usually a bad Contact or NAT |
+| One-way audio | SDP addresses versus where RTP actually goes |
+| Choppy audio | Loss and jitter in RTP Streams |
+
+Check the [response codes](/blog/sip-response-codes-403-408-503-troubleshooting) and [SDP](/blog/sdp-offer-answer-explained) references while you read.
+
+## Encrypted traffic
+
+With TLS and SRTP the capture will not show contents. Read the platform's own SIP trace logs instead, for example \`pjsip set logger on\` in Asterisk or \`sofia global siptrace on\` in FreeSWITCH.
+
+## Capture at both sides
+
+If two captures disagree, something in between is changing or dropping packets. That single comparison finds firewalls, SIP ALG and carrier issues quickly.
+
+## Handle captures responsibly
+
+Captures contain phone numbers, credentials hashes and sometimes the audio itself. Capture only systems you are authorised to, restrict access to the files and delete them when the fault is fixed.
+
+## A worked investigation
+
+A customer reports that calls to one number fail. You open sngrep, reproduce the call and see \`INVITE\`, \`100 Trying\`, then \`403 Forbidden\` from the carrier. Opening the INVITE shows the \`From\` number is an internal extension, not a number the carrier knows. Calls to other destinations use a different route that rewrites caller ID, and this route does not. The fix is one line in the dialplan, found in a few minutes.
+
+## Useful extra filters
+
+\`\`\`
+sip.from.user == "1001"
+sip.to.user contains "5551234"
+udp.port == 5060 && ip.addr == 203.0.113.10
+rtp.ssrc == 0x1a2b3c4d
+\`\`\`
+
+## Long-running capture
+
+For intermittent faults, capture to rotating files so the disk does not fill:
+
+\`\`\`bash
+tcpdump -i any -s 0 -C 100 -W 20 -w sip.pcap port 5060
+\`\`\`
+
+This keeps about twenty files of 100 MB each. Note the time a user reports the fault, then open the file covering that moment. Make sure server clocks are synchronised, or matching captures from two machines becomes guesswork.
+
+## Continuous visibility
+
+For an ongoing service, searching past calls beats capturing after the fact. See [monitoring with HOMER](/blog/voip-monitoring-homer-hep-sip-capture). Controva sets up monitoring and troubleshoots live platforms through [enterprise VoIP DevOps](/services/enterprise-voip-devops), or you can [hire VoIP developers](/services/hire-voip-developers).
+
+## Frequently asked questions
+
+### Do I need root to capture?
+Capturing normally requires elevated privileges or a specific capability.
+
+### Why do I only see one side?
+You may be capturing on the wrong interface, or media is flowing directly between the endpoints.
+`
+  },
+  {
+    id: '153',
+    title: 'Speech-to-Speech vs Cascaded Voice AI: Which to Choose',
+    excerpt: 'One model that hears and speaks, or three specialised parts in a chain. How they differ on phone calls and how to decide for your use case.',
+    category: 'Voice AI',
+    author: 'Voice AI Engineering Team',
+    date: 'Dec 04, 2026',
+    readTime: '3 min read',
+    slug: 'speech-to-speech-vs-cascaded-voice-ai',
+    image: 'https://images.unsplash.com/photo-1724185773486-0b39642e607e?auto=format&fit=crop&w=800&q=80',
+    seoTitle: 'Speech-to-Speech vs Cascaded Voice AI | Controva',
+    seoDescription: 'Compare speech-to-speech models with STT, LLM and TTS pipelines on latency, control, accuracy, cost and compliance for phone agents.',
+    content: `**A cascaded agent turns speech into text, sends the text to a language model, then turns the reply into speech. A speech-to-speech model takes audio in and produces audio out directly.**
+
+## Compared
+
+| | Cascaded | Speech-to-speech |
+| --- | --- | --- |
+| Response delay | Sum of several stages | Often lower |
+| Tone and emotion | Lost when converted to text | Better preserved |
+| Inspecting what happened | Easy: text at every step | Harder |
+| Swapping parts | Any stage can change | Tied to one model |
+| Voice choice | Wide | Limited to the model's voices |
+
+Neither wins everywhere, and both improve quickly.
+
+## When cascaded makes sense
+
+- You need exact records of what was heard and said.
+- Compliance requires checking replies before they are spoken.
+- Domain vocabulary needs a tuned recogniser.
+- You want a specific voice.
+- You want to control cost stage by stage.
+
+## When speech-to-speech makes sense
+
+- Natural conversation flow is the priority.
+- Delay is your main complaint.
+- The task is flexible and low risk.
+
+Providers offer realtime interfaces, some with direct SIP connections. See [OpenAI Realtime API over SIP](/blog/openai-realtime-api-sip-telephony).
+
+## Test on phone audio
+
+Demos on a laptop microphone flatter every system. Test with 8 kHz calls, background noise, accents and interruptions. Check numbers, names and spellings specifically, and verify any transcript a speech-to-speech model provides, since it may not exactly match what the model acted on.
+
+## A hybrid path
+
+Design your telephony layer so the engine can be swapped: the same call handling, tools and logging, with either approach behind it. That protects you as models and prices change.
+
+## Where errors come from
+
+In a cascaded system a wrong answer can usually be traced: the recogniser heard the wrong word, the model reasoned badly, or the voice mispronounced a name. Each has its own fix, such as adding hint words, changing the instructions or adding a pronunciation rule.
+
+With a speech-to-speech model the stages are merged, so you mostly adjust instructions and tool design and rely on the provider for improvements. That is less work when things go well and less control when they do not.
+
+## Numbers, names and spelling
+
+Phone business depends on exact details. Whichever design you use, add a confirmation step: repeat digits back in groups, spell unusual names, and offer keypad entry for account or card numbers. Keypad entry is often more accurate and more private than speaking them aloud.
+
+## Switching later
+
+Keep prompts, tool definitions, call logic and analytics in your own code. Treat the voice engine as a replaceable component with a narrow interface: audio in, audio out, events for interruptions and tool requests. You will likely want to try newer models within a year.
+
+## What to measure
+
+Time to first audio, task completion, false interruptions, transfer rate and cost per completed call. The delay budget is broken down in [sub-500ms voice agents](/blog/architecting-sub-500ms-ai-voice-agents).
+
+Controva builds either style on your existing phone system: [AI voice agent development](/services/ai-voice-agents-usa).
+
+## Frequently asked questions
+
+### Is speech-to-speech more expensive?
+It depends on the provider and call pattern. Compare on your own calls, using [a per-minute cost model](/blog/ai-voice-agent-cost-per-minute).
+
+### Can it use tools?
+Many realtime models support function calling, with the same need for confirmation and access control.
+`
+  },
+  {
+    id: '154',
+    title: 'Call Tracking Explained: How to Know Which Marketing Makes the Phone Ring',
+    excerpt: 'Unique numbers, dynamic number insertion, attribution limits, recording consent and keeping your local SEO intact, explained for business owners and developers.',
+    category: 'VoIP Engineering',
+    author: 'Solutions Architecture Team',
+    date: 'Dec 05, 2026',
+    readTime: '4 min read',
+    slug: 'call-tracking-how-it-works',
+    image: 'https://images.unsplash.com/photo-1790614108104-337c880ec536?auto=format&fit=crop&w=800&q=80',
+    seoTitle: 'Call Tracking: How It Works and How to Set It Up | Controva',
+    seoDescription: 'How call tracking uses unique and dynamic numbers to attribute phone calls to ads and pages, how to protect local SEO, and when to build your own.',
+    content: `**Call tracking assigns different phone numbers to different sources, then records which number each caller dialed.** It tells you whether a call came from a search advert, a flyer, a directory listing or a particular page of your website.
+
+## Two methods
+
+**Static numbers.** One number per channel: one on the van, one on the billboard, one in a directory. Simple and reliable, and the only option offline.
+
+**Dynamic number insertion (DNI).** A script on your website swaps the displayed number for one from a pool, based on how the visitor arrived. Because each active visitor can see a different number, a call can be matched to a visit, including the campaign and landing page.
+
+## How DNI works
+
+1. A visitor arrives with campaign parameters or a referrer.
+2. Your script asks the tracking service for a number.
+3. The service reserves one from the pool and stores the visit details against it.
+4. The page shows that number.
+5. When it is dialed, the service looks up the reservation, forwards the call to you and logs the match.
+
+The pool must be large enough for your traffic. If numbers are reused too quickly, a late caller gets credited to the wrong visit.
+
+## Protect your local SEO
+
+Search engines and directories compare your business name, address and phone number across the web. Do not replace your main number in directory listings or your business profile with random tracking numbers. Keep your real number in the page's HTML and structured data, and let the script change only what the visitor sees.
+
+## What to record
+
+- Source, medium, campaign and landing page.
+- Time, duration and whether the call was answered.
+- Whether it became a lead or a sale, fed back from your CRM.
+
+A list of calls is interesting. Calls linked to outcomes change budget decisions.
+
+## Recording and consent
+
+Call recording laws differ. Some US states require consent from everyone on the call, and UK and EU rules require a lawful basis and clear notice. Read the [call recording compliance guide](/blog/call-recording-compliance-state-guide) and announce recording at the start. Limit who can listen, and delete recordings on a schedule.
+
+## Limits
+
+- A person who saves your number and calls next week may not be attributed.
+- Visitors who block scripts see the default number.
+- Attribution shows what preceded a call, not what caused it.
+
+## A minimal build, step by step
+
+If you do build your own, the core is small:
+
+1. Buy a handful of numbers on a SIP trunk and store them in a table.
+2. Add an endpoint your website calls with the visitor's campaign details. It reserves a free number for a set period and returns it.
+3. Configure the PBX so any call to a pool number looks up the current reservation.
+4. Forward the call to your real line and write a record linking call and visit.
+5. Release reservations when they expire.
+
+The hard parts come later: handling a pool that runs out, filtering spam calls, and feeding outcomes back from the CRM.
+
+## Reading the reports sensibly
+
+Count **answered** calls of a minimum length, not just dials. A source that produces many ten-second calls may be attracting the wrong people, or your team may be missing them. Look at missed calls by hour: fixing when nobody picks up is often worth more than changing where you advertise.
+
+## Offline channels
+
+Give each print piece, vehicle or sign its own static number. Keep a simple register of which number is where and when the campaign ran, so the data still makes sense a year later. Retire numbers slowly, because old flyers stay in kitchen drawers for a long time.
+
+## Buy or build
+
+A hosted tracking service is right for most businesses. Building your own is worth it when you manage tracking for many clients, want data kept in your own systems, or need it inside a CRM you already run. The pieces are a pool of numbers on a SIP trunk, a small routing service, and an API to your CRM. Controva builds exactly this as [telecom API and middleware](/services/telecom-api-middleware) work.
+
+## Frequently asked questions
+
+### Does call tracking affect call quality?
+It adds a forwarding step. With a decent provider the effect is not noticeable.
+
+### Can callers see that a number is a tracking number?
+No. It behaves like any other number.
+
+### How many numbers do I need?
+It depends on how many visitors are on your site at once and how long each reservation lasts. Providers normally size the pool from your traffic.
+`
+  },
+  {
+    id: '155',
+    title: 'One-Way Audio in VoIP: Causes and How to Fix It',
+    excerpt: 'The call connects but only one person can hear. Here is how to find which direction is failing, why it happens and the fix for each cause.',
+    category: 'VoIP Engineering',
+    author: 'Telephony Engineering Team',
+    date: 'Dec 06, 2026',
+    readTime: '4 min read',
+    slug: 'one-way-audio-voip-causes-fixes',
+    image: 'https://images.unsplash.com/photo-1589903308904-1010c2294adc?auto=format&fit=crop&w=800&q=80',
+    seoTitle: 'One-Way Audio in VoIP: Causes and Fixes | Controva',
+    seoDescription: 'Why one side of a VoIP call cannot hear the other: NAT, SIP ALG, blocked RTP ports, wrong SDP addresses and codecs, with a step-by-step diagnosis.',
+    content: `**One-way audio almost always means media (RTP) packets are being sent to an address or port that cannot receive them.** The call connects because signaling (SIP) works. The voice travels separately, and that path is broken in one direction.
+
+## Find which direction fails
+
+Note who cannot hear whom. If the outside party cannot hear you, look at how your packets leave and what address you advertise. If you cannot hear them, look at what address they were told and what your firewall blocks.
+
+## The usual causes
+
+**1. A private address in the SDP.** The \`c=\` line in the call setup says where to send audio. If it shows \`192.168.x.x\` or \`10.x.x.x\` to someone on the internet, their packets go nowhere. Configure the external address on the PBX or media server.
+
+**2. SIP ALG on the router.** It rewrites SIP messages, often badly. Turn it off: [how to disable SIP ALG](/blog/sip-alg-what-it-is-how-to-disable).
+
+**3. Blocked UDP ports.** The firewall allows 5060 but not the RTP range. See [SIP and RTP ports](/blog/sip-ports-5060-5061-rtp-firewall).
+
+**4. NAT mapping.** Phones behind strict NAT need symmetric RTP handling on the server, or STUN and TURN. See [NAT traversal](/blog/nat-traversal-stun-turn-ice-voip).
+
+**5. Codec or encryption mismatch.** One side sends SRTP while the other expects plain RTP, or codecs are negotiated inconsistently.
+
+**6. Hardware.** A muted headset or the wrong audio device. Check before blaming the network.
+
+## Diagnose in four steps
+
+1. Capture the call:
+\`\`\`bash
+sngrep
+tcpdump -i any -w call.pcap udp
+\`\`\`
+2. Read the SDP in the INVITE and the 200 OK. Note each side's IP and port.
+3. Check whether RTP is flowing in both directions, and to the addresses in the SDP.
+4. Where packets stop is where the problem is.
+
+[Debugging with Wireshark](/blog/debug-sip-calls-wireshark-sngrep) walks through the captures, and [SDP explained](/blog/sdp-offer-answer-explained) decodes the lines.
+
+## Fixes by platform
+
+| Platform | Settings to check |
+| --- | --- |
+| Asterisk (PJSIP) | \`external_media_address\`, \`local_net\`, \`rtp_symmetric\`, \`direct_media=no\` |
+| FreeSWITCH | \`ext-rtp-ip\`, \`ext-sip-ip\`, NAT ACLs |
+| Kamailio | A media relay such as rtpengine, correct NAT detection |
+| Router | SIP ALG off, RTP range forwarded if the PBX is inside |
+
+## Audio that drops after a while
+
+If audio works and then stops, suspect NAT timeouts, session timer re-invites that change media details, or a firewall state expiring. Capture across the moment it happens.
+
+## Reading the SDP: an example
+
+Suppose the INVITE sent by your PBX contains:
+
+\`\`\`
+c=IN IP4 192.168.1.20
+m=audio 16402 RTP/AVP 0 101
+\`\`\`
+
+and the far end is on the public internet. It has just been told to send audio to a private address, so its packets will never arrive. You will hear nothing while they hear you fine. Setting the external media address so the \`c=\` line shows your public IP fixes it.
+
+## Cases that are easy to miss
+
+- **Early media:** audio before answer works, then stops at answer because the 200 OK carries a different address.
+- **Hold and resume:** a re-INVITE changes the media direction to \`sendonly\` or \`inactive\` and never changes it back.
+- **Transfers:** media is redirected directly between two parties that cannot reach each other.
+- **Multiple network interfaces or VPNs:** the server picks the wrong interface for one destination.
+
+## A quick isolation test
+
+Route the call through an echo test on your own server (\`Echo()\` in Asterisk or the \`echo\` application in FreeSWITCH). If you hear yourself, your path to the server works in both directions, and the fault lies between the server and the other party. That halves the search space in under a minute.
+
+## When it keeps coming back
+
+Intermittent one-way audio across many sites usually points to an architecture problem: media going direct between networks that cannot reach each other. Putting a session border controller or media relay in the path fixes the class of problem. Controva designs that with [Kamailio and rtpengine](/services/kamailio-load-balancing), and troubleshoots live platforms through [VoIP DevOps](/services/enterprise-voip-devops).
+
+## Frequently asked questions
+
+### Is one-way audio a bandwidth problem?
+Rarely. Low bandwidth causes choppy audio in both directions, not complete silence in one.
+
+### Why only on some calls?
+Different routes and carriers offer different addresses and codecs. Compare a good and a bad capture.
+`
+  },
+  {
+    id: '156',
+    title: 'DTMF Not Working? RFC 4733, SIP INFO and In-Band Explained',
+    excerpt: 'Callers press 1 and nothing happens. The three ways key presses travel, why mismatches break menus and how to find and fix the fault.',
+    category: 'VoIP Engineering',
+    author: 'Telephony Engineering Team',
+    date: 'Dec 07, 2026',
+    readTime: '4 min read',
+    slug: 'dtmf-not-working-rfc4733-sip-info-inband',
+    image: 'https://images.unsplash.com/photo-1785666660723-577a49478600?auto=format&fit=crop&w=800&q=80',
+    seoTitle: 'DTMF Not Working in VoIP: Causes and Fixes | Controva',
+    seoDescription: 'Why menu key presses fail on VoIP calls: the three DTMF methods, how to check SDP, settings for Asterisk and FreeSWITCH, and how to debug.',
+    content: `**DTMF failures usually happen because two sides are using different methods to send key presses.** There are three, and they are not interchangeable.
+
+## The three methods
+
+| Method | How it travels | Notes |
+| --- | --- | --- |
+| RFC 4733 (formerly RFC 2833) | Special event packets in the RTP stream | The usual choice |
+| SIP INFO | In signaling messages | Used by some systems and gateways |
+| In-band | As actual tones in the audio | Reliable only with uncompressed codecs such as G.711 |
+
+Compressed codecs distort tones, so in-band digits sent over them are often missed or doubled.
+
+## Check what was negotiated
+
+In the SDP, RFC 4733 support looks like this:
+
+\`\`\`
+a=rtpmap:101 telephone-event/8000
+a=fmtp:101 0-16
+\`\`\`
+
+The number 101 is a common choice, not a fixed one. If one side offers \`telephone-event\` and the other does not answer with it, the event method is not agreed for that call.
+
+## Settings
+
+**Asterisk (PJSIP endpoint):**
+
+\`\`\`ini
+dtmf_mode=rfc4733
+\`\`\`
+
+Other values include \`inband\`, \`info\` and \`auto\`.
+
+**FreeSWITCH:** the SIP profile has a \`dtmf-type\` setting (\`rfc2833\`, \`info\` or \`none\`). For in-band digits from a legacy trunk, the \`start_dtmf\` application detects tones in audio.
+
+## Debug it
+
+1. Capture the call. See [debugging with Wireshark](/blog/debug-sip-calls-wireshark-sngrep).
+2. Press a few keys and filter for \`rtpevent\` or \`sip.Method == "INFO"\`.
+3. If you see neither, the digits are probably tones in the audio.
+4. Compare what you send with what the far end expects.
+
+## Other causes
+
+- A transcoding hop or media relay that drops event packets.
+- Both in-band and event digits sent, producing doubled input.
+- A softphone or app set to a different method than the server.
+- An IVR that only listens after its prompt finishes.
+
+## Carriers and gateways
+
+When calls work internally and fail from outside, ask the carrier which method they use on your trunk. Analog gateways have their own DTMF settings, covered in [VoIP gateways](/blog/voip-gateway-fxo-vs-fxs-explained).
+
+## Reading event packets
+
+In Wireshark, a key press sent as RFC 4733 appears as a short burst of packets with the same timestamp, an increasing duration field and an end flag on the last ones, which are repeated to survive loss. If you see the burst leaving your side but not arriving at the far capture point, something in between is dropping or not translating it.
+
+## Interworking between methods
+
+A PBX in the middle of a call can translate: receive INFO and send RFC 4733, or detect in-band tones and convert them. Translation requires the media to pass through the server, so direct media between endpoints must be disabled for that call. Avoid translating more than once along the path, because each conversion is a chance to lose or duplicate digits.
+
+## A test matrix worth keeping
+
+Test key presses from a desk phone, a softphone, a mobile through your trunk and a landline, into your IVR and out to an external bank or conference system. Record which combinations work. After any upgrade or carrier change, repeat it. Ten minutes of testing prevents the unpleasant discovery that customers could not choose a menu option all weekend.
+
+## Test menus before customers do
+
+Automated calls that press digits and check the result catch regressions after any change. See [IVR testing automation](/blog/ivr-testing-automation-strategies) and [IVR design patterns](/blog/ivr-design-patterns-caller-experience).
+
+Controva fixes interworking problems like this in [FreeSWITCH](/services/freeswitch-development) and [custom VoIP](/services/custom-voip-development) projects.
+
+## Frequently asked questions
+
+### Why do digits work on mobile but not desk phones?
+Each device has its own DTMF setting and codec preference.
+
+### Is RFC 2833 different from RFC 4733?
+RFC 4733 replaced RFC 2833. Many settings still use the old name.
+`
+  },
+  {
+    id: '157',
+    title: 'AI Voice Agent Cost Per Minute: How to Estimate It',
+    excerpt: 'The advertised rate is rarely the whole cost. The parts of an AI call, a simple formula, what inflates the bill and how to reduce it.',
+    category: 'Voice AI',
+    author: 'Voice AI Engineering Team',
+    date: 'Dec 08, 2026',
+    readTime: '3 min read',
+    slug: 'ai-voice-agent-cost-per-minute',
+    image: 'https://images.unsplash.com/photo-1783115259399-3a5a3e0e4592?auto=format&fit=crop&w=800&q=80',
+    seoTitle: 'AI Voice Agent Cost Per Minute Explained | Controva',
+    seoDescription: 'Break down what an AI phone agent really costs per minute: telephony, speech recognition, model, voice, platform and infrastructure, with a formula.',
+    content: `**The real cost of an AI voice agent is the sum of several meters running at once.** A single headline rate often leaves some of them out.
+
+## The components
+
+| Component | Billed by |
+| --- | --- |
+| Telephony (numbers, minutes) | Per minute and per number |
+| Speech recognition | Audio minutes |
+| Language model | Tokens |
+| Speech synthesis | Characters or audio |
+| Platform or orchestration fee | Per minute or subscription |
+| Infrastructure and recording storage | Servers and gigabytes |
+
+Speech-to-speech services combine several of these into audio or token pricing.
+
+## A simple formula
+
+\`\`\`
+cost per minute =
+  telephony
++ recognition
++ (model tokens per minute x token price)
++ (characters spoken per minute x voice price)
++ platform fee
++ infrastructure share
+\`\`\`
+
+Fill it in from each vendor's current price page. Prices change often, so avoid relying on figures from articles.
+
+## What inflates the bill
+
+- **Long prompts** resent on every turn. Context grows as the call goes on.
+- **Talkative agents.** You pay for every word spoken.
+- **Silence and hold time**, which telephony and recognition may still bill.
+- **Retries and failed calls.**
+- **Voicemail** reached on outbound campaigns. See [answering machine detection](/blog/answering-machine-detection-amd).
+
+## Ways to reduce it
+
+1. Shorten instructions and use prompt caching where offered.
+2. Keep replies brief.
+3. Use a smaller model for simple steps.
+4. Cache audio for fixed phrases.
+5. End or transfer stalled calls.
+6. Connect your own SIP trunk if the platform allows. See [BYOC savings](/blog/cpaas-margin-trap-byoc-sip-savings).
+
+## Compare the right number
+
+Cost per **resolved call** matters more than cost per minute. A cheaper agent that transfers most callers is not cheaper.
+
+## Building your own estimate
+
+Make ten test calls that resemble real ones and take the measurements from the logs rather than guessing:
+
+1. Average call length in minutes.
+2. Share of the call where the agent is speaking.
+3. Characters spoken per minute.
+4. Input and output tokens per call.
+5. Share of calls transferred to a person.
+
+Multiply by current prices and then by expected monthly volume. Add a margin for retries and longer-than-expected conversations.
+
+## Fixed costs
+
+Besides per-minute charges, budget for phone numbers, any monthly platform plan, recording storage, monitoring, and the time someone spends reviewing calls and improving prompts. At low volumes these can exceed the usage charges.
+
+## Guardrails on spending
+
+Set a maximum call duration, detect silence and hang up politely, cap concurrent calls, and put alerts on daily spend. Without limits, a loop between your agent and another automated system, or deliberate abuse of a public number, can run up charges unnoticed over a weekend.
+
+## Platform or custom?
+
+Hosted platforms are quickest to start. Custom pipelines can lower unit cost at volume and add control, at the price of engineering and maintenance. Work out the break-even volume: [build vs buy](/blog/ai-phone-agent-build-vs-buy).
+
+Controva can model your costs and build the pipeline: [AI voice agent development](/services/ai-voice-agents-usa).
+
+## Frequently asked questions
+
+### Is an AI agent cheaper than a person?
+For routine, high-volume calls it often is. Include setup, monitoring and escalations in the comparison.
+
+### Do I pay while the line is ringing?
+It depends on the provider. Check billing start and rounding rules.
+`
+  },
+  {
+    id: '158',
+    title: 'CNAM Lookup Explained: How Caller ID Names Work',
+    excerpt: 'The name on caller ID usually does not travel with your call. Here is how the receiving carrier looks it up, why it goes wrong and what you can do about it.',
+    category: 'Telecom Compliance',
+    author: 'Compliance & Engineering Team',
+    date: 'Dec 09, 2026',
+    readTime: '4 min read',
+    slug: 'cnam-caller-id-name-explained',
+    image: 'https://images.unsplash.com/photo-1797649130912-023201d9eafe?auto=format&fit=crop&w=800&q=80',
+    seoTitle: 'CNAM Lookup: How Caller ID Names Work | Controva',
+    seoDescription: 'Why your business name does or does not appear on caller ID, how CNAM lookup works in the US, the 15-character limit, and how to fix a wrong name.',
+    content: `**CNAM is the caller name service used in the US. The receiving carrier looks up the calling number in a database and shows the name it finds.** Your phone system usually does not send the name across the public network, which surprises many businesses.
+
+## How a CNAM lookup works
+
+1. You call a customer and send your number.
+2. The customer's carrier receives the call.
+3. It queries a CNAM database for that number (a "dip").
+4. It displays the returned name, if the subscriber has the service.
+
+Setting a display name in your PBX changes what your internal extensions see. It generally does not change what a US mobile customer sees.
+
+Canada commonly passes the name with the call. Many other countries, including the UK, generally show only the number unless the person has you saved.
+
+## Why the name is wrong or missing
+
+- The number has no CNAM record.
+- The record was never updated after a port or a change of owner.
+- The receiving carrier uses a different database, or a cached copy.
+- The customer's plan does not include name display.
+- A call-screening app is showing its own label instead.
+
+## How to set your name
+
+1. Ask your number provider to register a CNAM listing for each outbound number.
+2. Keep it short: the traditional limit is 15 characters, so choose the abbreviation yourself.
+3. Use your real business name, not a slogan.
+4. Wait. Updates spread gradually and at different speeds between carriers.
+5. Test by calling phones on several networks.
+
+Toll-free numbers and mobile handsets may behave differently, so test the numbers you actually use.
+
+## CNAM is not the same as trust
+
+A correct name does not stop a call being labelled as likely spam. Labels come from analytics systems that look at calling patterns and complaints. See [fixing "Spam Likely"](/blog/caller-id-reputation-spam-likely-fix). Caller authentication is a separate layer, covered in [STIR/SHAKEN attestation levels](/blog/stir-shaken-attestation-levels).
+
+Some carriers and vendors also sell branded calling, which can show a name, logo or call reason on supported phones. Coverage and price vary, so ask which networks and devices are included.
+
+## Looking up other people's numbers
+
+Businesses can query CNAM for incoming calls to show a name on agent screens. These queries are billed per lookup by providers, so cache results sensibly and only look up what you need. Treat the answer as a hint: it can be out of date or spoofed. For account access, verify identity another way.
+
+## A checklist when the name is wrong
+
+1. Confirm which number you actually present on outbound calls. It may not be the one you think.
+2. Ask your provider what name is stored for that number today.
+3. Request a correction and ask for confirmation that it was submitted.
+4. Test on phones from at least three different networks over the following days.
+5. If one network still shows the old name, ask your provider to raise it with that carrier.
+
+Keep a short record of numbers, registered names and the date each was changed. This helps a lot when you manage several locations.
+
+## Choosing a 15-character name
+
+Abbreviate the way customers would recognise you. "SMITH PLUMBING" is better than "SMITH AND SONS PL", which cuts off mid-word. Avoid punctuation that may not display, and do not add words such as "urgent" or "important", which invite distrust and can cause problems with providers.
+
+## After porting a number
+
+When a number moves to a new provider, the name record does not always move with it. Add CNAM to your porting checklist, alongside the emergency address and text messaging registration, and verify it once the port completes. See [number porting](/blog/number-porting-enterprise-voip-guide).
+
+## If you manage many numbers
+
+Agencies, multi-location businesses and platforms need CNAM, reputation and authentication handled together across hundreds of numbers. Controva can automate that through [telecom API integration](/services/telecom-api-middleware) and [VoIP DevOps](/services/enterprise-voip-devops).
+
+## Frequently asked questions
+
+### Is there a free way to set caller ID name?
+Some providers include a listing with the number. Others charge. Ask yours.
+
+### Why does my old business name still show?
+The record or a carrier cache is out of date. Ask your provider to resubmit it.
+
+### Can anyone set any name?
+Providers are responsible for accurate records, and misleading caller information can breach law.
+`
+  },
+  {
+    id: '159',
+    title: 'FusionPBX vs FreePBX: Which Open-Source PBX Should You Use?',
+    excerpt: 'Two popular web interfaces, two different engines. How they differ on multi-tenancy, concurrency, usability and support, and which fits which team.',
+    category: 'VoIP Engineering',
+    author: 'Solutions Architecture Team',
+    date: 'Dec 10, 2026',
+    readTime: '4 min read',
+    slug: 'fusionpbx-vs-freepbx',
+    image: 'https://images.unsplash.com/photo-1587620962725-abab7fe55159?auto=format&fit=crop&w=800&q=80',
+    seoTitle: 'FusionPBX vs FreePBX: Which Should You Use? | Controva',
+    seoDescription: 'FusionPBX runs on FreeSWITCH and FreePBX on Asterisk. Compare multi-tenancy, scale, ease of use, add-ons and support to choose the right one.',
+    content: `**FreePBX is a web interface for Asterisk. FusionPBX is a web interface for FreeSWITCH.** Choosing between them is mostly choosing an engine and deciding whether you need multiple tenants.
+
+## Side by side
+
+| | FreePBX | FusionPBX |
+| --- | --- | --- |
+| Engine | Asterisk | FreeSWITCH |
+| Multi-tenant | Not a core design feature | Built in, through domains |
+| Learning curve | Gentle | Steeper |
+| Community material | Very large | Smaller but active |
+| Paid add-ons | Commercial modules available | Paid training and support options |
+| Typical user | A single business | Service providers and MSPs |
+
+## FreePBX strengths
+
+FreePBX is friendly. An administrator with basic networking knowledge can set up extensions, ring groups, menus and trunks. It is maintained by Sangoma, has a long history, and you can find answers to most questions. It suits one organisation with standard needs.
+
+## FusionPBX strengths
+
+FusionPBX was designed for many separate customers on one system. Each domain has its own extensions, dialplan and settings. Because FreeSWITCH handles media well under load, it is a common base for hosted PBX services. The price is complexity: you should be comfortable with FreeSWITCH concepts and logs.
+
+## Questions that decide it
+
+1. **Will you host several separate companies?** If yes, lean towards FusionPBX.
+2. **Who will maintain it?** A generalist IT person will be happier with FreePBX.
+3. **How many simultaneous calls?** Both handle small offices easily. Test your own workload at larger sizes.
+4. **Which engine do your developers know?** Custom logic is where engine knowledge matters.
+5. **Which features are essential?** Check whether they are included, paid or need building.
+
+See the engine-level comparison in [FreeSWITCH vs Asterisk](/blog/freeswitch-vs-asterisk).
+
+## What neither does for you
+
+Installing a PBX is the easy part. You still need firewalling, [fail2ban](/blog/freeswitch-fail2ban-firewall-hardening) or equivalent, backups, updates, monitoring and fraud limits. An exposed PBX is scanned within hours.
+
+## Migrating between them
+
+There is no clean one-click move, because dialplans and data models differ. Export users, numbers and call flows, rebuild them on the new system, test, then port traffic in stages.
+
+## Day-to-day administration
+
+In FreePBX, most tasks are under a single set of menus, and changes take effect after you apply the configuration. In FusionPBX, you first choose the domain, then work within it, and a permissions system controls what tenant administrators can see. That is powerful for resellers and unnecessary for one office.
+
+## Upgrades and backups
+
+For either system, keep configuration and database backups off the server, and rehearse a restore at least once. Upgrade a copy first: custom dialplans, third-party modules and hand-edited files are what usually break. Avoid editing generated configuration files directly, because the interface will overwrite them; use the supported custom include files or settings instead.
+
+## A short decision example
+
+A dental group with three offices and one IT contractor will usually be happier with FreePBX or a hosted service: one organisation, modest volume, standard features. A managed service provider planning to host phone systems for forty small businesses benefits from FusionPBX domains, provided someone on the team understands FreeSWITCH well enough to debug a failing call late in the evening.
+
+## Whichever you choose
+
+Write down the call flows, number list and trunk settings outside the system. It makes support, audits and any future migration much easier.
+
+## Get the right one set up
+
+If you are building a hosted service, Controva can design the multi-tenant platform with [custom VoIP development](/services/custom-voip-development) on [FreeSWITCH](/services/freeswitch-development). Read [multi-tenant PBX architecture](/blog/multi-tenant-pbx-architecture-saas) first to see what is involved.
+
+## Frequently asked questions
+
+### Are they really free?
+The core software is open source. Hosting, support, some add-ons and your time are not free.
+
+### Which is more secure?
+Security depends far more on configuration and patching than on the choice between them.
+`
+  },
+  {
+    id: '160',
+    title: 'Fax Over VoIP: T.38 vs G.711 Pass-Through',
+    excerpt: 'Fax machines expect a clean analog line. Why internet calls upset them, how T.38 helps, which settings to change and what the alternatives are.',
+    category: 'VoIP Engineering',
+    author: 'Telephony Engineering Team',
+    date: 'Dec 11, 2026',
+    readTime: '4 min read',
+    slug: 'fax-over-voip-t38-vs-g711',
+    image: 'https://images.unsplash.com/photo-1650094980833-7373de26feb6?auto=format&fit=crop&w=800&q=80',
+    seoTitle: 'Fax Over VoIP: T.38 vs G.711 Explained | Controva',
+    seoDescription: 'Why fax fails on VoIP and how to fix it: T.38 relay, G.711 pass-through, settings that matter, and when to move to cloud fax.',
+    content: `**Fax over VoIP fails because fax modems are very sensitive to delay, packet loss and audio processing that people never notice.** There are two ways to carry it.
+
+## The two approaches
+
+**T.38** is an ITU-T standard that decodes the fax signal at a gateway and sends the data as packets, with redundancy to survive loss. Where both ends and everything between support it, it is the better option.
+
+**G.711 pass-through** sends the fax as ordinary audio using an uncompressed codec. It can work well on a clean local network, and tends to fail over lossy or long paths.
+
+## How T.38 is negotiated
+
+The call starts as voice. When fax tones are detected, one side sends a re-INVITE proposing \`m=image ... udptl t38\` in the SDP. If anything in the path does not support it, the switch fails or falls back.
+
+## Settings for pass-through
+
+- Use G.711 only for fax lines.
+- Disable silence suppression (VAD).
+- Disable echo cancellation behaviour that interferes with modem tones, where your gateway offers a fax or modem mode.
+- Use a fixed jitter buffer.
+- Lower the fax machine's speed, for example to 9600 bps.
+- Keep the path short and prioritised.
+
+## Settings for T.38
+
+Enable T.38 on the gateway and PBX, confirm your carrier supports it on your trunk, and use redundancy for data packets. Both Asterisk and FreeSWITCH have fax support modules; check the version's documentation.
+
+## Troubleshooting
+
+| Symptom | Likely cause |
+| --- | --- |
+| Short faxes work, long ones fail | Packet loss or clock drift |
+| Fails at the start | T.38 re-INVITE rejected |
+| Some destinations only | Carrier route without T.38 |
+| Partial pages | Jitter or speed too high |
+
+Capture the call and look for the re-INVITE and the response. [Debugging SIP calls](/blog/debug-sip-calls-wireshark-sngrep) shows how.
+
+## Consider leaving the fax machine behind
+
+Cloud fax and fax APIs receive and send faxes as documents without a real-time audio path, which avoids the whole problem. In regulated fields, check the provider's privacy and compliance terms first.
+
+## Deciding per line
+
+List each fax use and how much it matters. An office that sends two documents a month can move to cloud fax and retire the machine. A clinic or legal office receiving many faxes daily needs a tested solution with confirmation of delivery, and possibly a fallback. A multifunction printer used mainly for scanning may not need fax service at all, which is worth confirming before paying to keep a line.
+
+## Testing properly
+
+Send and receive at least a five page document, several times, to and from the destinations you use most, at different times of day. Single-page tests pass far too easily. Keep the transmission reports and note the negotiated speed and whether error correction (ECM) was used.
+
+## When you must keep analog hardware
+
+Connect the machine to a good analog adapter or gateway on the same local network as the PBX or with a prioritised path to the carrier. Keep the adapter firmware current, set it for fax on that port specifically, and do not run the fax traffic over Wi-Fi.
+
+## Migration note
+
+Fax machines are often forgotten during phone system moves. List them in your inventory, as described in the [Avaya migration guide](/blog/avaya-to-cloud-phone-system-migration-guide), and test them before cutover. For analog adapters, see [FXO vs FXS gateways](/blog/voip-gateway-fxo-vs-fxs-explained).
+
+Controva can plan fax handling as part of a [custom VoIP](/services/custom-voip-development) migration.
+
+## Frequently asked questions
+
+### Can I plug a fax machine into an ATA?
+Yes, and it may work well with T.38. Test with your real destinations.
+
+### Is VoIP fax secure?
+Plain pass-through is not encrypted by default. Ask about secure transport if the documents are sensitive.
+`
+  },
+  {
+    id: '161',
+    title: 'Answering Machine Detection (AMD): How It Works',
+    excerpt: 'Outbound systems guess whether a human or a recording answered. How the guess is made, what goes wrong and how to tune it responsibly.',
+    category: 'VoIP Engineering',
+    author: 'Telephony Engineering Team',
+    date: 'Dec 12, 2026',
+    readTime: '3 min read',
+    slug: 'answering-machine-detection-amd',
+    image: 'https://images.unsplash.com/photo-1537511446984-935f663eb1f4?auto=format&fit=crop&w=800&q=80',
+    seoTitle: 'Answering Machine Detection (AMD) Explained | Controva',
+    seoDescription: 'How dialers tell a person from voicemail, why detection makes mistakes, settings in Asterisk and FreeSWITCH, and the compliance points to check.',
+    content: `**Answering machine detection analyses the first moments of an answered call to decide whether a person or a recording picked up.** It is a guess, and both kinds of mistake have a cost.
+
+## How it decides
+
+- **Greeting length.** People say "Hello?" and pause. Recorded greetings run longer.
+- **Silence patterns** before and after speech.
+- **Beep detection**, to know when to start leaving a message.
+- **Trained models** that classify the audio or its transcript.
+
+## The two errors
+
+| Mistake | Effect |
+| --- | --- |
+| Person classed as machine | The system hangs up on them or plays a message at them |
+| Machine classed as person | An agent or AI talks to a recording |
+
+Making one rarer usually makes the other more common. Analysis time also delays your first word, and a person who hears silence often hangs up.
+
+## In open-source platforms
+
+Asterisk has the \`AMD()\` dialplan application, configured in \`amd.conf\`, which sets a status variable you can branch on. FreeSWITCH offers \`mod_avmd\` for detecting voicemail beeps. Both need tuning on your own traffic.
+
+## Tune with data
+
+1. Record a sample of answered calls, lawfully.
+2. Label each as person or machine.
+3. Run detection and count both errors.
+4. Adjust one setting at a time.
+5. Repeat when your lists or carriers change.
+
+## Compliance
+
+Outbound calling is regulated. In the US, rules under the TCPA and the FTC's Telemarketing Sales Rule cover consent, identification, abandoned calls and prerecorded messages. Misclassification can create dead air or deliver a recording to a person, both of which matter. Get legal advice for your campaigns, and read [TCPA and AI outbound calling](/blog/tcpa-compliance-ai-outbound-calling) and [auto dialer compliance](/blog/auto-dialer-types-compliance-build).
+
+## With AI agents
+
+An agent can use what it hears to notice a voicemail greeting and respond appropriately. That reduces reliance on timing rules, but still needs testing.
+
+## Asterisk example
+
+\`\`\`ini
+[outbound-answered]
+exten => s,1,AMD()
+ same => n,GotoIf($["\${AMDSTATUS}" = "MACHINE"]?machine)
+ same => n,Queue(sales)
+ same => n,Hangup()
+ same => n(machine),Hangup()
+\`\`\`
+
+\`AMDSTATUS\` can also report \`NOTSURE\`. Treat uncertain results as a person, since hanging up on a customer is usually the worse mistake. \`AMDCAUSE\` records why the decision was made, which is exactly what you need when tuning.
+
+## Leaving a message
+
+If you leave messages, wait for the greeting to finish. Starting too early cuts off your first sentence. Keep the message short, say who you are and how to reach you, and follow the rules that apply to prerecorded messages for your audience.
+
+## Watch the numbers
+
+Report the machine share by list, carrier and time of day. A sudden jump can mean a carrier is now screening your calls with an automated assistant or message, which looks like voicemail to your detector. That is a reputation or routing issue, not a tuning one.
+
+## Building dialers
+
+Pacing, detection and compliance controls belong in one design. See [predictive dialer architecture](/blog/predictive-dialer-architecture). Controva builds outbound platforms through [call center SIP engineering](/services/call-center-sip-usa) and [FreeSWITCH development](/services/freeswitch-development).
+
+## Frequently asked questions
+
+### Can AMD be perfect?
+No. Short greetings and long human greetings overlap.
+
+### Should I turn it off?
+For low-volume or high-value calls, letting a person or agent hear the answer is often better.
+`
+  },
+  {
+    id: '162',
+    title: 'chan_sip to PJSIP: An Asterisk Migration Guide',
+    excerpt: 'chan_sip is gone from current Asterisk. This guide maps sip.conf to PJSIP objects, lists the dialplan changes and gives a safe cutover plan.',
+    category: 'VoIP Engineering',
+    author: 'Telephony Engineering Team',
+    date: 'Dec 13, 2026',
+    readTime: '4 min read',
+    slug: 'pjsip-vs-chan-sip-asterisk-migration',
+    image: 'https://images.unsplash.com/photo-1760548425298-22aa4b60fc16?auto=format&fit=crop&w=800&q=80',
+    seoTitle: 'chan_sip to PJSIP Migration Guide for Asterisk | Controva',
+    seoDescription: 'chan_sip was removed in Asterisk 21. Learn how PJSIP configuration differs, how to convert sip.conf, what breaks in dialplans and how to test safely.',
+    content: `**Asterisk removed the old \`chan_sip\` driver in version 21, so upgrading past version 20 means moving to PJSIP (\`res_pjsip\`).** The migration is very manageable if you treat it as a configuration redesign rather than a find-and-replace.
+
+## The main conceptual difference
+
+\`sip.conf\` describes a peer in one block. PJSIP splits it into separate objects:
+
+| PJSIP object | Holds |
+| --- | --- |
+| \`transport\` | Listening IP, port, protocol, NAT addresses |
+| \`endpoint\` | Call behaviour: codecs, context, media options |
+| \`auth\` | Username and password |
+| \`aor\` | Where the device can be reached (contacts) |
+| \`identify\` | Matching incoming traffic by IP |
+| \`registration\` | Outbound registration to a provider |
+
+It is more verbose, but far clearer for multiple devices per user and complex trunks.
+
+## A converted extension
+
+\`\`\`ini
+[transport-udp]
+type=transport
+protocol=udp
+bind=0.0.0.0
+
+[100]
+type=endpoint
+context=internal
+disallow=all
+allow=ulaw,alaw
+auth=100-auth
+aors=100
+
+[100-auth]
+type=auth
+auth_type=userpass
+username=100
+password=use-a-long-random-password
+
+[100]
+type=aor
+max_contacts=2
+remove_existing=yes
+\`\`\`
+
+The endpoint and AOR share a name on purpose. Phones register to the AOR that matches the user part.
+
+## Converting an existing file
+
+Asterisk's source tree includes a conversion script at \`contrib/scripts/sip_to_pjsip/sip_to_pjsip.py\`. Use it to get a first draft, then review every object by hand. It cannot know which options were cargo-culted into your old file.
+
+## Dialplan and tooling changes
+
+- \`Dial(SIP/100)\` becomes \`Dial(PJSIP/100)\`.
+- To ring all registered contacts, use \`Dial(\${PJSIP_DIAL_CONTACTS(100)})\`.
+- Functions such as \`SIPPEER\` and \`SIP_HEADER\` have PJSIP equivalents (\`PJSIP_ENDPOINT\`, \`PJSIP_HEADER\`).
+- CLI commands change: \`pjsip show endpoints\`, \`pjsip show registrations\`, \`pjsip set logger on\`.
+- Anything that parses channel names in AMI, ARI or CDR reports must expect the \`PJSIP/\` prefix.
+
+The last item is the one that breaks reporting dashboards quietly.
+
+## Migration plan
+
+1. Inventory every peer, trunk, custom header and script that mentions SIP.
+2. Build a test server on the target version.
+3. Convert and review the configuration.
+4. Test registration, inbound, outbound, transfers, hold, voicemail and DTMF.
+5. Load test if the system is busy. See the [SIPp tutorial](/blog/sipp-load-testing-tutorial).
+6. Cut over with the old server ready as a rollback.
+
+## Options that often need translating
+
+| In sip.conf | In PJSIP |
+| --- | --- |
+| \`nat=force_rport,comedia\` | \`force_rport=yes\`, \`rtp_symmetric=yes\`, \`rewrite_contact=yes\` |
+| \`canreinvite=no\` / \`directmedia=no\` | \`direct_media=no\` |
+| \`qualify=yes\` | \`qualify_frequency=60\` on the AOR |
+| \`register =>\` line | A \`registration\` object |
+| \`insecure=invite\` for a trunk | An \`identify\` object matching the provider's IP |
+| \`dtmfmode=rfc2833\` | \`dtmf_mode=rfc4733\` |
+
+## Custom headers and features
+
+Scripts that add or read SIP headers need attention. In PJSIP, headers on the outbound leg are added with a pre-dial handler that calls \`PJSIP_HEADER(add,...)\` on the new channel, not on the caller's channel. This is a frequent source of "my header disappeared" reports after migration.
+
+Also check call pickup, paging and auto-answer headers for desk phones, busy lamp subscriptions, and anything that relies on realtime database tables, which use a different schema for PJSIP.
+
+## Testing checklist
+
+Register two devices to one extension, call between extensions on different subnets, call out and in through every trunk, hold and resume, transfer both ways, and leave and retrieve a voicemail. Keep a packet capture of each on the new system so you have a known-good reference later.
+
+## Is this the moment to change platform?
+
+If you are fighting Asterisk at high concurrency, compare options before investing: [migrating Asterisk to FreeSWITCH](/blog/migrating-asterisk-to-freeswitch-concurrency). Otherwise PJSIP is a solid, supported stack. See [PJSIP explained](/blog/pjsip-explained-what-it-is-how-it-works).
+
+If you would rather hand the migration to someone, you can [hire VoIP developers](/services/hire-voip-developers) from Controva to plan, convert and test it.
+
+## Frequently asked questions
+
+### Can I keep using chan_sip?
+Only by staying on an older Asterisk release, which eventually stops receiving security fixes.
+
+### Can both drivers run together?
+On older versions that include both, yes, on different ports. That can help a staged move before upgrading.
+
+### Do phones need reconfiguring?
+Usually not, if usernames, passwords, port and server address stay the same.
+`
+  },
+  {
+    id: '163',
+    title: 'FreePBX vs 3CX: Open Source or Commercial PBX?',
+    excerpt: 'The real choice is control versus convenience. How licensing, apps, hosting and maintenance differ, and the questions to settle before you commit.',
+    category: 'VoIP Engineering',
+    author: 'Solutions Architecture Team',
+    date: 'Dec 14, 2026',
+    readTime: '4 min read',
+    slug: 'freepbx-vs-3cx',
+    image: 'https://images.unsplash.com/photo-1525182008055-f88b95ff7980?auto=format&fit=crop&w=800&q=80',
+    seoTitle: 'FreePBX vs 3CX: Which PBX Fits Your Business? | Controva',
+    seoDescription: 'FreePBX is open source on Asterisk, 3CX is commercial software. Compare cost model, control, apps, maintenance and lock-in before choosing.',
+    content: `**FreePBX is an open-source PBX built on Asterisk that you can modify freely. 3CX is commercial PBX software with a licensing subscription and polished apps.** Neither is better in general. They suit different priorities.
+
+## How they differ
+
+| | FreePBX | 3CX |
+| --- | --- | --- |
+| Licensing | Open-source core, optional paid modules | Commercial, subscription based |
+| Customisation | Deep: dialplan and engine access | Limited to what the product exposes |
+| Mobile and desktop apps | Third-party softphones or add-ons | Own apps included |
+| Setup | More decisions to make | Guided |
+| Support | Community, or paid from vendor and partners | Vendor and partner channels |
+
+3CX has changed editions and licensing terms over time, so check the current conditions on its site before you budget.
+
+## Choose FreePBX when
+
+- You need custom call logic or unusual integrations.
+- You want to avoid per-system licensing.
+- You have, or can hire, Asterisk skills.
+- You want the freedom to move or fork.
+
+## Choose 3CX when
+
+- You want a consistent app experience with little assembly.
+- Your needs match the product's features.
+- You prefer a vendor to carry much of the design.
+
+## Count the whole cost
+
+For either, include hosting, SIP trunks, phones, setup time, updates, backups and someone to call when it breaks. Open source moves money from licenses to labour. Compare three years, not one month.
+
+## Lock-in
+
+Ask how you would leave. Numbers can be ported from your trunk provider. Configuration and call history are harder: check what can be exported before you commit.
+
+## Security duties stay with you
+
+If you self-host, patching and network protection are your job with either product. Restrict SIP exposure, use strong secrets and set international calling limits. See [VoIP security best practices](/blog/voip-security-best-practices).
+
+## Features to test hands-on
+
+Do not rely on feature lists. Run a short trial of each and try the tasks your staff will actually do:
+
+- Transferring a call from a mobile app.
+- Seeing who else is on a call.
+- Picking up a colleague's ringing phone.
+- Changing the after-hours greeting.
+- Finding yesterday's missed calls.
+- Adding a new starter, from account to working phone.
+
+The one that feels simplest to your team often matters more than the longer feature list.
+
+## Hosting choices
+
+Both can run on your own hardware or a cloud server, and both are offered as hosted services by vendors or partners. A cloud server avoids hardware failure in your office and works well for remote staff. An on-site server keeps internal calls working if the internet drops. Decide which outage you care more about.
+
+## Questions for a partner or consultant
+
+1. Who applies security updates, and how quickly?
+2. What is monitored, and who is alerted?
+3. How are backups tested?
+4. What happens if your partner relationship ends?
+5. Which parts of the setup are documented for you?
+
+Good answers to these protect you more than the choice of software does.
+
+## A third option
+
+If both feel constraining, a purpose-built platform on FreeSWITCH, Kamailio or Asterisk gives you exactly the features you need and no others. It only makes sense when telephony is central to your business. Controva offers [custom VoIP development](/services/custom-voip-development), and you can [hire VoIP developers](/services/hire-voip-developers) to customise an existing FreePBX installation.
+
+Also compare [FusionPBX and FreePBX](/blog/fusionpbx-vs-freepbx) if you need multiple tenants.
+
+## Frequently asked questions
+
+### Can I move from 3CX to FreePBX?
+Yes, but plan it as a rebuild: recreate extensions and call flows, test, then repoint trunks and phones.
+
+### Do IP phones work with both?
+Most standard SIP phones work with either, though automatic provisioning support differs by model.
+`
+  },
+  {
+    id: '164',
+    title: 'VoIP Bandwidth Per Call: How to Calculate What You Need',
+    excerpt: 'The codec bitrate is only part of the answer. How packet headers add up, a simple formula, worked examples and what else affects call quality.',
+    category: 'VoIP Engineering',
+    author: 'Telephony Engineering Team',
+    date: 'Dec 15, 2026',
+    readTime: '4 min read',
+    slug: 'voip-bandwidth-per-call-calculation',
+    image: 'https://images.unsplash.com/photo-1776052823208-b9d3df048e34?auto=format&fit=crop&w=800&q=80',
+    seoTitle: 'VoIP Bandwidth Per Call: How to Calculate It | Controva',
+    seoDescription: 'Calculate VoIP bandwidth for G.711, G.729 and Opus including packet overhead, with worked numbers for concurrent calls and encryption.',
+    content: `**A G.711 call needs about 80 kbps in each direction at the IP layer, or about 87 kbps including Ethernet framing.** The codec's 64 kbps is only the payload.
+
+## The formula
+
+\`\`\`
+bandwidth = (payload + headers) bytes x 8 x packets per second
+\`\`\`
+
+With the common 20 ms packet size there are 50 packets per second. Headers are RTP 12 bytes, UDP 8 bytes and IPv4 20 bytes, 40 in total.
+
+## Worked examples (20 ms packets)
+
+| Codec | Payload per packet | IP layer | With Ethernet |
+| --- | --- | --- | --- |
+| G.711 (64 kbps) | 160 bytes | 80 kbps | 87.2 kbps |
+| G.729 (8 kbps) | 20 bytes | 24 kbps | 31.2 kbps |
+
+The Ethernet column adds 18 bytes per packet for the frame header and checksum. Opus uses a variable bitrate, so use the bitrate you configure and add the same overhead.
+
+Notice that for G.729 the headers are larger than the voice.
+
+## Many calls
+
+Multiply by concurrent calls, in each direction:
+
+- 10 G.711 calls: about 870 kbps each way.
+- 100 G.711 calls: about 8.7 Mbps each way.
+
+Then add headroom. Planning to use no more than about two thirds of a link for voice is a reasonable starting point.
+
+## What changes the numbers
+
+- **Encryption.** SRTP adds an authentication tag, commonly 10 bytes per packet.
+- **VPNs and tunnels** add more headers.
+- **IPv6** headers are 20 bytes larger than IPv4.
+- **Longer packets** reduce overhead but add delay, and each lost packet loses more audio.
+- **RTCP** adds a small amount.
+
+## Bandwidth is not quality
+
+A fast link with jitter or loss still sounds bad. Watch delay, jitter and loss, and prioritise voice with quality-of-service rules. See [latency causes](/blog/voip-latency-causes-and-fixes) and [quality testing](/blog/voip-quality-testing-mos-jitter-packet-loss).
+
+## Which codec?
+
+G.711 sounds like a traditional line and needs little processing. G.729 saves bandwidth with some loss of quality. Opus handles varying networks well. Compare in [G.711 vs G.729](/blog/g711-vs-g729-codec-bandwidth) and [Opus vs G.711](/blog/opus-vs-g711-codec-voice-ai).
+
+## A sizing example
+
+An office with 25 staff expects at most 12 simultaneous calls using G.711 over a connection with 20 Mbps upload. Twelve calls at about 87 kbps come to roughly 1.05 Mbps in each direction. That is only about five percent of the upload capacity, so bandwidth is not the constraint.
+
+The risk is something else using the whole link: a cloud backup starting at midday can fill the upload queue and add hundreds of milliseconds of delay even though "there is plenty of speed". Quality-of-service rules or traffic shaping on the router, which reserve room for voice, solve this.
+
+## Video and screen sharing
+
+Video uses many times more bandwidth than audio and adapts to what is available. If the same link carries video meetings, size for those separately and make sure voice has priority over them.
+
+## Measure, do not only calculate
+
+After deployment, check the actual interface traffic during the busy hour and review call quality statistics. A measured peak gives you a far better planning figure than any assumption about how many people will be on the phone together.
+
+## How many calls will happen at once?
+
+Use traffic engineering rather than guesswork: see [Erlang C and channel planning](/blog/erlang-c-call-center-staffing). Controva handles capacity planning for larger platforms through [enterprise VoIP DevOps](/services/enterprise-voip-devops) and [call center SIP engineering](/services/call-center-sip-usa).
+
+## Frequently asked questions
+
+### Is the figure for upload or download?
+Each call needs it in both directions.
+
+### Does a silent caller use less?
+Only if silence suppression is enabled, which some systems turn off to avoid clipping.
+`
+  },
+  {
+    id: '165',
+    title: 'Ring Group vs Call Queue: What Is the Difference?',
+    excerpt: 'Both get calls to a team. One simply rings phones, the other holds and distributes callers. How to choose, with common ring strategies.',
+    category: 'VoIP Engineering',
+    author: 'Solutions Architecture Team',
+    date: 'Dec 16, 2026',
+    readTime: '3 min read',
+    slug: 'ring-group-vs-call-queue',
+    image: 'https://images.unsplash.com/photo-1714079761488-e0c9b9ac4138?auto=format&fit=crop&w=800&q=80',
+    seoTitle: 'Ring Group vs Call Queue: Which Do You Need? | Controva',
+    seoDescription: 'Ring groups ring several phones; call queues hold callers until an agent is free. Compare strategies, reporting and when to move from one to the other.',
+    content: `**A ring group rings several phones when a call arrives. A call queue holds callers in line and gives each to an available agent.** The difference shows when everyone is busy.
+
+## Compared
+
+| | Ring group | Call queue |
+| --- | --- | --- |
+| When all are busy | Goes to voicemail or another destination | Caller waits in line |
+| Announcements and music | Minimal | Position, hold music, callback |
+| Agent login and pause | Usually none | Yes |
+| Reporting | Basic | Wait times, abandonment, per agent |
+| Setup | Simple | More planning |
+
+## Ring strategies
+
+- **Simultaneous:** everyone rings. Fast, and noisy for larger teams.
+- **Sequential:** one after another in a set order.
+- **Round robin:** shares calls evenly.
+- **Longest idle:** gives the next call to whoever has waited longest.
+- **Skills based:** routes to people who can handle that type of call.
+
+## Choose a ring group when
+
+- The team is small.
+- Call volume is low and bursts are rare.
+- Anyone can answer.
+- Voicemail is an acceptable fallback.
+
+## Choose a queue when
+
+- Callers often arrive while everyone is busy.
+- You need to know how long they waited.
+- People log in and out of the team.
+- Different callers need different skills.
+
+## Avoid these mistakes
+
+- Ringing for so long that callers give up.
+- Ringing mobiles whose own voicemail answers first. Require a key press to accept the call.
+- A queue with no way out. Offer a callback or voicemail.
+- Including staff who are not there.
+
+## Sizing a queue
+
+Use traffic figures to decide staffing: [Erlang C explained](/blog/erlang-c-call-center-staffing). Routing design is covered in [ACD routing](/blog/call-queue-acd-routing-design), and FreeSWITCH users can read [mod_callcenter](/blog/mod-callcenter-freeswitch-queues).
+
+## A worked example
+
+A clinic's front desk has two people. With a ring group, when both are on calls the third caller goes to voicemail, and some never leave a message. With a queue, the third caller hears that they are next and can wait or press a key for a callback. The clinic also learns that most waiting happens between eight and nine in the morning, so a third person helps for that hour only.
+
+## Settings worth choosing carefully
+
+- **Maximum wait time**, after which the caller gets another option.
+- **Wrap-up time**, a short pause before an agent receives the next call.
+- **Ring timeout per agent**, so one unanswered phone does not stall the line.
+- **Announcement interval**, frequent enough to reassure without annoying.
+
+## Review monthly
+
+Check missed and abandoned calls by hour and day. Adjust membership, ring time and overflow before adding technology. Most call handling problems in small teams are about who is expected to answer and when, and no setting fixes an unclear expectation.
+
+## Overflow to AI
+
+Calls that would hit voicemail can go to an [AI receptionist](/services/ai-receptionist) that takes details or books a time. For larger contact centers, Controva designs queues and routing with [call center SIP engineering](/services/call-center-sip-usa).
+
+## Frequently asked questions
+
+### Can I use both?
+Yes. A short ring group can feed a queue if nobody answers.
+
+### Do queues cost more?
+Some hosted services put queues on higher plans. Open-source platforms include them.
+`
+  },
+  {
+    id: '166',
+    title: 'How to Configure a SIP Trunk in Asterisk With PJSIP',
+    excerpt: 'A practical pjsip.conf walkthrough for connecting Asterisk to a SIP provider, with registration and IP-based variants, NAT settings and troubleshooting steps.',
+    category: 'VoIP Engineering',
+    author: 'Telephony Engineering Team',
+    date: 'Dec 17, 2026',
+    readTime: '3 min read',
+    slug: 'asterisk-pjsip-sip-trunk-configuration',
+    image: 'https://images.unsplash.com/photo-1698668975271-2ba9a323be6b?auto=format&fit=crop&w=800&q=80',
+    seoTitle: 'Asterisk PJSIP SIP Trunk Configuration Guide | Controva',
+    seoDescription: 'A working pattern for a PJSIP SIP trunk in Asterisk: registration and IP authentication, NAT settings, dialplan, and how to debug failed calls.',
+    content: `**A PJSIP trunk needs an endpoint, an address of record and, depending on your provider, either a registration with credentials or an IP match.** This guide shows both patterns. Replace the example names and addresses with your provider's values.
+
+## Transport and NAT
+
+If the server sits behind NAT, tell Asterisk its public address:
+
+\`\`\`ini
+[transport-udp]
+type=transport
+protocol=udp
+bind=0.0.0.0
+local_net=10.0.0.0/8
+external_signaling_address=203.0.113.10
+external_media_address=203.0.113.10
+\`\`\`
+
+## Trunk with registration
+
+\`\`\`ini
+[provider]
+type=registration
+transport=transport-udp
+outbound_auth=provider-auth
+server_uri=sip:sip.provider.example
+client_uri=sip:youraccount@sip.provider.example
+retry_interval=60
+
+[provider-auth]
+type=auth
+auth_type=userpass
+username=youraccount
+password=your-password
+
+[provider-endpoint]
+type=endpoint
+context=from-provider
+disallow=all
+allow=ulaw,alaw
+outbound_auth=provider-auth
+aors=provider-aor
+from_domain=sip.provider.example
+direct_media=no
+rtp_symmetric=yes
+force_rport=yes
+rewrite_contact=yes
+
+[provider-aor]
+type=aor
+contact=sip:sip.provider.example
+
+[provider-identify]
+type=identify
+endpoint=provider-endpoint
+match=198.51.100.20
+\`\`\`
+
+## IP-authenticated trunk
+
+If the provider trusts your public IP, drop the \`registration\` and \`auth\` sections and keep the endpoint, AOR and identify. List every signaling address the provider publishes in \`match\`.
+
+## Dialplan
+
+\`\`\`ini
+[from-provider]
+exten => 15551234567,1,Dial(PJSIP/100,30)
+ same => n,Hangup()
+
+[internal]
+exten => _1NXXNXXXXXX,1,Set(CALLERID(num)=15551234567)
+ same => n,Dial(PJSIP/\${EXTEN}@provider-endpoint,60)
+\`\`\`
+
+Do not let the \`from-provider\` context reach your outbound rules. That mistake is how [toll fraud](/blog/voip-toll-fraud-prevention) happens.
+
+## Verify
+
+\`\`\`bash
+asterisk -rx "pjsip show registrations"
+asterisk -rx "pjsip show endpoint provider-endpoint"
+asterisk -rx "pjsip set logger on"
+\`\`\`
+
+## Common failures
+
+| Symptom | Likely cause |
+| --- | --- |
+| Registration rejected with 401 or 403 | Wrong credentials, or provider expects a different username or domain |
+| Inbound calls not matched | Provider IP missing from \`identify\` |
+| One-way or no audio | NAT addresses or blocked RTP ports |
+| 488 Not Acceptable | No codec in common |
+
+Full explanations: [SIP response codes](/blog/sip-response-codes-403-408-503-troubleshooting) and [one-way audio](/blog/one-way-audio-voip-causes-fixes).
+
+## Caller ID and number formats
+
+Providers differ in what they expect. Some want E.164 with a plus sign, some without, and many require the caller ID to be a number on your account. If outbound calls are rejected with 403, check the \`From\` header in a SIP trace before anything else. Settings such as \`from_user\`, \`send_pai\` and \`trust_id_outbound\` control how your identity is presented; use what your provider's documentation asks for.
+
+## Failover between two providers
+
+Define a second trunk and try it when the first fails:
+
+\`\`\`ini
+exten => _1NXXNXXXXXX,1,Dial(PJSIP/\${EXTEN}@provider-endpoint,60)
+ same => n,GotoIf($["\${DIALSTATUS}" = "CHANUNAVAIL"]?backup)
+ same => n,GotoIf($["\${DIALSTATUS}" = "CONGESTION"]?backup)
+ same => n,Hangup()
+ same => n(backup),Dial(PJSIP/\${EXTEN}@backup-endpoint,60)
+\`\`\`
+
+Do not retry when the number is simply busy or unanswered, or you will ring people twice.
+
+## Before going live
+
+Call emergency services test numbers only as your provider instructs, confirm the registered address, set an international spending limit, and place test calls long enough to reveal session timer problems, since some faults only appear after several minutes.
+
+## Secure it
+
+Allow SIP only from your provider's addresses at the firewall, use TLS and SRTP where the provider supports them, and set spending limits on the account. Our [provider selection checklist](/blog/sip-trunk-provider-selection-checklist) covers what to ask.
+
+If you run many trunks and want failover and least-cost routing, a proxy layer helps. Controva designs that with [Kamailio load balancing](/services/kamailio-load-balancing), and our engineers can also configure and audit your Asterisk trunks when you [hire VoIP developers](/services/hire-voip-developers).
+
+## Frequently asked questions
+
+### Do I need registration and identify together?
+Often yes: registration tells the provider where you are, and identify recognises calls coming from them.
+
+### Which codec should I allow?
+Allow what the provider supports, typically G.711 µ-law in North America and A-law in Europe.
+`
+  },
+  {
+    id: '167',
+    title: 'How to Connect an AI Voice Agent to Asterisk',
+    excerpt: 'Your PBX can talk to a voice AI in three ways. How AudioSocket, ARI external media and SIP compare, with a minimal server and the pitfalls to avoid.',
+    category: 'Voice AI',
+    author: 'Voice AI Engineering Team',
+    date: 'Dec 18, 2026',
+    readTime: '4 min read',
+    slug: 'connect-ai-voice-agent-to-asterisk',
+    image: 'https://images.unsplash.com/photo-1688039763740-9036cb5d566e?auto=format&fit=crop&w=800&q=80',
+    seoTitle: 'Connect an AI Voice Agent to Asterisk | Controva',
+    seoDescription: 'Three ways to stream Asterisk call audio to an AI agent: AudioSocket, ARI external media and SIP, with a Python example, latency and fallback advice.',
+    content: `**To put an AI agent on an Asterisk call, you stream the call audio to your service and play its replies back into the channel.** There are three common routes.
+
+## The options
+
+| Method | How audio moves | Good for |
+| --- | --- | --- |
+| AudioSocket | Simple TCP protocol | Fast prototypes and straightforward agents |
+| ARI external media | RTP, controlled through the REST interface | Full call control, bridging, recording |
+| SIP | Call the AI platform as a SIP endpoint | Hosted platforms that accept SIP |
+
+Newer Asterisk releases also add a WebSocket channel driver. Check what your version provides.
+
+## AudioSocket in the dialplan
+
+\`\`\`ini
+[ai-agent]
+exten => 700,1,Answer()
+ same => n,Set(CALL_UUID=\${SHELL(uuidgen | tr -d '\\n')})
+ same => n,AudioSocket(\${CALL_UUID},127.0.0.1:9092)
+ same => n,Hangup()
+\`\`\`
+
+The module must be loaded. Messages have a three-byte header (type, then a two-byte length) followed by the payload. Audio is commonly 16-bit signed linear at 8 kHz, in 20 ms chunks.
+
+## A minimal server
+
+\`\`\`python
+import asyncio
+
+async def handle(reader, writer):
+    while True:
+        header = await reader.readexactly(3)
+        kind, length = header[0], int.from_bytes(header[1:], "big")
+        payload = await reader.readexactly(length) if length else b""
+        if kind == 0x00:          # hang up
+            break
+        if kind == 0x10:          # audio from the caller
+            writer.write(header + payload)   # echo test
+            await writer.drain()
+    writer.close()
+
+async def main():
+    server = await asyncio.start_server(handle, "127.0.0.1", 9092)
+    async with server:
+        await server.serve_forever()
+
+asyncio.run(main())
+\`\`\`
+
+Get the echo working first. Then replace the echo with your speech recognition, model and speech synthesis pipeline. Verify message types against the documentation for your Asterisk version.
+
+## What makes it feel natural
+
+- **Stream everything.** Do not wait for complete sentences before acting.
+- **Handle interruption.** Stop sending audio the moment the caller speaks.
+- **Pace playback** in real time rather than pushing audio as fast as it is generated.
+- **Detect turns well.** See [turn detection](/blog/voice-ai-turn-detection-vad-endpointing).
+
+## Plan the failure path
+
+If the AI service is slow or down, the dialplan must fall through to a queue or voicemail. Also offer a way to reach a person, and tell callers they are speaking with an automated system where the law or good practice requires it. Outbound use brings extra [consent rules](/blog/tcpa-compliance-ai-outbound-calling).
+
+## Keep it private
+
+Bind the audio socket to localhost or a private network. It carries the conversation in clear form.
+
+## Returning a result to the dialplan
+
+After the agent finishes, you often want the PBX to act: transfer to sales, send to voicemail or hang up. With AudioSocket the simplest pattern is to have your service record its decision against the call's UUID, close the socket, and let the dialplan look it up:
+
+\`\`\`ini
+ same => n,AudioSocket(\${CALL_UUID},127.0.0.1:9092)
+ same => n,Set(NEXT=\${SHELL(cat /run/agent/\${CALL_UUID} 2>/dev/null)})
+ same => n,GotoIf($["\${NEXT}" = "human"]?support,1,1)
+\`\`\`
+
+ARI is cleaner when you need richer control, because your application can move channels between bridges directly.
+
+## Testing before real callers
+
+- Call with background noise and on speakerphone.
+- Interrupt the agent mid-sentence.
+- Stay silent and check what happens.
+- Disconnect the AI service during a call and confirm the fallback works.
+- Run several calls at once and watch delay.
+
+## Keep records you can learn from
+
+Log timing, transcripts where permitted, the outcome and whether the caller asked for a person. Reviewing twenty calls a week finds more problems than any dashboard.
+
+## Build it with help
+
+Controva connects voice AI to existing PBXs without replacing them: [AI voice agent development](/services/ai-voice-agents-usa). If you only need calls answered and appointments booked, our [AI receptionist](/services/ai-receptionist) service may be enough. Running FreeSWITCH instead? Read [streaming FreeSWITCH audio to AI](/blog/stream-freeswitch-audio-to-speech-ai).
+
+## Frequently asked questions
+
+### Do I need to replace my PBX?
+No. The agent can be one extension or one branch of your menu.
+
+### Can the agent transfer the call?
+Yes, through ARI or by returning control to the dialplan with a result.
+`
+  },
+  {
+    id: '168',
+    title: 'Erlang C Explained: How Many Agents and Lines Do You Need?',
+    excerpt: 'The maths behind call center staffing in plain terms, with a worked example, code you can run and the assumptions that make real results differ.',
+    category: 'VoIP Engineering',
+    author: 'Solutions Architecture Team',
+    date: 'Dec 19, 2026',
+    readTime: '4 min read',
+    slug: 'erlang-c-call-center-staffing',
+    image: 'https://images.unsplash.com/photo-1766066014237-00645c74e9c6?auto=format&fit=crop&w=800&q=80',
+    seoTitle: 'Erlang C Explained: Agents and Lines Needed | Controva',
+    seoDescription: 'Use Erlang C to staff a call queue and Erlang B to size trunks, with a worked example, a short Python calculator and the limits of both models.',
+    content: `**Erlang C estimates how likely a caller is to wait, given your call volume, handle time and number of agents. Erlang B estimates how likely a call is to be blocked because all lines are busy.**
+
+## Traffic in Erlangs
+
+\`\`\`
+traffic = calls per hour x average handle time in seconds / 3600
+\`\`\`
+
+For 100 calls an hour with a 4 minute (240 second) handle time: 100 × 240 / 3600 = **6.67 Erlangs**. On average almost seven calls are in progress.
+
+## Worked example: agents
+
+Target: 80% of calls answered within 20 seconds.
+
+| Agents | Chance of waiting | Answered within 20s | Occupancy |
+| --- | --- | --- | --- |
+| 8 | 53% | 52% | 83% |
+| 9 | 31% | 74% | 74% |
+| 10 | 18% | 87% | 67% |
+| 11 | 9% | 94% | 61% |
+
+Ten agents meet the target. Note how sharply results change with each person, and that high occupancy means long waits and tired staff.
+
+Add allowance for breaks, training and absence on top. This is often called shrinkage.
+
+## Lines: Erlang B
+
+With the same 6.67 Erlangs, 13 lines give about 1.06% blocking and 14 give about 0.50%. In a call center, lines are also held while callers **wait in the queue**, so include waiting time in the handle time used for trunks, or size with a generous margin.
+
+## A small calculator
+
+\`\`\`python
+import math
+
+def erlang_b(a, n):
+    b = 1.0
+    for i in range(1, n + 1):
+        b = a * b / (i + a * b)
+    return b
+
+def erlang_c(a, n):
+    b = erlang_b(a, n)
+    return n * b / (n - a * (1 - b))
+
+def service_level(a, n, aht, target):
+    return 1 - erlang_c(a, n) * math.exp(-(n - a) * target / aht)
+
+a = 100 * 240 / 3600
+for n in range(8, 13):
+    print(n, round(service_level(a, n, 240, 20) * 100, 1))
+\`\`\`
+
+These functions assume there are more agents than Erlangs of traffic.
+
+## Assumptions to remember
+
+- Calls arrive randomly. A TV advert breaks this.
+- Callers wait forever. In reality some hang up.
+- All agents have the same skills.
+- Volume is steady within the period.
+
+Calculate per half hour, not per day, and compare the model with your real reports.
+
+## Including shrinkage
+
+Shrinkage is the share of paid time when agents are not available: holidays, sickness, training, meetings and breaks. If you need 10 agents on the phones and shrinkage is 30%, roster 10 / (1 − 0.30) = 14.3, so 15 people. Forgetting this step is the most common reason a staffing plan looks right on paper and fails on the floor.
+
+## Small teams behave differently
+
+Large groups are more efficient than small ones. Doubling traffic does not require doubling agents to keep the same service level. The practical lesson is that splitting a team into many narrow skill queues raises total staffing needs. Cross-train where you can, and use skills routing with overflow instead of hard walls.
+
+## Checking the model against reality
+
+Export a few weeks of queue data: arrivals by half hour, handle time including wrap-up work, abandonment and actual wait times. Compare with what the formula predicts for the staff you had. A consistent gap usually means handle time is underestimated or agents are logged in but not ready, both of which are worth fixing before hiring.
+
+## From plan to platform
+
+Queues, skills routing and wallboards are covered in [ACD routing design](/blog/call-queue-acd-routing-design) and [FreeSWITCH mod_callcenter](/blog/mod-callcenter-freeswitch-queues). Bandwidth follows from [the per-call calculation](/blog/voip-bandwidth-per-call-calculation).
+
+Controva builds and sizes contact center infrastructure: [call center SIP engineering](/services/call-center-sip-usa).
+
+## Frequently asked questions
+
+### Can an AI agent change the calculation?
+If automation resolves some calls, the traffic reaching people falls. Measure the real share before reducing staff.
+
+### Is Erlang C used for outbound dialers?
+Outbound pacing uses related but different methods. See [predictive dialer design](/blog/predictive-dialer-architecture).
+`
+  },
+  {
+    id: '169',
+    title: 'STIR/SHAKEN Attestation Levels A, B and C Explained',
+    excerpt: 'Every signed call carries a level showing how much the provider knows about the caller. What each letter means and how to improve yours.',
+    category: 'Telecom Compliance',
+    author: 'Compliance & Engineering Team',
+    date: 'Dec 20, 2026',
+    readTime: '3 min read',
+    slug: 'stir-shaken-attestation-levels',
+    image: 'https://images.unsplash.com/photo-1507296710784-6516111b74d4?auto=format&fit=crop&w=800&q=80',
+    seoTitle: 'STIR/SHAKEN Attestation Levels A, B, C | Controva',
+    seoDescription: 'What A, B and C attestation mean, why your calls get B, how to reach A, and why full attestation does not remove spam labels by itself.',
+    content: `**Attestation is the originating provider's statement about how well it knows who is making a call and whether they may use that number.** It travels with the call in a signed token under the STIR/SHAKEN framework used in the US and Canada.
+
+## The three levels
+
+| Level | Name | The provider knows |
+| --- | --- | --- |
+| A | Full | The customer, and that they are authorised to use the calling number |
+| B | Partial | The customer, but not their right to that number |
+| C | Gateway | Only where the call entered its network |
+
+## Why you might be getting B or C
+
+- You send numbers bought from a different provider than the one carrying the call.
+- Your provider has not verified your business.
+- Calls pass through a reseller that signs on your behalf.
+- An international or legacy path enters through a gateway.
+
+## How to get A
+
+1. Complete your provider's identity verification.
+2. Use numbers that provider assigned to you, or follow its process to prove your right to others.
+3. Send caller ID in full E.164 format.
+4. Ask the provider which level your calls receive today.
+
+## Check what was sent
+
+Signed SIP calls carry an \`Identity\` header containing a token whose payload includes \`"attest": "A"\` (or B or C). It may be removed or not visible by the time the call reaches you, so ask your provider for reports.
+
+## A is not a clean reputation
+
+Attestation says who is calling, not whether people want the call. Spam labels depend on analytics: volume, short calls, complaints and patterns. See [fixing "Spam Likely"](/blog/caller-id-reputation-spam-likely-fix).
+
+Caller ID name is separate again: see [CNAM lookup](/blog/cnam-caller-id-name-explained).
+
+## Rules keep changing
+
+The FCC continues to propose changes to authentication and call blocking. A proposal is not a rule, so check current requirements with your provider or counsel. Background: [STIR/SHAKEN compliance](/blog/stir-shaken-compliance-voip-2026).
+
+## What the token contains
+
+The signed token in the \`Identity\` header includes the calling number, the called number, a timestamp, the attestation letter and an origination identifier chosen by the signing provider. The terminating provider checks the signature using the signer's certificate. If the numbers were altered on the way, or the certificate is not trusted, verification fails.
+
+## Why it can be lost
+
+Signatures are carried in SIP. A call that passes through older non-IP network segments can arrive without it, even though it was signed at the start. This is one reason you may not see consistent results across destinations.
+
+## Questions to ask your provider
+
+1. Do you sign my calls with your own certificate?
+2. Which attestation level do my numbers receive?
+3. What do you need from me to reach full attestation?
+4. How are calls with numbers from another carrier treated?
+5. Can you share delivery and labelling data?
+
+Put the answers in writing. If you switch providers, ask the same questions before porting.
+
+## For providers and platforms
+
+If you carry calls for others, you have obligations around signing and knowing your customers. Controva integrates signing and verification into SIP platforms through [custom VoIP development](/services/custom-voip-development) and [Kamailio engineering](/services/kamailio-load-balancing).
+
+## Frequently asked questions
+
+### Do UK calls use STIR/SHAKEN?
+The framework described here is the US and Canadian deployment. Other countries have their own approaches.
+
+### Can I choose my attestation level?
+No. The signing provider decides based on what it can verify.
+`
+  },
+  {
+    id: '170',
+    title: 'PJSIP License Explained: GPL or Commercial?',
+    excerpt: 'Before you ship an app built on PJSIP, understand the dual license: what GPL requires when you distribute, and when teams buy the commercial license.',
+    category: 'VoIP Engineering',
+    author: 'Telephony Engineering Team',
+    date: 'Dec 21, 2026',
+    readTime: '4 min read',
+    slug: 'pjsip-license-gpl-vs-commercial',
+    image: 'https://images.unsplash.com/photo-1484417894907-623942c8ee29?auto=format&fit=crop&w=800&q=80',
+    seoTitle: 'PJSIP License: GPL vs Commercial Explained | Controva',
+    seoDescription: 'PJSIP is dual-licensed under GPL v2 or later and a commercial license from Teluu. What that means for apps you ship, internal tools and third-party code.',
+    content: `**PJSIP is dual-licensed: you can use it under the GNU GPL version 2 or later, or under a commercial license arranged with Teluu, the company behind it.** Which one you need depends mainly on whether you distribute your software and whether you are willing to release your source code.
+
+This is a plain-language summary, not legal advice. Read the [official licensing page](https://docs.pjsip.org/en/latest/overview/license_pjsip.html) and ask a lawyer before shipping.
+
+## The GPL route
+
+Under the GPL you may use, modify and distribute PJSIP free of charge. The key obligation arrives when you **distribute** software that links with it: the combined work must be offered under GPL-compatible terms, including the corresponding source code.
+
+That matters for:
+
+- Mobile apps published to app stores.
+- Desktop softphones you give to customers.
+- Firmware on devices you sell.
+
+## When the GPL is usually not a problem
+
+- Internal tools that never leave your organisation.
+- Projects you were going to release as open source anyway.
+
+Running software as a hosted service is a different question from distributing it. Check your specific situation rather than assuming.
+
+## The commercial route
+
+A commercial license from Teluu lets you ship a closed-source product. Terms and pricing are agreed with them directly. Teams usually buy it when the app's code is a competitive asset or when app store terms make GPL distribution awkward.
+
+## Do not forget the other components
+
+PJSIP can be built with third-party libraries for codecs, encryption and media. Each has its own license, and some codecs also involve patent considerations. List everything in your build and check each one.
+
+## Alternatives worth comparing
+
+| Option | Typical licensing shape |
+| --- | --- |
+| Linphone SDK (liblinphone) | Open source with a commercial option |
+| SIP.js and JsSIP (browser) | Permissive open-source licenses |
+| A commercial SIP SDK | Paid license |
+
+For browser calling you may not need a native SIP stack at all. See [JsSIP and SIP.js softphones](/blog/jssip-sipjs-webrtc-softphone).
+
+## Choose before you build
+
+Changing SIP stacks late is expensive, so settle licensing during design:
+
+1. Will customers receive a copy of the software?
+2. Can the source be published?
+3. Which platforms and codecs are required?
+4. What is the budget for licensing compared with engineering time?
+
+## Questions teams ask in practice
+
+**"We only link dynamically. Does that avoid the GPL?"** Do not assume so. The GPL's treatment of linked works is broader than that of some other licenses, and the project offers the commercial license for closed distribution.
+
+**"Our app talks to a separate process that uses PJSIP."** Whether two programs form one combined work depends on how tightly they are integrated. This is exactly the kind of question for a lawyer.
+
+**"A contractor built our app. Who is responsible?"** The company distributing the app. Require contractors to list every open-source component and its license as a deliverable.
+
+## A simple compliance habit
+
+- Keep a software bill of materials, updated at each release.
+- Record the PJSIP version and every optional library enabled at build time.
+- If you use the GPL route, publish the corresponding source, including your changes and build instructions.
+- Keep the commercial agreement and its scope (products, platforms) where the team can find it.
+- Review again before adding a new platform or selling to a new kind of customer.
+
+Sorting this out during design costs a few hours. Discovering it during an acquisition review or an app store complaint costs far more.
+
+## Get help building the softphone
+
+Controva builds SIP and WebRTC clients and can advise on the technical side of stack choice. You can [hire VoIP developers](/services/hire-voip-developers) or ask about [custom VoIP development](/services/custom-voip-development). For background on the library, read [PJSIP explained](/blog/pjsip-explained-what-it-is-how-it-works).
+
+## Frequently asked questions
+
+### Is PJSIP free for commercial use?
+Commercial use is allowed under the GPL if you meet its terms. It is not a permissive license.
+
+### Does Asterisk's use of PJSIP affect me?
+Using an Asterisk server is different from embedding PJSIP in your own distributed application.
+
+### Who do I contact for a commercial license?
+Teluu, through the contact details on the PJSIP licensing page.
+`
+  },
+  {
+    id: '171',
+    title: 'Streaming FreeSWITCH Call Audio to Speech AI',
+    excerpt: 'How to get live audio out of FreeSWITCH for transcription and voice agents: module options, commands, playback, scaling and what can go wrong.',
+    category: 'Voice AI',
+    author: 'Voice AI Engineering Team',
+    date: 'Dec 22, 2026',
+    readTime: '4 min read',
+    slug: 'stream-freeswitch-audio-to-speech-ai',
+    image: 'https://images.unsplash.com/photo-1720962158812-d16549f1e5a3?auto=format&fit=crop&w=800&q=80',
+    seoTitle: 'Stream FreeSWITCH Audio to Speech AI | Controva',
+    seoDescription: 'Send live FreeSWITCH call audio to transcription or a voice agent over WebSockets using community modules, with design, scaling and privacy advice.',
+    content: `**FreeSWITCH can copy a live call's audio to a WebSocket server, where speech recognition or a voice agent processes it.** This is usually done with a community module, because it is not part of a standard install.
+
+## Module options
+
+- **mod_audio_fork**, which came out of the drachtio project.
+- **mod_audio_stream**, a related community module aimed at AI streaming.
+
+Both expose an API command per call. Their syntax, features and licensing differ and change, so read the README for the version you build.
+
+Typical forms:
+
+\`\`\`bash
+uuid_audio_fork <uuid> start wss://ai.example.com/stream mono 16k
+uuid_audio_stream <uuid> start wss://ai.example.com/stream mono 16k
+\`\`\`
+
+## Starting it from the dialplan
+
+\`\`\`xml
+<extension name="ai_agent">
+  <condition field="destination_number" expression="^700$">
+    <action application="answer"/>
+    <action application="set"
+      data="api_on_answer=uuid_audio_stream \${uuid} start wss://ai.example.com/stream mono 16k"/>
+    <action application="park"/>
+  </condition>
+</extension>
+\`\`\`
+
+You can also start and stop streams from the [event socket](/blog/freeswitch-event-socket-esl-guide).
+
+## Choosing the audio format
+
+\`mono\` sends the caller only, which is what a voice agent needs. Mixed or stereo modes suit transcription of both sides. Phone calls are often 8 kHz at source; upsampling to 16 kHz satisfies a model's input format but does not add detail.
+
+## Sending audio back
+
+For a two-way agent you need playback. Depending on the module, replies are returned over the same socket or written to files and played with \`uuid_broadcast\`. Whichever you use, make sure you can **stop playback instantly** when the caller interrupts.
+
+## The server side
+
+1. Accept the WebSocket and read the metadata identifying the call.
+2. Forward audio frames to the recognition or speech-to-speech service.
+3. Stream the reply back.
+4. Log timing at every hop.
+
+Keep one task per call with bounded buffers. If a downstream service stalls, drop old audio rather than letting memory grow.
+
+## Scaling
+
+Run the AI workers separately from the media server, so a slow model does not affect call handling. Put workers behind a load balancer, keep them in the same region as FreeSWITCH, and load test concurrency, not just one call.
+
+## Privacy
+
+You are sending live conversations to another service. Use encrypted connections, say that the call is processed or recorded, and check the vendor's retention terms. Card numbers and health information need particular care.
+
+## What arrives on the socket
+
+The server typically receives an initial text message carrying the metadata you passed, followed by binary messages containing raw 16-bit audio. At 16 kHz mono, one second is 32,000 bytes. Knowing that figure helps you size buffers and detect problems: if a ten second call delivers far less than 320 KB, audio is being lost or the stream started late.
+
+A simple first test is to write the received bytes to a file and play it back. If it sounds right, the telephony side works and you can focus on the AI side.
+
+## Building the module
+
+Community modules are compiled against your FreeSWITCH version and need its development headers plus a WebSocket library. Pin the version you tested, keep the build steps in a script, and rebuild and retest after upgrading FreeSWITCH.
+
+## Failure handling
+
+Decide what happens if the WebSocket cannot connect or drops mid-call. Subscribe to the module's events or monitor the connection from your service, and have the dialplan or an [event socket](/blog/freeswitch-event-socket-esl-guide) controller transfer the caller to a person instead of leaving them in silence.
+
+## Get it production ready
+
+The demo takes an afternoon. Interruptions, reconnects, transfers and monitoring take longer. Controva builds that layer through [AI voice agent development](/services/ai-voice-agents-usa) and [FreeSWITCH development](/services/freeswitch-development). Using Asterisk? See [connecting an AI agent to Asterisk](/blog/connect-ai-voice-agent-to-asterisk).
+
+## Frequently asked questions
+
+### Can I transcribe without an AI agent?
+Yes. Fork the audio, send it to speech-to-text and store the result.
+
+### Does forking affect call quality?
+The copy itself is light. Heavy processing on the same machine can affect it, so keep that elsewhere.
+`
+  },
+  {
+    id: '172',
+    title: 'WebRTC SFU vs MCU vs Mesh: Which Architecture?',
+    excerpt: 'Three ways to connect more than two people in real time, the trade-offs in bandwidth, CPU and quality, and popular open-source options.',
+    category: 'VoIP Engineering',
+    author: 'Solutions Architecture Team',
+    date: 'Dec 23, 2026',
+    readTime: '4 min read',
+    slug: 'webrtc-sfu-vs-mcu-vs-mesh',
+    image: 'https://images.unsplash.com/photo-1588196749597-9ff075ee6b5b?auto=format&fit=crop&w=800&q=80',
+    seoTitle: 'WebRTC SFU vs MCU vs Mesh Compared | Controva',
+    seoDescription: 'How mesh, SFU and MCU group calls work, what each costs in bandwidth and server power, where simulcast fits and how to choose.',
+    content: `**In mesh every participant sends media to every other one. An SFU receives each stream once and forwards it. An MCU decodes and mixes everything into one stream.** The choice shapes your costs.
+
+## Compared
+
+| | Mesh | SFU | MCU |
+| --- | --- | --- | --- |
+| Each user uploads | One copy per other person | One (or a few layers) | One |
+| Each user downloads | One per other person | One per visible person | One |
+| Server CPU | None for media | Low to moderate | High |
+| Suits | 2 to 4 people | Most group apps | Weak devices, legacy phones |
+
+## Mesh
+
+No media server, so it is cheap and simple. Upload bandwidth and device CPU grow with every participant, and it falls apart quickly beyond a few people. You still need signaling and often TURN.
+
+## SFU
+
+A selective forwarding unit is the common choice today. The server does not transcode, so it scales well. With **simulcast** (the sender uploads several quality levels) or scalable video coding, the SFU can give each viewer a version that fits their connection.
+
+Open-source options include LiveKit, mediasoup, Janus and Jitsi Videobridge. See [LiveKit alternatives](/blog/livekit-alternatives).
+
+## MCU
+
+A multipoint control unit mixes audio and composes video. Clients get one stream, which helps older devices and telephone participants. The mixing costs a lot of CPU and adds delay. Audio-only conferencing on a PBX works this way, and audio mixing is far cheaper than video.
+
+## Hybrids
+
+Real products mix approaches: direct connections for one-to-one calls, an SFU for meetings, and server mixing only for recordings or phone dial-in.
+
+## How to choose
+
+1. How many participants per room, typically and at most?
+2. Video, or audio only?
+3. Do phone users need to join?
+4. Do you need server-side recording or AI processing?
+5. What do your users' networks and devices look like?
+
+## Cost drivers
+
+For an SFU, outbound bandwidth usually dominates: it grows with participants multiplied by streams each receives. Limit visible videos and lower quality for thumbnails.
+
+## A bandwidth example
+
+Take a six-person video meeting where each stream is 1 Mbps. In mesh, every participant uploads five copies, 5 Mbps up and 5 Mbps down, which many home and mobile connections cannot sustain. With an SFU each uploads once and downloads five streams; the server receives 6 Mbps and sends 30 Mbps. With simulcast, the SFU can send small versions of people shown as thumbnails and cut that sharply. With an MCU each participant uploads and downloads about one stream, while the server does the heavy video processing.
+
+## Recording and AI
+
+Recording a meeting from an SFU means either storing individual tracks and combining them later, or running a separate compositor. AI features such as transcription are usually easiest with individual audio tracks, because you know who spoke. An MCU's mixed audio loses that.
+
+## Start simple, plan the next step
+
+Many products begin with direct one-to-one calls and add an SFU when group calling arrives. If you expect that, keep signaling independent of the media topology from the first version, so adding a server does not mean rewriting the application.
+
+## Get the design right early
+
+Changing architecture after launch is expensive. Controva designs group calling and SIP bridging as part of [WebRTC development](/services/webrtc-development-usa), and you can [hire WebRTC developers](/services/hire-webrtc-developers) to extend an existing system. For phone interworking, see [WebRTC to SIP gateways](/blog/webrtc-to-sip-gateway-architecture).
+
+## Frequently asked questions
+
+### Is an SFU end-to-end encrypted?
+Not by default: the server terminates the encryption on each link. Some platforms add an extra end-to-end layer.
+
+### Do I need TURN with an SFU?
+Often, for users behind restrictive firewalls.
+`
+  },
+  {
+    id: '173',
+    title: 'Store FreeSWITCH and Asterisk CDRs in PostgreSQL',
+    excerpt: 'Get call records out of flat files and into a database: module options, a practical schema and SQL for the reports you will actually want.',
+    category: 'VoIP Engineering',
+    author: 'Telephony Engineering Team',
+    date: 'Dec 24, 2026',
+    readTime: '3 min read',
+    slug: 'freeswitch-asterisk-cdr-to-postgresql',
+    image: 'https://images.unsplash.com/photo-1784729553968-07da5d7b7c99?auto=format&fit=crop&w=800&q=80',
+    seoTitle: 'FreeSWITCH and Asterisk CDRs to PostgreSQL | Controva',
+    seoDescription: 'Send call detail records to PostgreSQL from FreeSWITCH and Asterisk, design the table, and query answer rate, call duration and fraud signals.',
+    content: `**Putting call detail records in a database turns log files into answers.** Both major open-source platforms can do it.
+
+## Module options
+
+| Platform | Options |
+| --- | --- |
+| FreeSWITCH | \`mod_cdr_pg_csv\` writes to PostgreSQL; \`mod_json_cdr\` or \`mod_xml_cdr\` post records to your own service |
+| Asterisk | \`cdr_pgsql\`, or \`cdr_adaptive_odbc\` for flexible column mapping |
+
+Posting to your own service adds a step but lets you validate, enrich and retry. Whatever you choose, confirm what happens when the database is unavailable: records should be kept and replayed, not lost.
+
+## A starting schema
+
+\`\`\`sql
+CREATE TABLE cdr (
+  call_id      text PRIMARY KEY,
+  started_at   timestamptz NOT NULL,
+  answered_at  timestamptz,
+  ended_at     timestamptz NOT NULL,
+  from_number  text,
+  to_number    text,
+  direction    text,
+  billsec      integer NOT NULL DEFAULT 0,
+  hangup_cause text
+);
+CREATE INDEX cdr_started_idx ON cdr (started_at);
+CREATE INDEX cdr_to_idx ON cdr (to_number, started_at);
+\`\`\`
+
+Store times with a time zone, and numbers in one consistent format.
+
+## Useful queries
+
+Answer rate and average duration by day:
+
+\`\`\`sql
+SELECT date_trunc('day', started_at) AS day,
+       count(*) AS calls,
+       round(100.0 * count(answered_at) / count(*), 1) AS answer_pct,
+       round(avg(billsec) FILTER (WHERE answered_at IS NOT NULL)) AS avg_seconds
+FROM cdr
+GROUP BY 1 ORDER BY 1;
+\`\`\`
+
+Unusual activity in the last hour:
+
+\`\`\`sql
+SELECT from_number, count(*) AS calls, sum(billsec) AS seconds
+FROM cdr
+WHERE started_at > now() - interval '1 hour' AND direction = 'outbound'
+GROUP BY from_number
+HAVING count(*) > 100 OR sum(billsec) > 7200;
+\`\`\`
+
+Set thresholds from your own normal traffic. See [fraud detection with CDRs](/blog/voip-fraud-detection-cdr-analysis).
+
+## Asterisk configuration outline
+
+For \`cdr_pgsql\`, settings such as host, database, user, password and table go in \`cdr_pgsql.conf\`. Create a database role that may only insert into the CDR table, so a compromised PBX cannot read or erase your history. Check with \`cdr show status\` in the Asterisk console that the backend is registered.
+
+## Avoid duplicates
+
+One phone call can produce several records: transfers, ring groups and failed attempts each add legs. Decide whether your reports count calls or legs, and store a shared call identifier (FreeSWITCH's channel UUIDs and bridge UUID, or Asterisk's \`linkedid\`) so you can group them. Using an insert that ignores conflicts on the primary key also makes replaying records safe:
+
+\`\`\`sql
+INSERT INTO cdr (call_id, started_at, ended_at, billsec)
+VALUES ($1, $2, $3, $4)
+ON CONFLICT (call_id) DO NOTHING;
+\`\`\`
+
+## Dashboards
+
+Once data is in PostgreSQL, common dashboard tools can chart answer rate, busiest hours and top destinations. Give them a read-only role, and aggregate or mask phone numbers for people who do not need to see them.
+
+## Operational care
+
+- Partition by month when the table grows.
+- Set a retention period and delete on schedule.
+- Restrict access: records show who called whom and when.
+- Reconcile against carrier invoices.
+
+For what each field means, read [call detail records explained](/blog/call-detail-records-cdr-explained). Billing on top of CDRs is covered in [billing system architecture](/blog/voip-billing-system-architecture).
+
+Controva builds reporting, rating and billing pipelines through [telecom API and middleware](/services/telecom-api-middleware) and [VoIP DevOps](/services/enterprise-voip-devops).
+
+## Frequently asked questions
+
+### Is a CDR the same as a recording?
+No. A CDR describes the call. It contains no audio.
+
+### How big will the table get?
+One or a few rows per call. Estimate from your daily volume and retention period.
+`
+  },
+  {
+    id: '174',
+    title: 'SIP Methods Explained: INVITE, REGISTER, BYE and the Rest',
+    excerpt: 'A reference to SIP request methods: what each one does, which RFC defines it, how they fit together in a call and what to check when one fails.',
+    category: 'VoIP Engineering',
+    author: 'Telephony Engineering Team',
+    date: 'Dec 25, 2026',
+    readTime: '4 min read',
+    slug: 'sip-methods-explained',
+    image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80',
+    seoTitle: 'SIP Methods Explained: All Request Types | Controva',
+    seoDescription: 'Every SIP method in plain English: INVITE, ACK, BYE, CANCEL, REGISTER, OPTIONS, REFER, UPDATE, INFO, PRACK and more, with when each appears.',
+    content: `**A SIP method is the verb at the start of a request: it says what the sender wants done.** The core specification (RFC 3261) defines six, and later documents added more.
+
+## All the common methods
+
+| Method | Purpose | Defined in |
+| --- | --- | --- |
+| INVITE | Start or modify a session | RFC 3261 |
+| ACK | Confirm a final response to an INVITE | RFC 3261 |
+| BYE | End an established call | RFC 3261 |
+| CANCEL | Abandon a request still in progress | RFC 3261 |
+| REGISTER | Tell a registrar where you can be reached | RFC 3261 |
+| OPTIONS | Ask about capabilities, often used as a ping | RFC 3261 |
+| PRACK | Acknowledge a provisional response | RFC 3262 |
+| SUBSCRIBE | Ask to be told about events | RFC 6665 |
+| NOTIFY | Report an event | RFC 6665 |
+| PUBLISH | Publish event state such as presence | RFC 3903 |
+| INFO | Send mid-call information | RFC 6086 |
+| REFER | Ask the other side to contact someone else (transfer) | RFC 3515 |
+| MESSAGE | Send a short instant message | RFC 3428 |
+| UPDATE | Change session details before or during a call | RFC 3311 |
+
+## A normal call
+
+1. \`INVITE\` goes out with the offered media.
+2. \`100 Trying\`, then \`180 Ringing\` come back.
+3. \`200 OK\` answers with the agreed media.
+4. \`ACK\` confirms.
+5. Audio flows as RTP, outside SIP.
+6. \`BYE\` ends it, answered with \`200 OK\`.
+
+The full walk-through is in [SIP INVITE call flow](/blog/sip-invite-call-flow-explained).
+
+## Pairs people confuse
+
+**CANCEL vs BYE.** CANCEL stops a call that has not been answered. BYE ends one that has.
+
+**Re-INVITE vs UPDATE.** Both change a session, for example to put a call on hold. UPDATE can also be used before the call is answered.
+
+**INFO vs RFC 4733 for key presses.** DTMF can travel in SIP INFO or inside the media stream. See [DTMF problems](/blog/dtmf-not-working-rfc4733-sip-info-inband).
+
+## Troubleshooting by method
+
+- **REGISTER failing:** check credentials and realm. See [registration and authentication](/blog/sip-registration-authentication-explained).
+- **INVITE getting 4xx or 5xx:** read the [response code guide](/blog/sip-response-codes-403-408-503-troubleshooting).
+- **ACK missing:** often NAT or a wrong Contact header. The call drops after about half a minute.
+- **OPTIONS unanswered:** the far end may be down, or a firewall may be dropping it.
+
+## Security note
+
+Restrict which methods you accept from untrusted sources. Scanners probe with OPTIONS and REGISTER constantly. A proxy such as Kamailio can rate-limit and filter them before they reach your PBX.
+
+## A transfer, method by method
+
+Attended transfer shows several methods working together. Alice talks to Bob, puts him on hold with a re-INVITE, calls Carol with a new INVITE, then sends a \`REFER\` to Bob asking him to contact Carol, including a \`Replaces\` value that identifies her existing call. Bob sends an \`INVITE\` to Carol, reports progress back to Alice with \`NOTIFY\`, and Alice ends her legs with \`BYE\`. When transfers fail between vendors, this sequence is where to look.
+
+## Methods you can safely restrict
+
+At the internet edge many platforms only need INVITE, ACK, BYE, CANCEL, REGISTER and OPTIONS, plus whatever transfer and presence features you use. Refusing the rest with \`405 Method Not Allowed\` reduces the surface available to attackers. Test phones and trunks after tightening, since some rely on UPDATE or PRACK.
+
+## Reliability notes
+
+Over UDP, SIP retransmits requests until it gets a response, so repeated identical messages in a trace mean replies are not arriving. That is a network clue, not a method problem. Over TCP or TLS there are no retransmissions, and failures appear as connection errors or timeouts instead.
+
+## Need help with SIP behaviour?
+
+When two vendors' equipment disagree about a method, someone has to read the traces and normalise the messages. Controva does that at the edge with [Kamailio](/services/kamailio-load-balancing) and as part of [custom VoIP development](/services/custom-voip-development).
+
+## Frequently asked questions
+
+### How many SIP methods are there?
+The fourteen above are the ones in common use and registered through IETF specifications.
+
+### Is a response a method?
+No. Methods are requests. Responses carry status codes such as 200 or 486.
+`
+  },
+  {
+    id: '175',
+    title: 'WebRTC App Development Cost: What Drives the Price',
+    excerpt: 'No honest single price exists for a video or voice app. Here are the decisions that move the budget and how to scope a project that stays within it.',
+    category: 'VoIP Engineering',
+    author: 'Solutions Architecture Team',
+    date: 'Dec 26, 2026',
+    readTime: '3 min read',
+    slug: 'webrtc-development-cost-factors',
+    image: 'https://images.unsplash.com/photo-1690192079218-fe6dce1486c0?auto=format&fit=crop&w=800&q=80',
+    seoTitle: 'WebRTC App Development Cost: Key Factors | Controva',
+    seoDescription: 'What makes a WebRTC project cheap or expensive: features, group size, platforms, telephony, recording, infrastructure and how to scope a budget.',
+    content: `**The cost of a WebRTC application depends far more on the features around the call than on the call itself.** A basic one-to-one call is quick to demonstrate. Making it reliable for real users is the work.
+
+## What moves the budget
+
+| Decision | Lower effort | Higher effort |
+| --- | --- | --- |
+| Participants | One-to-one | Large group rooms |
+| Platforms | Web only | Web, iOS and Android |
+| Media server | Hosted service | Self-run and scaled |
+| Phone network | None | SIP and PSTN bridging |
+| Recording | None | Stored, searchable, compliant |
+| AI features | None | Live transcription or agents |
+| Regulation | General | Health, finance |
+
+## Build on a service or self-host
+
+**Hosted video and voice services** get you to market quickly and charge by usage. **Self-hosted open source** (such as LiveKit, Janus or mediasoup) costs more engineering at the start and gives control and predictable infrastructure costs at volume. Estimate both at your expected usage a year from now.
+
+## The hidden items
+
+- TURN servers and their bandwidth for users behind firewalls.
+- Testing across browsers, devices and poor networks.
+- Mobile background behaviour and push notifications for incoming calls.
+- Monitoring call quality in production.
+- Security review and abuse prevention.
+- Ongoing updates as browsers change.
+
+## How to scope it
+
+1. Write the one user journey that must work.
+2. List must-have versus later features.
+3. State expected concurrent users.
+4. Name compliance requirements early.
+5. Ask for a phased plan: prototype, pilot, scale.
+
+A short paid discovery phase usually saves more than it costs.
+
+## Questions to ask a vendor
+
+- Who owns the code and infrastructure?
+- Which parts are open source and which are paid services?
+- How will call quality be measured?
+- What happens after launch?
+
+Our guide to [choosing a VoIP development company](/blog/voip-software-development-company-how-to-choose) applies here too.
+
+## A phased plan that controls spend
+
+**Phase 1, prototype.** One user journey on one platform using a hosted media service or a single open-source server. The goal is to learn whether users want it.
+
+**Phase 2, pilot.** Real users, TURN, basic monitoring, error handling and security review. This is where most hidden work appears.
+
+**Phase 3, scale.** Multiple servers or regions, mobile apps, recording, analytics and support tooling.
+
+Approve each phase separately, with a clear measure for moving on.
+
+## What slows projects down
+
+- Unclear requirements around who can call whom.
+- Adding phone network calling late, which changes the architecture.
+- Discovering compliance needs after data has been stored.
+- Testing only on fast office networks.
+- No plan for how support staff will diagnose a user's bad call.
+
+## Estimating running costs
+
+Write down expected monthly call minutes, average participants, the share needing relay, and recording retention. Those four numbers drive most infrastructure spending, and they let you compare hosted and self-hosted options honestly. Ask any vendor to show the running-cost estimate alongside the build estimate.
+
+## Talk through your project
+
+Controva provides [WebRTC development](/services/webrtc-development-usa) and you can [hire WebRTC developers](/services/hire-webrtc-developers) for a defined phase or ongoing work. For architecture background, read [SFU vs MCU vs mesh](/blog/webrtc-sfu-vs-mcu-vs-mesh).
+
+## Frequently asked questions
+
+### Is WebRTC free?
+The technology and browser support are free. Servers, bandwidth and development are not.
+
+### How long does a first version take?
+It depends on the table above. A narrow one-to-one web pilot is far smaller than a multi-platform group product.
+`
+  },
+  {
+    id: '176',
+    title: 'How to Add a Click-to-Call Button to Your Website With WebRTC',
+    excerpt: 'From a simple tel link to a full in-browser call: the options, the server pieces, example code and how to stop your button being abused.',
+    category: 'VoIP Engineering',
+    author: 'Telephony Engineering Team',
+    date: 'Dec 27, 2026',
+    readTime: '3 min read',
+    slug: 'click-to-call-button-website-webrtc',
+    image: 'https://images.unsplash.com/photo-1758876017929-416c85bb985d?auto=format&fit=crop&w=800&q=80',
+    seoTitle: 'Click-to-Call Button With WebRTC: Setup Guide | Controva',
+    seoDescription: 'Add browser calling to a website: tel links versus WebRTC, what the server needs, a JsSIP example, abuse protection and the user experience details.',
+    content: `**The simplest click-to-call is a \`tel:\` link. A WebRTC button goes further and places the call inside the web page, with no phone needed.**
+
+## Start with the simple one
+
+\`\`\`html
+<a href="tel:+15551234567">Call us</a>
+\`\`\`
+
+It works well on mobiles. On desktop it depends on the visitor having a calling app.
+
+## The alternatives
+
+| Method | What happens |
+| --- | --- |
+| \`tel:\` link | The visitor's phone dials |
+| Callback form | Your system calls both sides |
+| WebRTC button | Audio runs in the browser |
+
+A callback form is often enough and much easier to secure.
+
+## What WebRTC needs
+
+- An HTTPS page.
+- A SIP server that accepts secure WebSockets (FreeSWITCH, Asterisk or Kamailio).
+- A TURN server.
+- A backend that issues short-lived credentials.
+
+Server setup is covered in [FreeSWITCH WebRTC setup](/blog/freeswitch-webrtc-wss-setup).
+
+## Browser code with JsSIP
+
+\`\`\`javascript
+const socket = new JsSIP.WebSocketInterface("wss://sip.example.com:7443");
+const ua = new JsSIP.UA({
+  sockets: [socket],
+  uri: \`sip:\${session.user}@sip.example.com\`,
+  password: session.password,
+});
+ua.start();
+
+button.onclick = () => {
+  const call = ua.call("sip:sales@sip.example.com", {
+    mediaConstraints: { audio: true, video: false },
+  });
+  call.connection.addEventListener("track", (e) => {
+    remoteAudio.srcObject = e.streams[0];
+  });
+};
+\`\`\`
+
+Wait for registration before enabling the button, and handle failure and hang-up events.
+
+## Stop abuse
+
+A public call button is a target.
+
+- Never ship a fixed password in the page.
+- Allow web accounts to call **only your own destinations**, enforced on the server.
+- Rate limit by visitor and set a maximum call length.
+- Add bot protection before issuing credentials.
+
+Without these, you are inviting [toll fraud](/blog/voip-toll-fraud-prevention).
+
+## The details users notice
+
+Explain why the browser will ask for the microphone, show a clear connecting state and a hang-up button, and offer the phone number as a fallback. Tell callers if you record.
+
+## A callback alternative
+
+If browser calling is more than you need, a callback form avoids microphone permissions entirely. The visitor enters a number, your backend asks the PBX to call your team first and then the visitor. Protect it just as carefully: verify the number format, allow only the countries you serve, limit attempts per visitor and add bot protection, or it can be used to pester strangers.
+
+## Where to put the button
+
+Place it where a question naturally arises: pricing, checkout, a service page or an error message. Show your opening hours, and when you are closed offer a form or an AI receptionist instead of a button that rings an empty office.
+
+## Test before publishing
+
+Try it on a phone and a laptop, with Bluetooth headphones, on mobile data and on a corporate network. Deny microphone permission and check that the message explains what to do. Disconnect the network mid-call and confirm the page recovers rather than showing a call that no longer exists.
+
+## Connect it to your data
+
+Pass the page or product the visitor was on to the agent who answers, and log the call in your CRM. See [Salesforce click-to-call](/blog/salesforce-voip-integration-click-to-call).
+
+Controva builds secure browser calling through [WebRTC development](/services/webrtc-development-usa), and you can [hire WebRTC developers](/services/hire-webrtc-developers).
+
+## Frequently asked questions
+
+### Does the visitor need to install anything?
+No. Current browsers support WebRTC.
+
+### Can the call ring ordinary phones?
+Yes, through your SIP server and trunk.
+`
+  },
+  {
+    id: '177',
+    title: 'UK PSTN Switch-Off 2027: What Your Business Needs to Do',
+    excerpt: 'The old copper phone service retires on 31 January 2027. What depends on it besides your phones, the replacement options and a checklist to move in time.',
+    category: 'Telecom Compliance',
+    author: 'Compliance & Engineering Team',
+    date: 'Dec 28, 2026',
+    readTime: '4 min read',
+    slug: 'uk-pstn-switch-off-2027-business-guide',
+    image: 'https://images.unsplash.com/photo-1599557041284-7e2a15610388?auto=format&fit=crop&w=800&q=80',
+    seoTitle: 'UK PSTN Switch-Off 2027: Business Guide | Controva',
+    seoDescription: 'Openreach is retiring the old UK phone network on 31 January 2027. What stops working, what to check, your VoIP options and a migration checklist.',
+    content: `**Openreach is retiring the UK's Public Switched Telephone Network (PSTN) and ISDN on 31 January 2027.** Services that rely on those lines need to move to internet-based alternatives. If your business still has traditional lines, treat this as urgent.
+
+## Who is affected
+
+The date applies to services delivered over Openreach's network, which many suppliers sell under their own brands. Other networks have their own timetables. Ask your provider exactly which of your lines are affected and by when.
+
+## It is not only desk phones
+
+Check for anything plugged into a phone socket:
+
+- Alarm and security systems.
+- Lift emergency phones.
+- Card payment terminals.
+- Fax machines.
+- Door entry systems.
+- Monitoring lines, telemetry and vending equipment.
+- Telecare devices for vulnerable people.
+
+Each needs its supplier to confirm whether it works over IP, needs an adapter or must be replaced.
+
+## Replacement options
+
+| Option | Fits |
+| --- | --- |
+| Hosted (cloud) phone system | Most small businesses |
+| SIP trunks into your existing PBX | Keeping equipment that supports SIP |
+| Analog adapters or gateways | A few legacy devices |
+| Mobile-based service | Very small or field teams |
+
+See [SIP vs VoIP](/blog/sip-vs-voip-difference), [gateways](/blog/voip-gateway-fxo-vs-fxs-explained) and [SIP trunks vs PRI](/blog/sip-trunk-vs-pri-differences-migration).
+
+## Power cuts and emergency calls
+
+Old lines were powered from the exchange. Internet phones are not: if your power or broadband fails, they stop. Plan battery backup or a mobile fallback, and make sure your provider holds the correct address for each location for 999 calls.
+
+## A checklist
+
+1. List every line and number from your bills.
+2. Walk each site and record what is plugged in.
+3. Ask device suppliers about compatibility.
+4. Check broadband capacity and reliability. See [bandwidth per call](/blog/voip-bandwidth-per-call-calculation).
+5. Choose the replacement.
+6. Order [number porting](/blog/number-porting-enterprise-voip-guide) early. Do not cancel old lines first, or you may lose numbers.
+7. Test everything, including alarms and lifts.
+8. Train staff and keep a fallback for the first weeks.
+
+## If you are running out of time
+
+Move the critical items first: life safety devices, the main number and payments. Speak to your provider now about temporary options, since they are limited and not available for every line.
+
+## Official information
+
+Read the UK government's guidance on [moving to digital landlines](https://www.gov.uk/guidance/uk-transition-from-analogue-to-digital-landlines) and confirm dates with your supplier.
+
+## Questions to ask your provider this week
+
+1. Which of our lines and numbers are affected, and on what date?
+2. What replaces each one, and what will it cost monthly?
+3. Is our current broadband dependent on the old line?
+4. What battery backup is offered for critical devices?
+5. How long will number porting take, and what information do you need?
+6. What happens to any line we have not moved by the deadline?
+
+Ask for the answers in writing.
+
+## Scams to watch for
+
+Deadlines attract fraudsters. Be cautious about unexpected calls saying your line will be cut off today, asking for payment or bank details, or requesting remote access to your computer. Contact your supplier using the number on your bill.
+
+## Multi-site businesses
+
+Survey every location, including small ones such as storage units, kiosks and unmanned sites, which are where forgotten alarm and monitoring lines tend to hide. Give one person ownership of the list, record the status of each line, and test each site after migration rather than assuming that one successful office proves the rest.
+
+## Help with the move
+
+Controva helps businesses design SIP-based replacements, connect existing PBX equipment and plan cutovers: [custom VoIP development](/services/custom-voip-development) and [VoIP developers](/services/hire-voip-developers).
+
+## Frequently asked questions
+
+### Can I keep my phone number?
+In most cases yes, by porting it before the old service ends.
+
+### Is my broadband affected?
+Some broadband products depend on a traditional line. Ask your provider which you have.
+
+### Will my old handsets work?
+Some will with an adapter. Others will need replacing.
+`
   }
 ];
