@@ -5,7 +5,7 @@
     <link>https://www.controvallc.com/blog</link>
     <description>Engineering-driven insights on VoIP Architecture, FreeSWITCH, Kamailio, and AI Voice Automation.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 02 Jan 2027 02:55:56 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 03:04:57 GMT</lastBuildDate>
     <atom:link href="https://www.controvallc.com/rss.xml" rel="self" type="application/rss+xml" />
 
     <item>
@@ -715,7 +715,7 @@
       <link>https://www.controvallc.com/blog/cpaas-margin-trap-byoc-sip-savings</link>
       <guid>https://www.controvallc.com/blog/cpaas-margin-trap-byoc-sip-savings</guid>
       <pubDate>Sun, 02 Aug 2026 00:00:00 GMT</pubDate>
-      <description>How enterprise contact centers are slashing telephony bills by 80% by migrating from proprietary CPaaS platforms to custom open-source SIP proxies and wholesale carrier routing.</description>
+      <description>How high-volume contact centers can lower telephony bills by moving from per-minute CPaaS pricing to open-source SIP proxies and wholesale carrier routing.</description>
       <category>Infrastructure &amp; ROI</category>
     </item>
 
@@ -733,7 +733,7 @@
       <link>https://www.controvallc.com/blog/ai-voice-agents-replace-ivr</link>
       <guid>https://www.controvallc.com/blog/ai-voice-agents-replace-ivr</guid>
       <pubDate>Sat, 25 Jul 2026 00:00:00 GMT</pubDate>
-      <description>Traditional Interactive Voice Response (IVR) systems have an 83% abandonment rate at the menu stage. AI voice agents that understand natural language are replacing them at scale.</description>
+      <description>Keypad IVR menus frustrate callers. AI voice agents that understand natural language can replace them for many call types, with a person still a step away.</description>
       <category>AI &amp; Automation</category>
     </item>
 
