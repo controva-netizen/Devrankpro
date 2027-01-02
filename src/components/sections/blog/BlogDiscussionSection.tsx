@@ -20,6 +20,8 @@ export default function BlogDiscussionSection() {
   const [newComment, setNewComment] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isLoadingComments, setIsLoadingComments] = useState(true);
+  // Comments need the database. Show nothing rather than a sign-in that cannot work.
+  const [available, setAvailable] = useState(false);
 
   useEffect(() => {
     if (!supabase) return;
@@ -58,6 +60,7 @@ export default function BlogDiscussionSection() {
         console.error('Error fetching comments:', error);
       } else {
         setComments(data || []);
+        setAvailable(true);
       }
       setIsLoadingComments(false);
     };
@@ -111,6 +114,8 @@ export default function BlogDiscussionSection() {
     
     setIsSubmitting(false);
   };
+
+  if (!available) return null;
 
   return (
     <div className="w-full mb-12">
