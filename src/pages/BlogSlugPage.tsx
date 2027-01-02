@@ -249,7 +249,7 @@ export default function BlogSlugPage() {
             )}
 
             {/* ── Discussion Section ── */}
-            <div className="mt-20 border-t pt-12" style={{ borderColor: 'var(--border-subtle)' }}>
+            <div className="mt-20 border-t pt-12 empty:hidden" style={{ borderColor: 'var(--border-subtle)' }}>
               <BlogDiscussionSection />
             </div>
           </div>
