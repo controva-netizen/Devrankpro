@@ -39,6 +39,9 @@ export default function BlogSlugPage() {
     { label: post.title },
   ];
 
+  const byFounder = post.author === 'Muhammad Aafaq';
+  const shareUrl = encodeURIComponent(`https://www.controvallc.com/blog/${post.slug}`);
+
   const articleSchema = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -58,7 +61,8 @@ export default function BlogSlugPage() {
         author: {
           '@type': /team|llc|controva/i.test(post.author) ? 'Organization' : 'Person',
           name: post.author,
-          url: 'https://www.controvallc.com'
+          url: 'https://www.controvallc.com/about',
+          ...(byFounder ? { jobTitle: 'Founder & Lead Engineer' } : {}),
         },
         publisher: {
           '@type': 'Organization',
@@ -254,24 +258,35 @@ export default function BlogSlugPage() {
           <div className="w-full lg:w-[30%]">
             <div className="sticky top-32 space-y-8">
               {/* Author Card */}
-              <div 
+              <div
                 className="p-8 rounded-[24px]"
                 style={{ backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-subtle)' }}
               >
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="w-14 h-14 rounded-full flex items-center justify-center font-bold text-xl" style={{ backgroundColor: 'var(--accent-subtle)', color: 'var(--accent-1)' }}>
-                    C
-                  </div>
+                  {byFounder ? (
+                    <img src="/images/aafaq-author.jpg" alt="Muhammad Aafaq" width={56} height={56} loading="lazy" className="w-14 h-14 rounded-full object-cover" />
+                  ) : (
+                    <div className="w-14 h-14 rounded-full flex items-center justify-center font-bold text-xl" style={{ backgroundColor: 'var(--accent-subtle)', color: 'var(--accent-1)' }}>
+                      C
+                    </div>
+                  )}
                   <div>
-                    <h4 className="font-bold font-display text-lg" style={{ color: 'var(--text-primary)' }}>Controva LLC</h4>
-                    <p className="text-sm font-medium" style={{ color: 'var(--text-muted)' }}>Engineering Team</p>
+                    <h4 className="font-bold font-display text-lg" style={{ color: 'var(--text-primary)' }}>{byFounder ? 'Muhammad Aafaq' : 'Controva LLC'}</h4>
+                    <p className="text-sm font-medium" style={{ color: 'var(--text-muted)' }}>{byFounder ? 'Founder & Lead Engineer, Controva LLC' : post.author}</p>
                   </div>
                 </div>
                 <p className="text-sm leading-relaxed mb-6" style={{ color: 'var(--text-secondary)' }}>
-                  We build digital empires that scale. Specializing in high-performance web architecture, AI automation, and headless commerce.
+                  {byFounder
+                    ? 'Muhammad Aafaq works on real-time voice systems: Asterisk, FreeSWITCH, Kamailio with RTPEngine, WebRTC and voice AI agents.'
+                    : 'Controva LLC builds VoIP and voice AI systems.'}
                 </p>
-                <Link 
-                  to="/contact" 
+                {byFounder && (
+                  <Link to="/about" className="block mb-4 text-sm font-semibold underline hover:no-underline" style={{ color: 'var(--accent-1)' }}>
+                    About the author and team
+                  </Link>
+                )}
+                <Link
+                  to="/contact"
                   className="block w-full py-3 px-4 rounded-xl text-center text-sm font-bold transition-transform hover:scale-105"
                   style={{ backgroundColor: 'var(--text-primary)', color: 'var(--bg-primary)' }}
                 >
@@ -286,8 +301,8 @@ export default function BlogSlugPage() {
               >
                 <h4 className="font-bold font-display text-lg mb-4" style={{ color: 'var(--text-primary)' }}>Share this article</h4>
                 <div className="flex items-center gap-3">
-                  <button className="flex-1 py-2 rounded-lg font-medium text-sm transition-colors hover:opacity-80" style={{ backgroundColor: 'var(--bg-tertiary)', color: 'var(--text-primary)' }}>Twitter</button>
-                  <button className="flex-1 py-2 rounded-lg font-medium text-sm transition-colors hover:opacity-80" style={{ backgroundColor: 'var(--bg-tertiary)', color: 'var(--text-primary)' }}>LinkedIn</button>
+                  <a href={`https://twitter.com/intent/tweet?url=${shareUrl}`} target="_blank" rel="noopener noreferrer" className="flex-1 py-2 rounded-lg font-medium text-sm transition-colors hover:opacity-80 text-center" style={{ backgroundColor: 'var(--bg-tertiary)', color: 'var(--text-primary)' }}>Twitter</a>
+                  <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`} target="_blank" rel="noopener noreferrer" className="flex-1 py-2 rounded-lg font-medium text-sm transition-colors hover:opacity-80 text-center" style={{ backgroundColor: 'var(--bg-tertiary)', color: 'var(--text-primary)' }}>LinkedIn</a>
                 </div>
               </div>
             </div>

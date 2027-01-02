@@ -34,7 +34,6 @@
 - [SIP response codes: 403, 408, 503 troubleshooting](https://www.controvallc.com/blog/sip-response-codes-403-408-503-troubleshooting)
 - [SIP ALG: what it is and how to disable it](https://www.controvallc.com/blog/sip-alg-what-it-is-how-to-disable)
 - [SDP offer/answer explained](https://www.controvallc.com/blog/sdp-offer-answer-explained)
-- [NAT traversal with STUN, TURN and ICE](https://www.controvallc.com/blog/nat-traversal-stun-turn-ice-voip)
 - [Session border controller architecture](https://www.controvallc.com/blog/session-border-controller-architecture)
 - [VoIP latency: causes and fixes](https://www.controvallc.com/blog/voip-latency-causes-and-fixes)
 - [Call detail records (CDR) explained](https://www.controvallc.com/blog/call-detail-records-cdr-explained)
@@ -47,7 +46,6 @@
 - [Kamailio dispatcher load balancing configuration](https://www.controvallc.com/blog/kamailio-dispatcher-load-balancing-config)
 - [Class 4 vs Class 5 softswitch](https://www.controvallc.com/blog/class-4-vs-class-5-softswitch)
 - [White-label VoIP platform architecture](https://www.controvallc.com/blog/white-label-voip-platform-architecture)
-- [SIP trunk provider selection checklist](https://www.controvallc.com/blog/sip-trunk-provider-selection-checklist)
 - [Twilio alternatives: a voice engineering guide](https://www.controvallc.com/blog/twilio-alternatives-voice-engineering-guide)
 - [VoIP wholesale termination: a business guide](https://www.controvallc.com/blog/voip-wholesale-termination-business-guide)
 - [Install FreeSWITCH on Debian 12 and place a first call](https://www.controvallc.com/blog/install-freeswitch-debian-first-call)
@@ -55,18 +53,12 @@
 
 ## Key guides (voice AI)
 
-- [AI call center architecture guide](https://www.controvallc.com/blog/ai-call-center-architecture-guide)
-- [Architecting sub-500ms AI voice agents](https://www.controvallc.com/blog/architecting-sub-500ms-ai-voice-agents)
-- [AI phone agent: build vs buy](https://www.controvallc.com/blog/ai-phone-agent-build-vs-buy)
 - [Pipecat vs LiveKit Agents](https://www.controvallc.com/blog/pipecat-vs-livekit-agents-voice-ai-framework)
-- [Virtual receptionist vs AI receptionist](https://www.controvallc.com/blog/virtual-receptionist-vs-ai-receptionist-cost)
 - [AI receptionist for dental practices](https://www.controvallc.com/blog/ai-receptionist-dental-practices)
 
 ## Key guides (security & compliance)
 
-- [VoIP security best practices](https://www.controvallc.com/blog/voip-security-best-practices)
 - [VoIP toll fraud prevention](https://www.controvallc.com/blog/voip-toll-fraud-prevention)
-- [STIR/SHAKEN compliance](https://www.controvallc.com/blog/stir-shaken-compliance-voip-2026)
 - [HIPAA-compliant VoIP requirements](https://www.controvallc.com/blog/hipaa-compliant-voip-requirements-architecture)
 - [Caller ID reputation and spam-likely labels](https://www.controvallc.com/blog/caller-id-reputation-spam-likely-fix)
 
